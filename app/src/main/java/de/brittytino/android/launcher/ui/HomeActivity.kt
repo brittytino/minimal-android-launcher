@@ -14,6 +14,7 @@ import de.brittytino.android.launcher.openTutorial
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import de.brittytino.android.launcher.ui.tutorial.TutorialActivity
 import de.brittytino.android.launcher.ui.util.LauncherGestureActivity
+import de.brittytino.android.launcher.update.UpdateChecker
 
 import de.brittytino.android.launcher.wallpaper.WallpaperManagerHelper
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -93,10 +94,16 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
                 
                 if (!isDark) {
                      @Suppress("DEPRECATION")
-                     window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                     // SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR requires API 26 (Oreo)
+                     val flags = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                         View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                     } else {
+                         View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                     }
+                     window.decorView.systemUiVisibility = flags
                 } else {
                      @Suppress("DEPRECATION")
-                     window.decorView.systemUiVisibility = 0 
+                     window.decorView.systemUiVisibility = 0
                 }
             } else {
                  // Restore Standard Launcher State (Wallpaper visible)
@@ -296,6 +303,10 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         updateHomeWithFocus()
 
         (application as Application).appWidgetHost.startListening()
+
+        // Soft update check: runs at most once every 24 hours in the background.
+        // Shows an optional dialog — user can dismiss and keep using the current version.
+        UpdateChecker.checkForUpdate(this)
     }
 
 

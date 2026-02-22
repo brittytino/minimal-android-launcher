@@ -24,6 +24,7 @@ okhttp = "4.12.0"
 retrofit-kotlinx-serialization = "1.0.0"
 coil = "2.5.0"
 compose-bom = "2025.01.00"
+desugar-jdk-libs = "2.1.4"
 
 [libraries]
 # Networking
@@ -60,6 +61,9 @@ androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = 
 
 # Google Material
 google-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+
+# Desugaring
+android-desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugar-jdk-libs" }
 
 # Kotlin and Serialization
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }

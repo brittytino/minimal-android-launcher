@@ -21,13 +21,13 @@ class FocusModeRepository(context: Context) {
                 // Backward compatibility: ACTIVE/PAUSED/UNLOCK_PENDING are all "active" sessions logic-wise
                 // but consumers should check focusState for granular control.
                 .putBoolean(KEY_IS_ACTIVE, value != FocusState.INACTIVE)
-                .commit() 
+                .apply()
         }
 
     var previousFocusState: FocusState
         get() = FocusState.valueOf(prefs.getString(KEY_PREVIOUS_FOCUS_STATE, FocusState.INACTIVE.name) ?: FocusState.INACTIVE.name)
         set(value) {
-            prefs.edit().putString(KEY_PREVIOUS_FOCUS_STATE, value.name).commit()
+            prefs.edit().putString(KEY_PREVIOUS_FOCUS_STATE, value.name).apply()
         }
 
     // Deprecated: use focusState instead
@@ -45,7 +45,7 @@ class FocusModeRepository(context: Context) {
     var customPassword: String?
         get() = prefs.getString(KEY_CUSTOM_PASSWORD, null)
         set(value) {
-            prefs.edit().putString(KEY_CUSTOM_PASSWORD, value).commit()
+            prefs.edit().putString(KEY_CUSTOM_PASSWORD, value).apply()
         }
 
     var isQuietMode: Boolean
@@ -57,7 +57,7 @@ class FocusModeRepository(context: Context) {
     var currentSessionPhrase: String?
         get() = prefs.getString(KEY_SESSION_PHRASE, null)
         set(value) {
-            prefs.edit().putString(KEY_SESSION_PHRASE, value).commit()
+            prefs.edit().putString(KEY_SESSION_PHRASE, value).apply()
         }
 
     var pauseTimeRemaining: Long

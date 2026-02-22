@@ -115,15 +115,16 @@ class Application : android.app.Application() {
         // TODO  Error: Invalid resource ID 0x00000000.
         // DynamicColors.applyToActivitiesIfAvailable(this)
 
-        Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+        val existingHandler = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             sendCrashNotification(this@Application, throwable)
+            existingHandler?.uncaughtException(thread, throwable)
             exitProcess(1)
         }
 
 
-        if (Build.VERSION.SDK_INT >= VERSION_CODES.M) {
-            torchManager = TorchManager(this)
-        }
+        // minSdk is 23 (M), so this is always satisfied — initialise unconditionally.
+        torchManager = TorchManager(this)
         
         // Init LeetCode Repository
         val db = AppDatabase.getDatabase(this)
