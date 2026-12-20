@@ -7,8 +7,8 @@ v1.0.14 (Release 114)
 v1.0.11 (Release 111)
 
 ## What's New
-*   **Brand Update:** Official alignment with `tinobritty.me` portfolio.
-*   **Documentation:** New landing page at `t.tinobritty.me`.
+*   **Brand Update:** Official alignment with `tinobritty.in` portfolio.
+*   **Documentation:** New landing page at `t.tinobritty.in`.
 *   **Crash Fix:** Resolved `IllegalArgumentException` in App List (Key 'com.heytap.market' duplication).
 *   **Developer Info:** Updated contact and support emails to `brittytino08@gmail.com`.
 

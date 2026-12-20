@@ -30,5 +30,5 @@ Welcome to the official documentation.
 *   [**Changes from Original**](changes-fork.md)
 *   [**Contributing**](contributing.md)
 
-Check out the developer's perspective on the [Official Blog](https://www.tinobritty.me/blog/t-launcher).
+Check out the developer's perspective on the [Official Blog](https://www.tinobritty.in/blog/t-launcher).
 
