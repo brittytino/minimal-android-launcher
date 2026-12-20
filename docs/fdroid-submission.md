@@ -83,7 +83,7 @@ Categories:
 License: MIT
 AuthorName: Tino Britty J
 AuthorEmail: brittytino08@gmail.com
-AuthorWebSite: https://tinobritty.me
+AuthorWebSite: https://tinobritty.in
 SourceCode: https://github.com/brittytino/minimal-android-launcher
 IssueTracker: https://github.com/brittytino/minimal-android-launcher/issues
 Changelog: https://github.com/brittytino/minimal-android-launcher/releases

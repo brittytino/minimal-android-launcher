@@ -32,7 +32,7 @@ T_Launcher is not built to satisfy every user request. It is a tool with a speci
 *   **Focus First:** Every design decision is measured against its ability to keep the user focused.
 *   **Utility over Vanity:** Aesthetics serve the function of readability and calm, not decoration.
 
-**For a deeper dive into the "why" behind T_Launcher, read the official developer's perspective: [T_Launcher Blog Post](https://www.tinobritty.me/blog/t-launcher)**
+**For a deeper dive into the "why" behind T_Launcher, read the official developer's perspective: [T_Launcher Blog Post](https://www.tinobritty.in/blog/t-launcher)**
 
 ## Project Status: Phases
 
