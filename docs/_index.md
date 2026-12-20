@@ -12,7 +12,7 @@ It enforces a strict philosophy: **Utility over Vanity**.
 
 <center>
 <h2>
-<a href=https://github.com/brittytino/t_launcher/releases/latest>Download Latest APK</a>
+<a href=https://github.com/brittytino/minimal-android-launcher/releases/latest>Download Latest APK</a>
 </h2>
 </center>
 

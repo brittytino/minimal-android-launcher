@@ -18,5 +18,5 @@ Thank you for your interest in T_Launcher. We welcome contributions that align w
 ---
 
 [toolate]: https://toolate.othing.xyz/projects/brittytino-launcher/
-[contributing]: https://github.com/brittytino/t_launcher/blob/main/CONTRIBUTING.md
+[contributing]: https://github.com/brittytino/minimal-android-launcher/blob/main/CONTRIBUTING.md
 

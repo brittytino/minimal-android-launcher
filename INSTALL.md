@@ -4,7 +4,7 @@
 
 ### Option 1: GitHub Releases (Recommended)
 
-1. Visit the [Releases page](https://github.com/brittytino/t_launcher/releases/latest)
+1. Visit the [Releases page](https://github.com/brittytino/minimal-android-launcher/releases/latest)
 2. Download the latest `app-release.apk` or `app-default-release.apk`
 3. Follow the installation steps below
 
@@ -19,7 +19,7 @@ F-Droid submission is in progress. Once approved, you'll be able to install dire
 ### For First-Time Installation
 
 1. **Download the APK**
-   - Download from [GitHub Releases](https://github.com/brittytino/t_launcher/releases/latest)
+   - Download from [GitHub Releases](https://github.com/brittytino/minimal-android-launcher/releases/latest)
 
 2. **Enable Installation from Unknown Sources**
    - Open **Settings** on your Android device
@@ -44,7 +44,7 @@ F-Droid submission is in progress. Once approved, you'll be able to install dire
 
 ### Manual Update
 
-1. Download the new APK from [Releases](https://github.com/brittytino/t_launcher/releases/latest)
+1. Download the new APK from [Releases](https://github.com/brittytino/minimal-android-launcher/releases/latest)
 2. Install the new APK over the existing installation
 3. Your settings and data will be preserved
 
@@ -93,7 +93,7 @@ F-Droid submission is in progress. Once approved, you'll be able to install dire
 **Solutions:**
 - Clear app data: **Settings** → **Apps** → **T_Launcher** → **Storage** → **Clear Data**
 - Reinstall the app
-- Report the issue on [GitHub Issues](https://github.com/brittytino/t_launcher/issues)
+- Report the issue on [GitHub Issues](https://github.com/brittytino/minimal-android-launcher/issues)
 
 ---
 
@@ -111,6 +111,6 @@ F-Droid submission is in progress. Once approved, you'll be able to install dire
 ## Need Help?
 
 - 📖 [Documentation](docs/)
-- 🐛 [Report a Bug](https://github.com/brittytino/t_launcher/issues/new?template=bug_report.yaml)
-- 💬 [Discussions](https://github.com/brittytino/t_launcher/discussions)
+- 🐛 [Report a Bug](https://github.com/brittytino/minimal-android-launcher/issues/new?template=bug_report.yaml)
+- 💬 [Discussions](https://github.com/brittytino/minimal-android-launcher/discussions)
 - 👥 [Community Chat](https://tinobritty.me/launcher-chat)
