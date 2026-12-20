@@ -10,7 +10,7 @@ body:
 
         Please perform the following checks before submitting:
         1. Verify this has not been reported previously.
-        2. Check the [Known Issues](https://codeberg.org/brittytino/t_launcher/src/branch/main/docs/known-issues.md).
+        2. Check the [Known Issues](https://codeberg.org/brittytino/minimal-android-launcher/src/branch/main/docs/known-issues.md).
         3. Ensure you can reproduce this on the latest version.
 
         *Note: If this is a UX complaint rather than a crash/functional error, please use the Feature Request form which covers philosophy checks.*

@@ -29,7 +29,7 @@ T_Launcher
 Minimal, focus-driven Android launcher with dynamic wallpapers and zero distractions. Built with Kotlin and Jetpack Compose.
 
 ### App Source Code
-https://github.com/brittytino/t_launcher
+https://github.com/brittytino/minimal-android-launcher
 
 ### App License
 MIT
@@ -38,7 +38,7 @@ MIT
 System
 
 ### App Website (if available)
-https://github.com/brittytino/t_launcher
+https://github.com/brittytino/minimal-android-launcher
 
 ### Additional Information
 - Open source, privacy-focused launcher
@@ -84,9 +84,9 @@ License: MIT
 AuthorName: Tino Britty J
 AuthorEmail: brittytino08@gmail.com
 AuthorWebSite: https://tinobritty.me
-SourceCode: https://github.com/brittytino/t_launcher
-IssueTracker: https://github.com/brittytino/t_launcher/issues
-Changelog: https://github.com/brittytino/t_launcher/releases
+SourceCode: https://github.com/brittytino/minimal-android-launcher
+IssueTracker: https://github.com/brittytino/minimal-android-launcher/issues
+Changelog: https://github.com/brittytino/minimal-android-launcher/releases
 
 AutoName: T_Launcher
 Description: |-
@@ -102,7 +102,7 @@ Description: |-
     Built with Kotlin and Jetpack Compose.
 
 RepoType: git
-Repo: https://github.com/brittytino/t_launcher.git
+Repo: https://github.com/brittytino/minimal-android-launcher.git
 
 Builds:
   - versionName: '1.0.3'

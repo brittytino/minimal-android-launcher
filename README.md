@@ -1,9 +1,9 @@
 ﻿<!-- Shields from shields.io -->
 [![][shield-release]][latest-release]
-[![GitHub Downloads](https://img.shields.io/github/downloads/brittytino/t_launcher/total?style=flat&label=Downloads)][latest-release]
-[![Android CI](https://github.com/brittytino/t_launcher/actions/workflows/android.yml/badge.svg)](https://github.com/brittytino/t_launcher/actions/workflows/android.yml)
+[![GitHub Downloads](https://img.shields.io/github/downloads/brittytino/minimal-android-launcher/total?style=flat&label=Downloads)][latest-release]
+[![Android CI](https://github.com/brittytino/minimal-android-launcher/actions/workflows/android.yml/badge.svg)](https://github.com/brittytino/minimal-android-launcher/actions/workflows/android.yml)
 [![][shield-license]][license]
-[![GitHub Stars](https://img.shields.io/github/stars/brittytino/t_launcher?style=flat)][repo]
+[![GitHub Stars](https://img.shields.io/github/stars/brittytino/minimal-android-launcher?style=flat)][repo]
 
 # T_Launcher
 
@@ -64,7 +64,7 @@ We follow an Evolutionary Agile approach.
 
 ### Direct Download (Recommended)
 
-<a href=https://github.com/brittytino/t_launcher/releases/latest>
+<a href=https://github.com/brittytino/minimal-android-launcher/releases/latest>
   <img src=https://img.shields.io/badge/Download%20APK-Latest%20Release-success?style=for-the-badge&logo=android alt=Download APK height=60>
 </a>
 
@@ -88,10 +88,10 @@ Distributed under the MIT License. See LICENSE for more information.
 
 ---
 
-  [repo]: https://github.com/brittytino/t_launcher
+  [repo]: https://github.com/brittytino/minimal-android-launcher
   [toolate]: https://toolate.othing.xyz/projects/brittytino-launcher/
-  [latest-release]: https://github.com/brittytino/t_launcher/releases/latest
-  [shield-release]: https://img.shields.io/github/v/release/brittytino/t_launcher?style=flat
+  [latest-release]: https://github.com/brittytino/minimal-android-launcher/releases/latest
+  [shield-release]: https://img.shields.io/github/v/release/brittytino/minimal-android-launcher?style=flat
   [shield-license]: https://img.shields.io/badge/license-MIT-007ec6?style=flat
-  [license]: https://github.com/brittytino/t_launcher/blob/main/LICENSE
+  [license]: https://github.com/brittytino/minimal-android-launcher/blob/main/LICENSE
 

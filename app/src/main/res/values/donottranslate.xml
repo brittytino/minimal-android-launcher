@@ -175,11 +175,11 @@
           - URLs
           -
         -->
-        <string name="settings_meta_link_github" translatable="false">https://github.com/brittytino/t_launcher</string>
+        <string name="settings_meta_link_github" translatable="false">https://github.com/brittytino/minimal-android-launcher</string>
         <string name="settings_meta_link_docs" translatable="false">https://t.tinobritty.me/</string>
-        <string name="settings_meta_report_bug_link" translatable="false">https://github.com/brittytino/t_launcher/issues/new?template=bug_report.yaml</string>
+        <string name="settings_meta_report_bug_link" translatable="false">https://github.com/brittytino/minimal-android-launcher/issues/new?template=bug_report.yaml</string>
         <string name="settings_meta_report_bug_mail" translatable="false">brittytino08@gmail.com</string>
-        <string name="settings_meta_report_vulnerability_link" translatable="false">https://github.com/brittytino/t_launcher/security/policy</string>
+        <string name="settings_meta_report_vulnerability_link" translatable="false">https://github.com/brittytino/minimal-android-launcher/security/policy</string>
         <string name="settings_meta_fork_contact_url" translatable="false">https://tinobritty.me/contact</string>
         <string name="settings_meta_privacy_url" translatable="false">https://tinobritty.me/android-legal</string>
         <string name="settings_meta_contact_url" translatable="false">https://www.finnmglas.com/contact/</string>
@@ -198,7 +198,7 @@
         <string name="legal_info_text"><![CDATA[
         <h2>T Launcher</h2>
         <p>Managed and Developed by <b>Tino Britty J</b></p>
-        <p><a href=\"https://github.com/brittytino/t_launcher\">github.com/brittytino/t_launcher</a></p>
+        <p><a href=\"https://github.com/brittytino/minimal-android-launcher\">github.com/brittytino/minimal-android-launcher</a></p>
 
         <p>MIT License</p>
         Copyright © 2026 Tino Britty J<br/><br/>

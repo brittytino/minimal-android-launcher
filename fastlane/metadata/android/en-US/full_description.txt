@@ -43,4 +43,4 @@ TECHNICAL:
 • No special permissions required
 • Works on Android 6.0+
 
-Join the community: https://github.com/brittytino/t_launcher
+Join the community: https://github.com/brittytino/minimal-android-launcher
