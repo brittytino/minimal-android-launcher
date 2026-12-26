@@ -29,7 +29,8 @@ internal data class MascotState(
 @SuppressLint("ViewConstructor")
 internal class MascotView(
     context: Context,
-    private val onFirstFrame: () -> Unit
+    /** Whether there is a picture, called on the main thread. */
+    private val onRenderedChanged: (Boolean) -> Unit
 ) : TextureView(context), TextureView.SurfaceTextureListener {
     private val lock = Object()
     private var state = MascotState()
@@ -56,6 +57,9 @@ internal class MascotView(
             thread?.wake(greet = true)
         }
         if (state.motion != SceneMotion.OFF) tilt.start()
+        // The surface is destroyed with the window's, and only created again when it is drawn.
+        // Compose doesn't know about that and would keep its recording of this view.
+        invalidate()
     }
 
     fun pause() {
@@ -83,6 +87,7 @@ internal class MascotView(
         // The thread releases the surface once it is done with it.
         thread?.finish()
         thread = null
+        onRenderedChanged(false)
         return false
     }
 
@@ -105,6 +110,9 @@ internal class MascotView(
         private var finished = false
         private var greet = true
         private var dirty = true
+
+        /** Whether the size of the last frame is outdated. */
+        private var resized = false
 
         /** Seconds since something happened. */
         private var idleFor = 0f
@@ -139,6 +147,7 @@ internal class MascotView(
             viewWidth = width
             viewHeight = height
             dirty = true
+            resized = true
             lock.notifyAll()
         }
 
@@ -181,6 +190,7 @@ internal class MascotView(
                     }
                     if (finished) return
                     current = this@MascotView.state
+                    resized = false
                     if (greet) {
                         greet = false
                         idleFor = 0f
@@ -200,14 +210,14 @@ internal class MascotView(
                 if (!egl.swap()) return
                 if (first) {
                     first = false
-                    this@MascotView.post(onFirstFrame)
+                    this@MascotView.post { if (thread === this) onRenderedChanged(true) }
                 } else if (!paused) {
                     adjustQuality(delta)
                 }
 
                 synchronized(lock) {
                     // Something may have happened while the frame was drawn.
-                    if (still && this@MascotView.state == current && input.get().isEmpty() && !greet) dirty = false
+                    if (still && this@MascotView.state == current && input.get().isEmpty() && !greet && !resized) dirty = false
                 }
                 val remaining = FRAME_SECONDS - (System.nanoTime() - start) / 1e9f
                 if (remaining > 0.001f) sleep((remaining * 1000).toLong())

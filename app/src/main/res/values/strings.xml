@@ -451,8 +451,8 @@
     <string name="list_other_open_widget_panel">Open Widget Panel</string>
     <string name="alert_widget_panel_not_found">This widget panel no longer exists.</string>
     <string name="settings_launcher_section_widgets">Widgets</string>
-    <string name="notification_crash_title">T Launcher crashed</string>
-    <string name="notification_crash_explanation">Sorry! Click for more information.</string>
+    <string name="notification_crash_title">Ouch, I tripped</string>
+    <string name="notification_crash_explanation">I\'m so sorry. Tap here and help me get back on my paws.</string>
     <string name="crash_info"><![CDATA[
         Looks like something went wrong, sorry about that!<br><br>
         For privacy reasons, crash logs are not collected automatically.<br>
@@ -472,7 +472,7 @@
     <string name="report_crash_button_copy">Copy crash report to clipboard</string>
     <string name="report_crash_button_mail">Send report by mail</string>
     <string name="report_crash_button_report">Create bug report on GitHub</string>
-    <string name="report_crash_title">T Launcher crashed</string>
+    <string name="report_crash_title">Ouch, I tripped</string>
     <string name="send_email">Send Email</string>
     <string name="notification_channel_crash">Crashes and Debug Information</string>
     <string name="settings_meta_view_docs">Documentation</string>
@@ -586,13 +586,46 @@
     <string name="gate_launch_failed">This app can\'t be opened</string>
 
     <string name="notification_channel_time_up">Time limits</string>
-    <string name="time_up_title">Psst, time to go!</string>
+    <string name="time_up_title">Hey… come back to me?</string>
     <plurals name="time_up_message">
-        <item quantity="one">The minute you wanted to stay is over</item>
-        <item quantity="other">The %d minutes you wanted to stay are over</item>
+        <item quantity="one">The minute you wanted to stay is over. Your real world misses you.</item>
+        <item quantity="other">The %d minutes you wanted to stay are over. Your real world misses you.</item>
     </plurals>
     <string name="time_up_leave">I\'m done</string>
     <string name="time_up_extend">%1$d more minutes</string>
+
+    <!-- Notes of the fox -->
+    <string name="notification_channel_fox">Notes from your fox</string>
+    <string name="note_session_title">We did it!</string>
+    <plurals name="note_session_text">
+        <item quantity="one">%1$d minute that belongs only to you. I watched over it the whole time.</item>
+        <item quantity="other">%1$d minutes that belong only to you. I watched over every one of them.</item>
+    </plurals>
+    <string name="note_together_title">I loved today with you</string>
+    <string name="note_together_text">You kept %1$d minutes for what matters. Close your eyes and feel a little proud. Good night!</string>
+    <string name="note_strong_title">I saw how strong you were</string>
+    <string name="note_strong_text">Turned back from a tempting app: %1$d×. Nobody else noticed, but I did. Sleep well!</string>
+    <string name="note_tomorrow_title">I kept your spot warm</string>
+    <string name="note_tomorrow_text">Some days are just loud. Tomorrow is a new one, and I\'ll be right here. Good night!</string>
+    <string name="settings_mindful_evening_note">A good night note</string>
+    <string name="settings_mindful_evening_note_summary">One silent message in the evening about your day</string>
+
+    <!-- The fox explains the screens -->
+    <string name="fox_settings_actions">Swipe, tap, press: teach me what each of them should do.</string>
+    <string name="fox_settings_launcher">Make it feel like home. You can\'t break anything here.</string>
+    <string name="fox_settings_meta">Lost? Curious? I know the way around here.</string>
+    <string name="fox_select_action">What should I fetch for you?</string>
+    <string name="fox_select_widget">Pick something you\'ll be happy to see every day.</string>
+    <string name="fox_widget_panels">Little extra rooms for your widgets. Tidy, isn\'t it?</string>
+    <string name="fox_pin_shortcut">Ooh, a shortcut! Shall I keep it for you?</string>
+    <string name="fox_crash">I tripped, and I\'m really sorry. Will you tell my makers what happened?</string>
+    <string name="fox_legal">I didn\'t grow up alone. These kind people helped me.</string>
+    <string name="fox_delay">Which apps steal your time? I\'ll ask you to take a breath first.</string>
+    <string name="fox_developer">One problem a day. I bring the snacks, you bring the code.</string>
+    <string name="fox_developer_setup">Your LeetCode name? I\'ll cheer for you!</string>
+    <string name="fox_nothing_found">I sniffed everywhere, but there is no such app.</string>
+    <string name="delay_search">Search apps</string>
+    <string name="developer_panel_connect">Connect</string>
 
     <!-- Focus Mode -->
     <string name="home_rank_level">%1$s · Level %2$d</string>

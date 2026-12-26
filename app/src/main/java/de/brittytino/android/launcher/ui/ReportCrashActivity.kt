@@ -19,6 +19,8 @@ class ReportCrashActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // doesn't depend on the preferences, they might be the reason for the crash
+        theme.applyStyle(R.style.fontFox, true)
 
         // Initialise layout
         binding = ActivityReportCrashBinding.inflate(layoutInflater)

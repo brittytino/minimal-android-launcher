@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- On low screens, like phones in landscape, the content needs the space. -->
+    <bool name="fox_hint_visible">false</bool>
+</resources>

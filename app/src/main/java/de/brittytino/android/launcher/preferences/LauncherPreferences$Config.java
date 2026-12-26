@@ -103,6 +103,7 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                 @PreferenceGroup(name = "mindful", prefix = "settings_mindful_", suffix = "_key", value = {
                         @Preference(name = "escalating_delay", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "visit_timer", type = boolean.class, defaultValue = "true"),
+                        @Preference(name = "evening_note", type = boolean.class, defaultValue = "true"),
                 }),
         })
 public final class LauncherPreferences$Config {}

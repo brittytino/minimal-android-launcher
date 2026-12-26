@@ -113,7 +113,7 @@ class FocusModeRepository(private val context: Context) {
     }
 
     companion object {
-        private const val KEY_FOCUS_STATE = "focus_state"
+        const val KEY_FOCUS_STATE = "focus_state"
         private const val KEY_IS_ACTIVE = "is_active" // Legacy bool
         private const val KEY_FOCUS_APPS = "focus_apps"
         private const val KEY_LOCK_TYPE = "lock_type"

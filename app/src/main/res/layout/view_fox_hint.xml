@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:gravity="center_vertical"
+    tools:orientation="horizontal"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <!-- The pictures have a wide margin, hence the scale. -->
+    <ImageView
+        android:id="@+id/fox_hint_image"
+        android:layout_width="72dp"
+        android:layout_height="80dp"
+        android:importantForAccessibility="no"
+        android:scaleX="1.3"
+        android:scaleY="1.3"
+        tools:src="@drawable/mascot_idle" />
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="-2dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/fox_bubble_tail" />
+
+    <TextView
+        android:id="@+id/fox_hint_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/fox_bubble"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
+        android:shadowRadius="0"
+        android:textColor="@color/fox_brown"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        tools:text="@string/fox_settings_launcher" />
+</merge>

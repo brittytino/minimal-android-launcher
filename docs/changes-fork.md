@@ -46,6 +46,8 @@ The decision to create a hard fork was made two years later.-->
   - It falls asleep after a few seconds. After that nothing is rendered, so it doesn't use any power.
   - It doesn't move when animations are disabled in the system settings or when power saving is active.
   - Every rank gives it something new to wear.
+- The fox is on every screen: it explains settings, widgets, licenses and even crashes. The app icon shows it as well, with a themed icon for Android 13+.
+- Notes from the fox: when a focus session is complete and once in the evening. They are silent, and there are no others. The evening note can be turned off.
 - The fox has something helpful to say: a greeting, the next alarm in the evening or a low battery. It says the same thing all day, so there is no reason to check.
 - The Fox Den (action `command_center`) shows level, daily missions, badges, focus time and the apps opened most often.
 - Points can only be earned by not using the phone: with focus sessions and by turning back from a delayed app.

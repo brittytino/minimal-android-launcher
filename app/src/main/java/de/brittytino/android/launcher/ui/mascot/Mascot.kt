@@ -46,7 +46,7 @@ fun Mascot(
         if (isReducedMotion(context)) SceneMotion.OFF else LauncherPreferences.scene().motion()
     }
     var rendered by remember { mutableStateOf(false) }
-    val view = remember { MascotView(context) { rendered = true } }
+    val view = remember { MascotView(context) { rendered = it } }
 
     LifecycleResumeEffect(view) {
         view.resume()

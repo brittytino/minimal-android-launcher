@@ -16,6 +16,7 @@
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/legal_info_appbar"
+            app:titleTextAppearance="@style/ScreenTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
@@ -32,6 +33,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="10dp">
+
+            <de.brittytino.android.launcher.ui.mascot.FoxHintView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="10dp"
+                android:paddingBottom="8dp"
+                app:foxPose="@drawable/mascot_wave"
+                app:foxText="@string/fox_legal" />
 
             <de.brittytino.android.launcher.ui.util.HtmlTextView
                 android:layout_width="match_parent"

@@ -34,8 +34,7 @@
                 android:minHeight="?actionBarSize"
                 android:padding="@dimen/appbar_padding"
                 android:text="@string/pin_shortcut_title"
-                android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title"
-                android:textSize="30sp"
+                android:textAppearance="@style/ScreenTitle"
                 app:layout_constraintEnd_toStartOf="@id/pin_shortcut_close"
                 app:layout_constraintStart_toStartOf="parent" />
 
@@ -55,6 +54,14 @@
                 app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+
+        <de.brittytino.android.launcher.ui.mascot.FoxHintView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="8dp"
+            app:foxPose="@drawable/mascot_wave"
+            app:foxText="@string/fox_pin_shortcut" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

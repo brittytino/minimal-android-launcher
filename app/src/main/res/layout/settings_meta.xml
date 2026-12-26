@@ -21,6 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_show_tutorial"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Button
@@ -28,17 +29,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_reset"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Space
             android:layout_width="match_parent"
-            android:layout_height="64sp" />
+            android:layout_height="24dp" />
 
         <Button
             android:id="@+id/settings_meta_button_view_code"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_view_code"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Button
@@ -46,6 +49,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_view_docs"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Button
@@ -53,17 +57,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_report_bug"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Space
             android:layout_width="match_parent"
-            android:layout_height="64sp" />
+            android:layout_height="24dp" />
 
         <Button
             android:id="@+id/settings_meta_button_join_chat"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_join_chat"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <!--<Button
@@ -71,6 +77,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_contact"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />-->
 
         <Button
@@ -78,6 +85,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_fork_contact"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Button
@@ -85,17 +93,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_donate"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Space
             android:layout_width="match_parent"
-            android:layout_height="64sp" />
+            android:layout_height="24dp" />
 
         <Button
             android:id="@+id/settings_meta_button_privacy"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_privacy"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Button
@@ -103,6 +113,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/settings_meta_licenses"
+            android:layout_marginBottom="8dp"
             android:textAllCaps="false" />
 
         <Space

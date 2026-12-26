@@ -44,14 +44,15 @@
 
             <TextView
                 android:id="@+id/list_heading"
+                android:drawableStart="@drawable/fox_face"
+                android:drawablePadding="8dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:minHeight="?actionBarSize"
                 android:padding="@dimen/appbar_padding"
                 android:text="@string/activity_select_action_title"
-                android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title"
-                android:textSize="24sp"
+                android:textAppearance="@style/ScreenTitle"
                 app:layout_constraintEnd_toStartOf="@id/list_lock"
                 app:layout_constraintStart_toEndOf="@id/list_settings"
                 app:layout_constraintTop_toTopOf="parent" />

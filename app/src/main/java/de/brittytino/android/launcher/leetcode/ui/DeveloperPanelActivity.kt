@@ -1,5 +1,14 @@
 package de.brittytino.android.launcher.leetcode.ui
 
+import de.brittytino.android.launcher.R
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.res.stringResource
+import de.brittytino.android.launcher.ui.settings.TactileButton
+import de.brittytino.android.launcher.ui.home.SpeechBubble
+import de.brittytino.android.launcher.ui.mascot.MascotMood
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.FoxHint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -130,7 +139,7 @@ fun DeveloperPanelScreen(viewModel: DeveloperPanelViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Dev Panel", style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
+            Text(stringResource(R.string.action_developer_panel), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onBackground)
             if (myProfile != null) {
                IconButton(onClick = { viewModel.sync(myProfile!!.username, true) }) {
                    Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f))
@@ -173,6 +182,7 @@ fun DeveloperPanelScreen(viewModel: DeveloperPanelViewModel) {
             SetupScreen(onSync = { username -> viewModel.sync(username, true) }, loading = loading)
         } else {
             LazyColumn(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                item { FoxHint(stringResource(R.string.fox_developer)) }
                 item {
                     ProfileCard(user = myProfile!!, isMe = true)
                 }
@@ -233,15 +243,8 @@ fun SetupScreen(onSync: (String) -> Unit, loading: Boolean) {
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(32.dp).fillMaxWidth()
         ) {
-            Icon(
-                imageVector = Icons.Default.Add, // Placeholder, maybe use code icon
-                contentDescription = null,
-                modifier = Modifier.size(64.dp),
-                tint = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(24.dp))
-            Text("Welcome to Developer Panel", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
-            Text("Track your LeetCode consistency", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))
+            SpeechBubble(stringResource(R.string.fox_developer_setup))
+            Mascot(MascotMood.IDLE, Modifier.weight(1f, fill = false).widthIn(max = 320.dp).aspectRatio(1f))
             
             Spacer(modifier = Modifier.height(32.dp))
             
@@ -260,17 +263,15 @@ fun SetupScreen(onSync: (String) -> Unit, loading: Boolean) {
                 )
             )
             Spacer(modifier = Modifier.height(24.dp))
-            Button(
-                onClick = { onSync(username) }, 
+            TactileButton(
+                onClick = { onSync(username) },
                 enabled = !loading && username.isNotBlank(),
-                modifier = Modifier.fillMaxWidth().height(50.dp),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                modifier = Modifier.fillMaxWidth()
             ) {
                 if (loading) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
                 } else {
-                    Text("Connect Profile", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.developer_panel_connect))
                 }
             }
         }

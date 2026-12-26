@@ -265,4 +265,5 @@
         <string name="settings_mindful_focus_mode_key" translatable="false">mindful.focus_mode</string>
         <string name="settings_mindful_escalating_delay_key" translatable="false">mindful.escalating_delay</string>
         <string name="settings_mindful_visit_timer_key" translatable="false">mindful.visit_timer</string>
+        <string name="settings_mindful_evening_note_key" translatable="false">mindful.evening_note</string>
 </resources>

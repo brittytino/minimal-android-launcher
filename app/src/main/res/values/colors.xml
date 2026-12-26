@@ -19,5 +19,10 @@
     <color name="focus_background_light">#E6F1FB</color>
     <color name="focus_text_light">#14233A</color>
     <color name="focus_accent_light">#B8470B</color>
+
+    <!-- the companion -->
+    <color name="fox_fur">#F2913D</color>
+    <color name="fox_cream">#FFF4E3</color>
+    <color name="fox_brown">#4A2814</color>
 </resources>
 

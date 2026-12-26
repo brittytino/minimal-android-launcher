@@ -1,5 +1,6 @@
 package de.brittytino.android.launcher.ui.settings
 
+import androidx.viewpager2.widget.ViewPager2
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.Resources
@@ -74,6 +75,9 @@ class SettingsActivity : UIObjectActivity() {
         TabLayoutMediator(binding.settingsTabs, binding.settingsViewpager) { tab, position ->
             tab.text = sectionsPagerAdapter.getPageTitle(position)
         }.attach()
+        binding.settingsViewpager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) = binding.settingsFox.say(FOX_HINTS[position])
+        })
     }
 
     override fun onStart() {
@@ -106,6 +110,12 @@ private val TAB_TITLES = arrayOf(
     R.string.settings_tab_actions,
     R.string.settings_tab_launcher,
     R.string.settings_tab_meta
+)
+
+private val FOX_HINTS = intArrayOf(
+    R.string.fox_settings_actions,
+    R.string.fox_settings_launcher,
+    R.string.fox_settings_meta
 )
 
 class SettingsSectionsPagerAdapter(private val activity: FragmentActivity) :

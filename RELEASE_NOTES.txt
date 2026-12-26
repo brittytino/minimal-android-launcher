@@ -5,6 +5,8 @@ Unreleased
 *   **New look:** Living landscape which follows the time of day, new colors, tactile buttons and transitions with depth.
 *   **Fox Den:** Levels, daily missions, badges, streaks and statistics. Points are only given for staying away from the phone.
 *   **Friendlier words and fonts:** The fox guides you through the app and has a helpful line for you on the home screen.
+*   **A new face:** The fox is the new app icon and accompanies you on every screen.
+*   **Notes from your fox:** A few warm words when a focus session is complete and in the evening. Silent, and never more than that.
 *   **Focus for everyone:** Presets for work, study, reading, family and friends, moving and resting.
 *   **Growing delays:** Delayed apps take longer with every visit. Can be turned off in the settings.
 *   **Time limits:** Decide how long you want to stay before a delayed app opens.

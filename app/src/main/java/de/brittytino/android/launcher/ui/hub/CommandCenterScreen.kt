@@ -152,7 +152,6 @@ private fun ColumnScope.Hero(
     Mascot(
         mood = if (player.missionsCompleted > 0) MascotMood.HAPPY else MascotMood.IDLE,
         modifier = mascotModifier
-            .fillMaxWidth()
             .aspectRatio(1f)
             .semantics { contentDescription = description },
         rank = player.rank,

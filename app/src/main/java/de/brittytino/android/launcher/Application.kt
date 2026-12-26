@@ -1,5 +1,6 @@
 package de.brittytino.android.launcher
 
+import de.brittytino.android.launcher.mindful.FoxNotes
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -120,6 +121,10 @@ class Application : android.app.Application() {
             customAppNames = LauncherPreferences.apps().customNames()
         } else if (pref == LauncherPreferences.apps().keys().pinnedShortcuts()) {
             loadApps()
+        } else if (pref == FocusModeRepository.KEY_FOCUS_STATE) {
+            FoxNotes.scheduleSessionEnd(this, focusController)
+        } else if (pref == LauncherPreferences.mindful().keys().eveningNote()) {
+            FoxNotes.scheduleEvening(this)
         }
     }
 
@@ -199,6 +204,9 @@ class Application : android.app.Application() {
         loadApps()
 
         createNotificationChannels(this)
+        // alarms don't survive a restart of the device, but the launcher is always started then
+        FoxNotes.scheduleSessionEnd(this, focusController)
+        FoxNotes.scheduleEvening(this)
     }
 
     fun getCustomAppNames(): HashMap<AbstractAppInfo, String> {

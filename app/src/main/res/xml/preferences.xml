@@ -34,6 +34,11 @@
             android:title="@string/settings_mindful_visit_timer"
             android:summary="@string/settings_mindful_visit_timer_summary"
             android:defaultValue="true" />
+        <SwitchPreference
+            android:key="@string/settings_mindful_evening_note_key"
+            android:title="@string/settings_mindful_evening_note"
+            android:summary="@string/settings_mindful_evening_note_summary"
+            android:defaultValue="true" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -101,7 +106,7 @@
             android:title="@string/settings_theme_font"
             android:entryValues="@array/settings_theme_font_values"
             android:entries="@array/settings_theme_font_items"
-            android:defaultValue="MONTSERRAT"
+            android:defaultValue="FOX"
             app:useSimpleSummaryProvider="true"/>
 
         <SwitchPreference
@@ -114,7 +119,7 @@
             android:title="@string/settings_theme_background"
             android:entries="@array/settings_theme_background_items"
             android:entryValues="@array/settings_theme_background_values"
-            android:defaultValue="DIM"
+            android:defaultValue="SOLID"
             app:useSimpleSummaryProvider="true"/>
         <SwitchPreference
             android:key="@string/settings_theme_monochrome_icons_key"
@@ -131,7 +136,7 @@
             android:title="@string/settings_theme_font"
             android:entryValues="@array/settings_theme_font_values"
             android:entries="@array/settings_theme_font_items"
-            android:defaultValue="MONTSERRAT"
+            android:defaultValue="FOX"
             app:useSimpleSummaryProvider="true"/>
         <de.brittytino.android.launcher.preferences.ColorPreference
             android:key="@string/settings_clock_color_key"

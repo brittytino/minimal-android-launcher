@@ -1,5 +1,8 @@
 package de.brittytino.android.launcher.ui.settings.delay
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.res.stringResource
+import de.brittytino.android.launcher.ui.mascot.FoxHint
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -83,12 +86,16 @@ fun AppLaunchDelayScreen(viewModel: AppLaunchDelayViewModel = viewModel(), onBac
     }
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        FoxHint(
+            stringResource(R.string.fox_delay),
+            Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)
+        )
         // Search Bar
         OutlinedTextField(
             value = searchQuery,
             onValueChange = viewModel::onSearchQueryChanged,
             modifier = Modifier.fillMaxWidth().padding(16.dp),
-            placeholder = { Text("Search apps") },
+            placeholder = { Text(stringResource(R.string.delay_search)) },
             leadingIcon = {
                 IconButton(onClick = onBack) {
                     Icon(
@@ -99,6 +106,7 @@ fun AppLaunchDelayScreen(viewModel: AppLaunchDelayViewModel = viewModel(), onBac
                 }
             },
             singleLine = true,
+            shape = RoundedCornerShape(28.dp),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = Color.Transparent,
                 unfocusedContainerColor = Color.Transparent,

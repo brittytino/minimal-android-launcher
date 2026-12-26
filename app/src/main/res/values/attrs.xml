@@ -3,4 +3,9 @@
     <!-- translucent surfaces which float on top of the wallpaper -->
     <attr name="panelColor" format="color" />
     <attr name="panelOutlineColor" format="color" />
+
+    <declare-styleable name="FoxHintView">
+        <attr name="foxText" format="string" />
+        <attr name="foxPose" format="reference" />
+    </declare-styleable>
 </resources>

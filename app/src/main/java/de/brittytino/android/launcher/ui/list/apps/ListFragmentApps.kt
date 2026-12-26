@@ -1,5 +1,6 @@
 package de.brittytino.android.launcher.ui.list.apps
 
+import androidx.core.view.isVisible
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.SharedPreferences
@@ -108,6 +109,13 @@ class ListFragmentApps : Fragment(), UIObject {
                     }
                 }
             adapter = appsRecyclerAdapter
+            appsRecyclerAdapter.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {
+                override fun onChanged() {
+                    // the list is also empty until the apps are loaded
+                    binding.listAppsEmpty.isVisible = appsRecyclerAdapter.itemCount == 0 &&
+                            !binding.listAppsSearchview.query.isNullOrBlank()
+                }
+            })
             WheelEffect.attachTo(this)
             if (LauncherPreferences.functionality().searchAutoCloseKeyboard()) {
                 addOnScrollListener(object : RecyclerView.OnScrollListener() {

@@ -80,6 +80,9 @@
         <receiver
             android:name=".mindful.VisitTimerReceiver"
             android:exported="false" />
+        <receiver
+            android:name=".mindful.FoxNotesReceiver"
+            android:exported="false" />
 
         <activity
             android:name=".ui.HomeActivity"

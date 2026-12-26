@@ -21,6 +21,7 @@ The settings can be opened by binding the Settings action to a gesture (this is 
 
 * `Slower every time`: delayed apps take 2 seconds longer with every visit, up to 30 seconds. Resets at midnight.
 * `Ask how long I want to stay`: decide how long you want to stay before a delayed app opens.
+* `A good night note`: one silent notification in the evening about your day, enabled by default.
 
 ## Appearance
 
