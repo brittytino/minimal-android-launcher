@@ -14,14 +14,16 @@ T_Launcher is a sophisticated Android home screen designed to eliminate distract
 > **T Launcher is a continuation and significant rework of the unmaintained project originally created by Finn Glas. While inspired by the original architecture, the current codebase introduces substantial changes in design, enforcement logic, and user experience.**
 
 <p align=center>
-  <img src=docs/screenshots/1.jpeg alt=Home Screen width=23%>
-  <img src=docs/screenshots/3.jpeg alt=App Drawer width=23%>
-  <img src=docs/screenshots/2.jpeg alt=Settings width=23%>
-  <img src=docs/screenshots/4.jpeg alt=Focus Mode width=23%>
+  <img src=docs/screenshots/1.jpeg alt="Home Screen" width=23%>
+  <img src=docs/screenshots/3.jpeg alt="App Menu" width=23%>
+  <img src=docs/screenshots/2.jpeg alt="Settings" width=23%>
+  <img src=docs/screenshots/4.jpeg alt="Focus Mode" width=23%>
 </p>
 <p align=center>
-  <img src=docs/screenshots/5.jpeg alt=Dev Panel width=23%>
-  <img src=docs/screenshots/6.jpeg alt=Launch Delay width=23%>
+  <img src=docs/screenshots/5.jpeg alt="Fox Den" width=23%>
+  <img src=docs/screenshots/6.jpeg alt="Launch Delay" width=23%>
+  <img src=docs/screenshots/7.jpeg alt="Focus Session" width=23%>
+  <img src=docs/screenshots/8.jpeg alt="Fox Wallpapers" width=23%>
 </p>
 
 ## Philosophy

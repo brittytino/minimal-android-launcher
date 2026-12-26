@@ -1,4 +1,4 @@
-Unreleased
+v1.0.18 (Release 118)
 
 ## What's New
 *   **Your wallpaper is yours:** The daily wallpaper is gone, the launcher never changes the wallpaper of your phone. Choose between it and five fox wallpapers which are only shown on the home screen. If an older version has replaced your wallpaper, please choose yours again once.
