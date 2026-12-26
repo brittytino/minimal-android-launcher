@@ -1,8 +1,14 @@
 Unreleased
 
 ## What's New
+*   **Your wallpaper is yours:** The daily wallpaper is gone, the launcher never changes the wallpaper of your phone. Choose between it and five fox wallpapers which are only shown on the home screen. If an older version has replaced your wallpaper, please choose yours again once.
+*   **One design everywhere:** New setup, settings, app menu, action chooser, widgets and dialogs, all made of the same components.
+*   **Focus plan:** Focus time which starts by itself.
+*   **Backup and restore:** Settings, gestures, delays and progress in one file.
+*   **Goodbye page:** Helps you to leave without losing anything.
+*   **Little things:** A badge for new apps, a widget with four favorite apps, launch delays in the app menu.
 *   **A 3D companion:** A little fox lives on the home screen. It waves, looks around, meditates while you focus and falls asleep when you leave the phone alone.
-*   **New look:** Living landscape which follows the time of day, new colors, tactile buttons and transitions with depth.
+*   **New look:** New colors, tactile buttons and transitions with depth.
 *   **Fox Den:** Levels, daily missions, badges, streaks and statistics. Points are only given for staying away from the phone.
 *   **Friendlier words and fonts:** The fox guides you through the app and has a helpful line for you on the home screen.
 *   **A new face:** The fox is the new app icon and accompanies you on every screen.

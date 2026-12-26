@@ -47,17 +47,20 @@ We follow an Evolutionary Agile approach.
 
 *   **Focus Enforcement:**
     *   **Focus Mode:** Strict 15-minute cooldowns, blocked apps, and intentional friction.
-    *   **Launch Delays:** Customizable pauses (3-15s) before opening problematic apps.
+    *   **Focus Plan:** Focus time which starts by itself on the days you choose.
+    *   **Launch Delays:** Customizable pauses (5 seconds to 5 minutes) before opening problematic apps.
     *   **Growing Delay:** Every visit to a delayed app costs more time than the last one.
     *   **Time Limits:** Decide how long you want to stay before the app opens, and be reminded when the time is up.
 *   **A Companion Which Likes It Quiet:**
     *   **The Fox:** A 3D fox lives on your home screen. It waves when you come back, meditates while you focus and falls asleep when you leave the phone alone.
     *   **For Everyone:** Presets for work, study, reading, family time, exercise and rest. Large text is supported, and phones which can't keep up get a still image.
     *   **Fox Den:** Levels, daily missions, badges and streaks. Points are only given for focus sessions and for turning back, never for opening or tapping anything.
-    *   **Living Landscape:** The sky follows the time of day. It can be turned off to show your wallpaper.
-*   **Dynamic Aesthetics:**
-    *   **Motivational Engine:** Daily high-contrast wallpapers with productivity-focused quotes.
-    *   **Adaptive Theme:** Seamless Light/Dark mode integration across the entire UI.
+    *   **Your Wallpaper or Mine:** The launcher never changes your phone's wallpaper. Five fox wallpapers can be shown behind the home screen instead.
+    *   **One Design:** Every screen, sub-screen and dialog looks and works the same, in dark, black and light.
+*   **From Moving In to Goodbye:**
+    *   **Guided Setup:** Wallpaper, gestures, tempting apps and notifications in a few skippable steps.
+    *   **Backup:** Save and restore settings, gestures, delays and progress as a file.
+    *   **Goodbye Page:** Leave without losing anything.
 *   **Developer Tools:**
     *   **LeetCode Integration:** Built-in dashboard to track daily coding consistency.
     *   **Heatmap & Stats:** Visual progress tracking directly on your home screen.

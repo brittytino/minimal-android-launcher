@@ -22,6 +22,7 @@ import de.brittytino.android.launcher.apps.AbstractAppInfo
 import de.brittytino.android.launcher.apps.AbstractDetailedAppInfo
 import de.brittytino.android.launcher.apps.isPrivateSpaceLocked
 import de.brittytino.android.launcher.preferences.LauncherPreferences
+import de.brittytino.android.launcher.preferences.PREFERENCE_VERSION
 import de.brittytino.android.launcher.preferences.migratePreferencesToNewVersion
 import de.brittytino.android.launcher.preferences.resetPreferences
 import kotlinx.coroutines.CoroutineScope
@@ -173,12 +174,15 @@ class Application : android.app.Application() {
         val preferences = PreferenceManager.getDefaultSharedPreferences(this)
         LauncherPreferences.init(preferences, this.resources)
 
+        // The setup may be interrupted, for example while the user chooses a wallpaper.
+        val isSetUp = LauncherPreferences.internal().versionCode() == PREFERENCE_VERSION
+
         // Try to restore old preferences
         migratePreferencesToNewVersion(this)
 
         // First time opening the app: set defaults
         // The tutorial is started from HomeActivity#onStart, as starting it here is blocked by android
-        if (!LauncherPreferences.internal().started()) {
+        if (!LauncherPreferences.internal().started() && !isSetUp) {
             resetPreferences(this)
         }
 

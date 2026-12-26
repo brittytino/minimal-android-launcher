@@ -11,6 +11,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.HourglassTop
 import androidx.compose.material.icons.rounded.Logout
@@ -172,7 +173,7 @@ internal fun HubPage(onOpen: (SettingsPage) -> Unit, onClose: () -> Unit) {
             RowDivider()
             LinkRow(
                 stringResource(R.string.settings_page_about), stringResource(R.string.settings_page_about_summary),
-                Icons.Rounded.Favorite, colors.tertiary
+                Icons.Rounded.Info, colors.tertiary
             ) { onOpen(SettingsPage.ABOUT) }
             RowDivider()
             LinkRow(

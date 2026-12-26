@@ -2,8 +2,8 @@ T_Launcher is a sophisticated Android home screen designed to eliminate distract
 
 KEY FEATURES:
 
-• Dynamic Motivational Engine
-Every day generates a new high-contrast wallpaper with unique geometric patterns (Bauhaus, Cyber, Hexagon) and motivational quotes to keep you focused.
+• A Fox Which Likes It Quiet
+A 3D fox lives on your home screen. It meditates while you focus and falls asleep when you put the phone down. It only earns points when you stay away from the phone.
 
 • Developer Panel
 Built-in LeetCode dashboard featuring:
@@ -29,9 +29,9 @@ Supports swipes, edge gestures, volume buttons, and custom drawings.
 
 CUSTOMIZATION:
 
-• Multiple wallpaper patterns
-• Advanced color theory palettes
-• 50+ motivational quotes
+• Your own wallpaper or one of five fox wallpapers
+• Dark, black, light and dynamic colors
+• Backup and restore
 • Gesture-based app launching
 • Customizable shortcuts and actions
 

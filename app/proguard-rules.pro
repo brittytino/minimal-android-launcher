@@ -55,6 +55,3 @@
 -keep class de.brittytino.android.launcher.preferences.** { *; }
 -keep class de.brittytino.android.launcher.preferences.theme.** { *; }
 
-# Keep Wallpaper Manager Helper
--keep class de.brittytino.android.launcher.wallpaper.WallpaperManagerHelper { *; }
-

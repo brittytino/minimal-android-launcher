@@ -207,7 +207,7 @@
     <string name="settings_meta_show_tutorial">View T Launcher Tutorial</string>
 
     <string name="settings_meta_reset">Reset Settings</string>
-    <string name="settings_meta_reset_confirm">You are going to discard all your preferences. Continue?</string>
+    <string name="settings_meta_reset_confirm">All your settings and gestures are forgotten. Save a backup first if you might miss them.</string>
 
     <string name="settings_meta_view_code">View source code</string>
     <string name="settings_meta_report_bug">Report a bug</string>
@@ -355,7 +355,7 @@
     </ul>
      T Launcher <strong>will never collect any data</strong>. In particular, T Launcher does not use the accessibility service to collect any data.]]></string>
     <string name="dialog_consent_accessibility_title">Activating the Accessibility Service</string>
-    <string name="dialog_consent_accessibility_ok">Activate Accessibility Service</string>
+    <string name="dialog_consent_accessibility_ok">Activate service</string>
     <string name="settings_meta_licenses">Open Source Licenses</string>
     <string name="legal_info_title">Open Source Licenses</string>
     <string name="toast_activity_not_found_search_web">No app found to handle search.</string>
@@ -733,7 +733,7 @@
     <string name="backup_restored">Everything is back in its place</string>
     <string name="backup_invalid">I can\'t read this file. Is it one of my backups?</string>
     <string name="backup_section_fresh">Fresh start</string>
-    <string name="reset_summary">Everything goes back to how it was on day one</string>
+    <string name="reset_summary">Settings and gestures start over. Your fox keeps its level</string>
     <string name="gestures_swipes">Swipes</string>
     <string name="gestures_taps">Taps and buttons</string>
     <string name="gestures_two_fingers">With two fingers</string>

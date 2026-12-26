@@ -56,7 +56,7 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                         @Preference(name = "color_theme", type = ColorTheme.class, defaultValue = "DEFAULT"),
                         @Preference(name = "background", type = Background.class, defaultValue = "SOLID"),
                         @Preference(name = "font", type = Font.class, defaultValue = "FOX"),
-                        @Preference(name = "text_shadow", type = boolean.class, defaultValue = "false"),
+                        @Preference(name = "text_shadow", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "monochrome_icons", type = boolean.class, defaultValue = "false"),
                 }),
                 @PreferenceGroup(name = "clock", prefix = "settings_clock_", suffix = "_key", value = {

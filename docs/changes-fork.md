@@ -32,7 +32,8 @@ The decision to create a hard fork was made two years later.-->
 
 ## Visual
 
-- This app uses the system wallpaper instead of a custom solution.
+- The wallpaper of the phone is shown and never changed. Optional fox wallpapers are only drawn on the home screen.
+- All screens and dialogs are made of the same few components (`ui/components`).
 - Rounded fonts (Fredoka and Nunito, bundled) which fit the companion, other fonts can be selected.
 - Font Awesome Icons were replaced by Material icons.
 - The gear button on the home screen was removed. A smaller button is shown at the top right when necessary.
@@ -41,7 +42,7 @@ The decision to create a hard fork was made two years later.-->
 
 ## Companion and Fox Den
 
-- A 3D fox lives in a landscape on the home screen, whose sky follows the time of day. Both can be turned off in the settings.
+- A 3D fox lives on the home screen. It can be turned off in the settings.
   - Swipes work everywhere, including on the fox. A tap on it opens the Fox Den.
   - It falls asleep after a few seconds. After that nothing is rendered, so it doesn't use any power.
   - It doesn't move when animations are disabled in the system settings or when power saving is active.
@@ -56,6 +57,7 @@ The decision to create a hard fork was made two years later.-->
 
 - Focus sessions have a planned duration and can be for anything: work, study, reading, family and friends, moving or resting.
 - The delay in front of an app grows with every visit and resets at midnight.
+- Focus sessions can start by themselves on chosen days (focus plan).
 - Before a delayed app opens, a time limit can be set. When it is over, the launcher asks whether you are done.
 
 ## Search
@@ -78,3 +80,9 @@ The complete list of changes can be viewed [here](https://github.com/brittytino/
 
 [original-repo]: https://github.com/finnmglas/Launcher
 [hack-font]: https://sourcefoundry.org/hack/
+
+## Moving in and out
+
+- The setup asks for everything which matters: wallpaper, gestures, tempting apps, notifications, home screen. Every step can be skipped.
+- Settings and progress can be saved to a file and restored.
+- A goodbye page helps to leave without losing anything.

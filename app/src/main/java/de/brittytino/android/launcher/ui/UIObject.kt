@@ -41,9 +41,12 @@ fun setWindowFlags(window: Window, homeScreen: Boolean) {
 
     if (!homeScreen) {
         LauncherPreferences.theme().background().applyToWindow(window)
-
+    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        // Otherwise there is a black bar next to the camera when the status bar is hidden.
+        window.attributes = window.attributes.apply {
+            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
     }
-
 }
 
 
