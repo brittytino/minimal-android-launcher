@@ -111,8 +111,8 @@ internal class MascotView(
         private var greet = true
         private var dirty = true
 
-        /** Whether the size of the last frame is outdated. */
-        private var resized = false
+        /** The surface only gets its new size after a frame was drawn in the old one. */
+        private var framesAfterResize = 0
 
         /** Seconds since something happened. */
         private var idleFor = 0f
@@ -147,7 +147,7 @@ internal class MascotView(
             viewWidth = width
             viewHeight = height
             dirty = true
-            resized = true
+            framesAfterResize = 2
             lock.notifyAll()
         }
 
@@ -162,8 +162,6 @@ internal class MascotView(
                 val source = resources.openRawResource(R.raw.mascot_fragment)
                     .bufferedReader().use { it.readText() }
                 egl = EglSurface(texture)
-                // there has to be a surface before anything can be compiled
-                bufferSize().let { (width, height) -> egl.prepare(width, height) }
                 renderFrames(egl, MascotProgram(source))
             } catch (_: InterruptedException) {
             } catch (e: RuntimeException) {
@@ -190,7 +188,6 @@ internal class MascotView(
                     }
                     if (finished) return
                     current = this@MascotView.state
-                    resized = false
                     if (greet) {
                         greet = false
                         idleFor = 0f
@@ -202,10 +199,9 @@ internal class MascotView(
                 last = start
 
                 val still = animate(current, delta)
-                val (width, height) = bufferSize()
-                egl.prepare(width, height)
+                val (width, height) = imageSize()
                 program.draw(
-                    width, height, animator.time, animator.pose, current.rank, current.light
+                    width, height, egl, animator.time, animator.pose, current.rank, current.light
                 )
                 if (!egl.swap()) return
                 if (first) {
@@ -217,7 +213,11 @@ internal class MascotView(
 
                 synchronized(lock) {
                     // Something may have happened while the frame was drawn.
-                    if (still && this@MascotView.state == current && input.get().isEmpty() && !greet && !resized) dirty = false
+                    if (framesAfterResize > 0) {
+                        framesAfterResize--
+                    } else if (still && this@MascotView.state == current && input.get().isEmpty() && !greet) {
+                        dirty = false
+                    }
                 }
                 val remaining = FRAME_SECONDS - (System.nanoTime() - start) / 1e9f
                 if (remaining > 0.001f) sleep((remaining * 1000).toLong())
@@ -247,7 +247,7 @@ internal class MascotView(
             return settles && idleFor > REST_AFTER && animator.isResting
         }
 
-        private fun bufferSize(): Pair<Int, Int> {
+        private fun imageSize(): Pair<Int, Int> {
             val (width, height) = synchronized(lock) { viewWidth to viewHeight }
             val scale = minOf(1f, MAX_PIXELS / maxOf(width, height, 1).toFloat()) * quality
             return (width * scale).roundToInt().coerceAtLeast(1) to
