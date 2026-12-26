@@ -2,7 +2,7 @@ package de.brittytino.android.launcher.ui.list.apps
 
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
-import de.brittytino.android.launcher.ui.scene3d.isReducedMotion
+import de.brittytino.android.launcher.ui.mascot.isReducedMotion
 import kotlin.math.abs
 
 /**

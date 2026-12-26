@@ -71,7 +71,7 @@ enum class LauncherAction(
     COMMAND_CENTER(
         "command_center",
         R.string.command_center,
-        R.drawable.baseline_core_24,
+        R.drawable.baseline_pets_24,
         { context ->
             context.startActivity(
                 Intent(context, CommandCenterActivity::class.java)

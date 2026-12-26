@@ -11,6 +11,17 @@ The settings can be opened by binding the Settings action to a gesture (this is 
 
 [^1]: i.e., the 'All Apps', 'Favorite Apps', and 'Private Space' views.
 
+## Companion
+
+* `Show the companion`: the fox on the home screen, with level, streak and focus time.
+* `Landscape`: hills and a sky which follows the time of day, instead of the wallpaper.
+* `Motion`: `Always moving`, `Falls asleep after a few seconds` (default) or `Still image`.
+
+## Focus
+
+* `Growing delay`: delayed apps take 2 seconds longer with every visit, up to 30 seconds. Resets at midnight.
+* `Ask for a time limit`: decide how long you want to stay before a delayed app opens.
+
 ## Appearance
 
 ### Choose a wallpaper
@@ -51,7 +62,7 @@ to increase legibility.
 * `Blur` tries to blur the wallpaper. This is not possible on all devices. Some older devices don't support the operation. Also blur can be temporarily unavailable when the device is in power saving mode. In these case, `Dim` is used as a fallback.
 * `Solid` sets the background to a solid color (depending on the color theme). For the light theme only this option is available.
 
-On the home screen and widget panels, the wallpaper is always shown unmodified.
+The default is `Solid`. On widget panels, and on the home screen if the landscape is turned off, the wallpaper is always shown unmodified.
 
 **type:**&nbsp;`dropdown`
 **options:**&nbsp;`Transparent`,`Dim`,`Blur`,`Solid`

@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="finnmglasTheme_background_color">#080B12</color>
-    <color name="finnmglasTheme_accent_color">#7DF0D0</color>
-    <color name="finnmglasTheme_text_color">#E8EDF5</color>
+    <color name="finnmglasTheme_background_color">#101B30</color>
+    <color name="finnmglasTheme_accent_color">#FF9D5C</color>
+    <color name="finnmglasTheme_text_color">#F3F6FC</color>
 
     <color name="darkTheme_background_color">#000</color>
-    <color name="darkTheme_accent_color">#444</color>
+    <color name="darkTheme_accent_color">#FF9D5C</color>
     <color name="darkTheme_text_color">#fff</color>
 
-    <color name="lightTheme_background_color">#fff</color>
-    <color name="lightTheme_accent_color">#9999ff</color>
-    <color name="lightTheme_text_color">#000</color>
+    <color name="lightTheme_background_color">#E6F1FB</color>
+    <color name="lightTheme_accent_color">#B8470B</color>
+    <color name="lightTheme_text_color">#14233A</color>
 
     <!-- home screen during a focus session -->
-    <color name="focus_background_dark">#05070B</color>
+    <color name="focus_background_dark">#0B1430</color>
     <color name="focus_text_dark">#E8EDF5</color>
-    <color name="focus_accent_dark">#7DF0D0</color>
-    <color name="focus_background_light">#F6F8FA</color>
-    <color name="focus_text_light">#10151D</color>
-    <color name="focus_accent_light">#00695A</color>
+    <color name="focus_accent_dark">#FFD05A</color>
+    <color name="focus_background_light">#E6F1FB</color>
+    <color name="focus_text_light">#14233A</color>
+    <color name="focus_accent_light">#B8470B</color>
 </resources>
 

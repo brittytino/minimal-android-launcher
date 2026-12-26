@@ -41,7 +41,8 @@
         <item name="android:textColorPrimary">?android:textColor</item>
         <item name="android:textColorHint">?android:textColor</item>
 
-        <item name="android:buttonStyle">@style/Widget.AppCompat.Button.Colored</item>
+        <item name="android:buttonStyle">@style/LauncherButton</item>
+        <item name="buttonStyle">@style/LauncherButton</item>
         <item name="colorButtonNormal">?colorAccent</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
 
@@ -51,9 +52,20 @@
         <item name="android:windowAnimationStyle">@style/WindowDepthTransition</item>
         <item name="android:alertDialogTheme">@style/LauncherAlertDialogTheme</item>
         <item name="alertDialogTheme">@style/LauncherAlertDialogTheme</item>
-        <item name="panelColor">#B3161D2A</item>
-        <item name="panelOutlineColor">#2EFFFFFF</item>
-        <item name="android:textColorPrimaryInverse">#00382E</item>
+        <item name="panelColor">#1A2946</item>
+        <item name="panelOutlineColor">#2F436B</item>
+        <item name="android:textColorPrimaryInverse">#351400</item>
+    </style>
+
+    <!-- Buttons have an edge at the bottom and are pressed into the screen -->
+    <style name="LauncherButton" parent="Widget.AppCompat.Button.Colored">
+        <item name="android:background">@drawable/button_tactile</item>
+        <item name="android:textColor">?android:textColorPrimaryInverse</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
     </style>
 
     <style name="launcherHomeTheme" parent="launcherBaseTheme">
@@ -69,9 +81,9 @@
         <item name="android:colorBackground">@color/darkTheme_background_color</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/darkTheme_text_color</item>
-        <item name="panelColor">#CC101010</item>
-        <item name="panelOutlineColor">#2EFFFFFF</item>
-        <item name="android:textColorPrimaryInverse">#FFFFFF</item>
+        <item name="panelColor">#0F1828</item>
+        <item name="panelOutlineColor">#2F436B</item>
+        <item name="android:textColorPrimaryInverse">#351400</item>
     </style>
 
     <style name="colorThemeDefault">
@@ -81,9 +93,9 @@
         <item name="android:colorBackground">@color/finnmglasTheme_background_color</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/finnmglasTheme_text_color</item>
-        <item name="panelColor">#B3161D2A</item>
-        <item name="panelOutlineColor">#2EFFFFFF</item>
-        <item name="android:textColorPrimaryInverse">#00382E</item>
+        <item name="panelColor">#1A2946</item>
+        <item name="panelOutlineColor">#2F436B</item>
+        <item name="android:textColorPrimaryInverse">#351400</item>
     </style>
 
     <style name="colorThemeLight" tools:keep="@style/colorThemeLight">
@@ -95,9 +107,9 @@
         <item name="android:textColor">@color/lightTheme_text_color</item>
         <item name="android:alertDialogTheme">@style/Theme.AppCompat.Light.Dialog.Alert</item>
         <item name="alertDialogTheme">@style/Theme.AppCompat.Light.Dialog.Alert</item>
-        <item name="panelColor">#F0F3F6</item>
-        <item name="panelOutlineColor">#1F000000</item>
-        <item name="android:textColorPrimaryInverse">#000000</item>
+        <item name="panelColor">#FFFFFF</item>
+        <item name="panelOutlineColor">#C3D5E8</item>
+        <item name="android:textColorPrimaryInverse">#FFFFFF</item>
     </style>
 
     <style name="colorThemeDynamic">
@@ -108,8 +120,8 @@
         <item name="android:colorBackground">@color/material_dynamic_neutral10</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/material_dynamic_neutral_variant90</item>
-        <item name="panelColor">#B3161D2A</item>
-        <item name="panelOutlineColor">#2EFFFFFF</item>
+        <item name="panelColor">#1A2946</item>
+        <item name="panelOutlineColor">#2F436B</item>
         <item name="android:textColorPrimaryInverse">#FFFFFF</item>
     </style>
 
@@ -203,7 +215,7 @@
     </style>
 
     <style name="PopupMenuCustom" parent="@android:style/Widget.PopupMenu" tools:keep="@style/PopupMenuCustom">
-        <item name="android:popupBackground">#11161F</item>
+        <item name="android:popupBackground">#1A2946</item>
     </style>
 
     <style name="AlertDialogCustom" parent="Theme.AppCompat.Light.Dialog.Alert">

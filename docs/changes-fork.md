@@ -37,6 +37,24 @@ The decision to create a hard fork was made two years later.-->
 - Font Awesome Icons were replaced by Material icons.
 - The gear button on the home screen was removed. A smaller button is shown at the top right when necessary.
 
+- Default theme with a warm accent on night blue, matching light and black themes and tactile buttons.
+
+## Companion and Command Center
+
+- A 3D fox lives in a landscape on the home screen, whose sky follows the time of day. Both can be turned off in the settings.
+  - Swipes work everywhere, including on the fox. A tap on it opens the Command Center.
+  - It falls asleep after a few seconds. After that nothing is rendered, so it doesn't use any power.
+  - It doesn't move when animations are disabled in the system settings or when power saving is active.
+  - Every rank gives it something new to wear.
+- The Command Center shows level, daily missions, badges, focus time and the apps opened most often.
+- Points can only be earned by not using the phone: with focus sessions and by turning back from a delayed app.
+
+## Less distraction
+
+- Focus sessions have a planned duration.
+- The delay in front of an app grows with every visit and resets at midnight.
+- Before a delayed app opens, a time limit can be set. When it is over, the launcher asks whether you are done.
+
 ## Search
 
 - The search algorithm was modified to prefer matches at the beginning of the app name, i.e., when searching for `"te"`, `"termux"` is sorted before `"notes"`.

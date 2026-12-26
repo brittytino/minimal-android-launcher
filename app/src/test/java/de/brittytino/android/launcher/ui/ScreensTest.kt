@@ -12,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -31,6 +30,7 @@ import de.brittytino.android.launcher.ui.focus.FocusActiveScreen
 import de.brittytino.android.launcher.ui.focus.FocusModeDashboard
 import de.brittytino.android.launcher.ui.home.HomeScene
 import de.brittytino.android.launcher.ui.home.HomeTargets
+import de.brittytino.android.launcher.ui.home.skyAt
 import de.brittytino.android.launcher.ui.hub.CommandCenterScreen
 import de.brittytino.android.launcher.ui.settings.SceneTheme
 import de.brittytino.android.launcher.ui.settings.SettingsTheme
@@ -93,13 +93,11 @@ class ScreensTest {
     }
 
     @Composable
-    private fun Home(player: PlayerState) = SceneTheme {
-        Box(
-            Modifier.fillMaxSize()
-                .background(Brush.radialGradient(listOf(Color(0xFF141D2B), Color(0xFF05070B))))
-        ) {
-            HomeScene(player, rows = 4..11, backdrop = true, HomeTargets(LocalView.current) {})
-        }
+    private fun Home(player: PlayerState, hour: Float = 11f) = SceneTheme {
+        HomeScene(
+            player, rows = 4..11, backdrop = true,
+            targets = HomeTargets(LocalView.current) {}, sky = skyAt(hour)
+        )
     }
 
     @Composable
@@ -123,7 +121,7 @@ class ScreensTest {
                     focusedMillis = if (active) 16 * 60_000L else 0,
                     remainingMillis = if (active) 9 * 60_000L else null
                 ),
-                4, {}, {}, {}, {}, {}, {}, {}
+                player.rank, 4, {}, {}, {}, {}, {}, {}, {}
             )
         }
     }
@@ -136,10 +134,10 @@ class ScreensTest {
         )
     }
 
-    @Test @Config(qualifiers = PHONE) fun home() = render("home") { Home(player) }
+    @Test @Config(qualifiers = PHONE) fun home() = render("home") { Home(player, hour = 19f) }
     @Test @Config(qualifiers = PHONE) fun homeNew() = render("home_new") { Home(PlayerState()) }
     @Test @Config(qualifiers = LANDSCAPE) fun homeLandscape() = render("home_landscape") { Home(player) }
-    @Test @Config(qualifiers = TABLET) fun homeTablet() = render("home_tablet") { Home(player) }
+    @Test @Config(qualifiers = TABLET) fun homeTablet() = render("home_tablet") { Home(player, hour = 23f) }
 
     @Test @Config(qualifiers = TALL) fun commandCenter() = render("command_center") { CommandCenter() }
     @Test @Config(qualifiers = TABLET) fun commandCenterTablet() = render("command_center_tablet") { CommandCenter() }

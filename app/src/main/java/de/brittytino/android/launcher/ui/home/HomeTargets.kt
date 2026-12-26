@@ -3,13 +3,14 @@ package de.brittytino.android.launcher.ui.home
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 
-enum class HomeTarget { CORE, FOCUS }
+enum class HomeTarget { COMPANION, FOCUS }
 
 /**
  * Taps on the elements of [HomeScene].
@@ -24,6 +25,9 @@ class HomeTargets(private val view: View, private val onClick: (HomeTarget) -> U
     /** The element which is currently touched. */
     var pressed: HomeTarget? by mutableStateOf(null)
         private set
+
+    private val touchSlop = ViewConfiguration.get(view.context).scaledTouchSlop
+    private var down = Offset.Zero
 
     private val detector = GestureDetector(
         view.context,
@@ -47,7 +51,18 @@ class HomeTargets(private val view: View, private val onClick: (HomeTarget) -> U
     fun click(target: HomeTarget) = onClick(target)
 
     fun onTouchEvent(event: MotionEvent) {
-        detector.onTouchEvent(event)
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) down = Offset(event.x, event.y)
+        if (event.actionMasked == MotionEvent.ACTION_UP &&
+            (Offset(event.x, event.y) - down).getDistance() > touchSlop
+        ) {
+            // When the device is busy a swipe may arrive without any movement between down and up,
+            // which the detector mistakes for a tap.
+            val cancel = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL }
+            detector.onTouchEvent(cancel)
+            cancel.recycle()
+        } else {
+            detector.onTouchEvent(event)
+        }
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> pressed = targetAt(event)
             MotionEvent.ACTION_MOVE -> if (pressed != null && targetAt(event) != pressed) pressed = null

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:top="4dp">
+                <shape>
+                    <solid android:color="?attr/colorAccent" />
+                    <corners android:radius="18dp" />
+                    <padding android:bottom="8dp" android:left="20dp" android:right="20dp" android:top="14dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:top="4dp">
+                <shape>
+                    <solid android:color="?attr/colorAccent" />
+                    <corners android:radius="18dp" />
+                </shape>
+            </item>
+            <item android:top="4dp">
+                <shape>
+                    <solid android:color="#59000000" />
+                    <corners android:radius="18dp" />
+                </shape>
+            </item>
+            <item android:bottom="4dp">
+                <shape>
+                    <solid android:color="?attr/colorAccent" />
+                    <corners android:radius="18dp" />
+                    <padding android:bottom="12dp" android:left="20dp" android:right="20dp" android:top="10dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

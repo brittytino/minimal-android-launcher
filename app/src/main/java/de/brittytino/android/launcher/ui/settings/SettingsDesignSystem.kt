@@ -27,58 +27,64 @@ import androidx.compose.ui.platform.LocalView
 import android.app.Activity
 import androidx.core.view.WindowCompat
 
-/** Default theme. Keep in sync with colorThemeDefault in styles.xml. */
-private val InkColors = darkColorScheme(
-    primary = Color(0xFF7DF0D0),
-    onPrimary = Color(0xFF03231B),
-    primaryContainer = Color(0xFF16453A),
-    onPrimaryContainer = Color(0xFFB9FBE8),
-    secondary = Color(0xFF93A7C4),
-    onSecondary = Color(0xFF0C1420),
-    secondaryContainer = Color(0xFF1D2637),
-    onSecondaryContainer = Color(0xFFD5DFF0),
-    // everything that was earned glows in the tertiary color
-    tertiary = Color(0xFFFFB664),
-    onTertiary = Color(0xFF2E1800),
-    background = Color(0xFF080B12),
-    onBackground = Color(0xFFEEF2F8),
-    surface = Color(0xFF11161F),
-    onSurface = Color(0xFFEEF2F8),
-    surfaceVariant = Color(0xFF1A212E),
-    onSurfaceVariant = Color(0xFFA9B4C6),
-    surfaceContainerHigh = Color(0xFF1A212E),
-    outline = Color(0xFF465268),
-    outlineVariant = Color(0xFF29323F),
-    error = Color(0xFFFF7A85),
-    onError = Color(0xFF3A0309)
+/** Default theme: a clear night, lit by a warm fox. Keep in sync with colorThemeDefault in styles.xml. */
+private val NightColors = darkColorScheme(
+    primary = Color(0xFFFF9D5C),
+    onPrimary = Color(0xFF351400),
+    primaryContainer = Color(0xFF5B2D10),
+    onPrimaryContainer = Color(0xFFFFDCC5),
+    secondary = Color(0xFF6FD3DC),
+    onSecondary = Color(0xFF00363B),
+    secondaryContainer = Color(0xFF22496A),
+    onSecondaryContainer = Color(0xFFDDEEFF),
+    // everything that was earned is golden
+    tertiary = Color(0xFFFFD05A),
+    onTertiary = Color(0xFF3A2B00),
+    tertiaryContainer = Color(0xFF6B5216),
+    onTertiaryContainer = Color(0xFFFFF1CC),
+    background = Color(0xFF101B30),
+    onBackground = Color(0xFFF3F6FC),
+    surface = Color(0xFF1A2946),
+    onSurface = Color(0xFFF3F6FC),
+    surfaceVariant = Color(0xFF243659),
+    onSurfaceVariant = Color(0xFFB1C0DA),
+    surfaceContainerHigh = Color(0xFF243659),
+    surfaceContainerHighest = Color(0xFF2B3F66),
+    outline = Color(0xFF6379A3),
+    outlineVariant = Color(0xFF2F436B),
+    error = Color(0xFFFF9196),
+    onError = Color(0xFF4A0008)
 )
 
 /** Pure black for OLED screens. */
-private val BlackColors = InkColors.copy(
+private val BlackColors = NightColors.copy(
     background = Color.Black,
-    surface = Color(0xFF0C0F14)
+    surface = Color(0xFF0F1828)
 )
 
-private val LightColors = lightColorScheme(
-    primary = Color(0xFF00705A),
+private val DayColors = lightColorScheme(
+    primary = Color(0xFFB8470B),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFBDF3E3),
-    onPrimaryContainer = Color(0xFF002019),
-    secondary = Color(0xFF4C5D78),
+    primaryContainer = Color(0xFFFFDCC5),
+    onPrimaryContainer = Color(0xFF351400),
+    secondary = Color(0xFF006D77),
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFDDE5F2),
-    onSecondaryContainer = Color(0xFF0C1420),
-    tertiary = Color(0xFFA85800),
+    secondaryContainer = Color(0xFFCBE4FA),
+    onSecondaryContainer = Color(0xFF0B2A45),
+    tertiary = Color(0xFF7F5B00),
     onTertiary = Color.White,
-    background = Color(0xFFF2F5F9),
-    onBackground = Color(0xFF10151E),
+    tertiaryContainer = Color(0xFFFFE3A0),
+    onTertiaryContainer = Color(0xFF2B1F00),
+    background = Color(0xFFE6F1FB),
+    onBackground = Color(0xFF14233A),
     surface = Color.White,
-    onSurface = Color(0xFF10151E),
-    surfaceVariant = Color(0xFFE4EAF2),
-    onSurfaceVariant = Color(0xFF4A5568),
-    surfaceContainerHigh = Color(0xFFE4EAF2),
-    outline = Color(0xFF8592A6),
-    outlineVariant = Color(0xFFCBD4E0),
+    onSurface = Color(0xFF14233A),
+    surfaceVariant = Color(0xFFD7E6F5),
+    onSurfaceVariant = Color(0xFF475B7A),
+    surfaceContainerHigh = Color(0xFFD7E6F5),
+    surfaceContainerHighest = Color(0xFFCBDDF0),
+    outline = Color(0xFF7288A8),
+    outlineVariant = Color(0xFFC3D5E8),
     error = Color(0xFFB3202E),
     onError = Color.White
 )
@@ -97,9 +103,9 @@ fun SettingsTheme(
     }
 
     val colorScheme = when {
-        !effectiveDarkTheme -> LightColors
+        !effectiveDarkTheme -> DayColors
         themePreference == ColorTheme.DARK -> BlackColors
-        else -> InkColors
+        else -> NightColors
     }
 
     val view = LocalView.current
@@ -124,7 +130,7 @@ fun SettingsTheme(
 /** Always dark, for content which floats on top of the scene or the wallpaper. */
 @Composable
 fun SceneTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = InkColors, typography = launcherTypography(), content = content)
+    MaterialTheme(colorScheme = NightColors, typography = launcherTypography(), content = content)
 }
 
 @Composable
@@ -142,13 +148,13 @@ private fun launcherTypography(): Typography {
     // Build a typography that uses the selected family for main text styles
     val baseTypo = Typography()
     return baseTypo.copy(
-        displayLarge = baseTypo.displayLarge.copy(fontFamily = fontFamily),
-        displayMedium = baseTypo.displayMedium.copy(fontFamily = fontFamily),
-        displaySmall = baseTypo.displaySmall.copy(fontFamily = fontFamily),
-        headlineLarge = baseTypo.headlineLarge.copy(fontFamily = fontFamily),
-        headlineMedium = baseTypo.headlineMedium.copy(fontFamily = fontFamily),
-        headlineSmall = baseTypo.headlineSmall.copy(fontFamily = fontFamily),
-        titleLarge = baseTypo.titleLarge.copy(fontFamily = fontFamily),
+        displayLarge = baseTypo.displayLarge.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
+        displayMedium = baseTypo.displayMedium.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
+        displaySmall = baseTypo.displaySmall.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
+        headlineLarge = baseTypo.headlineLarge.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
+        headlineMedium = baseTypo.headlineMedium.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
+        headlineSmall = baseTypo.headlineSmall.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
+        titleLarge = baseTypo.titleLarge.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
         titleMedium = baseTypo.titleMedium.copy(fontFamily = fontFamily),
         titleSmall = baseTypo.titleSmall.copy(fontFamily = fontFamily),
         bodyLarge = baseTypo.bodyLarge.copy(fontFamily = fontFamily),
@@ -191,7 +197,7 @@ fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp)
+        shape = RoundedCornerShape(24.dp)
     ) {
         Column(
             modifier = Modifier.padding(0.dp), // Items handle their own padding usually, or add here

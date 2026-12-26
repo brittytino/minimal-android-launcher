@@ -31,7 +31,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -67,8 +66,11 @@ import de.brittytino.android.launcher.game.DayFocus
 import de.brittytino.android.launcher.game.MissionProgress
 import de.brittytino.android.launcher.game.PlayerState
 import de.brittytino.android.launcher.game.Progression
-import de.brittytino.android.launcher.ui.scene3d.Core3D
-import de.brittytino.android.launcher.ui.scene3d.tiltOnPress
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.MascotMood
+import de.brittytino.android.launcher.ui.settings.ProgressBar
+import de.brittytino.android.launcher.ui.settings.TactileButton
+import de.brittytino.android.launcher.ui.settings.tiltOnPress
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
@@ -140,28 +142,29 @@ private fun ColumnScope.Hero(
     player: PlayerState,
     focusRunning: Boolean,
     onFocus: () -> Unit,
-    coreModifier: Modifier
+    mascotModifier: Modifier
 ) {
     val rank = stringResource(player.rank.label)
     val description = stringResource(
         R.string.command_center_core_description,
         rank, player.level, (player.levelProgress * 100).toInt()
     )
-    Core3D(
-        model = player.toCoreModel(),
-        modifier = coreModifier
+    Mascot(
+        mood = if (player.missionsCompleted > 0) MascotMood.HAPPY else MascotMood.IDLE,
+        modifier = mascotModifier
             .fillMaxWidth()
             .aspectRatio(1f)
             .semantics { contentDescription = description },
+        rank = player.rank,
         interactive = true
     )
     Text(
         rank,
         style = MaterialTheme.typography.displaySmall,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.ExtraBold,
         color = MaterialTheme.colorScheme.onBackground
     )
-    Spacer(Modifier.height(4.dp))
+    Spacer(Modifier.height(2.dp))
     Text(
         stringResource(R.string.command_center_level, player.level) + "  ·  " +
                 stringResource(
@@ -169,7 +172,9 @@ private fun ColumnScope.Hero(
                 ),
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
-    Spacer(Modifier.height(4.dp))
+    Spacer(Modifier.height(10.dp))
+    ProgressBar(player.levelProgress, Modifier.widthIn(max = 260.dp))
+    Spacer(Modifier.height(10.dp))
     Text(
         if (player.streak > 0) {
             pluralStringResource(R.plurals.command_center_streak, player.streak, player.streak)
@@ -183,10 +188,7 @@ private fun ColumnScope.Hero(
         }
     )
     Spacer(Modifier.height(24.dp))
-    Button(
-        onClick = onFocus,
-        modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().tiltOnPress(4f).height(60.dp)
-    ) {
+    TactileButton(onClick = onFocus, modifier = Modifier.fillMaxWidth()) {
         Text(
             stringResource(
                 if (focusRunning) {
@@ -194,8 +196,7 @@ private fun ColumnScope.Hero(
                 } else {
                     R.string.command_center_start_focus
                 }
-            ),
-            style = MaterialTheme.typography.titleMedium
+            )
         )
     }
 }
@@ -318,7 +319,7 @@ private fun MissionCard(progress: MissionProgress) {
             .background(colors.surface)
             .drawBehind {
                 drawRect(
-                    colors.tertiary.copy(alpha = 0.14f),
+                    colors.tertiaryContainer,
                     size = Size(size.width * fraction, size.height)
                 )
             }
@@ -459,7 +460,7 @@ private fun BadgeCard(progress: BadgeProgress, modifier: Modifier) {
         modifier
             .tiltOnPress()
             .clip(RoundedCornerShape(20.dp))
-            .background(if (progress.unlocked) colors.tertiary.copy(alpha = 0.16f) else colors.surface)
+            .background(if (progress.unlocked) colors.tertiaryContainer else colors.surface)
             .heightIn(min = 84.dp)
             .padding(16.dp),
         verticalArrangement = Arrangement.Center

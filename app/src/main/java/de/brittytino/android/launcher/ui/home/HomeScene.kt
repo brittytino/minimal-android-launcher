@@ -1,8 +1,5 @@
 package de.brittytino.android.launcher.ui.home
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
@@ -15,18 +12,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,12 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -63,17 +49,22 @@ import androidx.compose.ui.unit.dp
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.game.PlayerState
 import de.brittytino.android.launcher.ui.hub.label
-import de.brittytino.android.launcher.ui.hub.toCoreModel
-import de.brittytino.android.launcher.ui.scene3d.Core3D
-import de.brittytino.android.launcher.ui.scene3d.DustField
-import de.brittytino.android.launcher.ui.scene3d.SceneClock
-import de.brittytino.android.launcher.ui.scene3d.rememberSceneClock
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.MascotMood
+import de.brittytino.android.launcher.ui.settings.ProgressBar
+import de.brittytino.android.launcher.ui.settings.TactileSurface
 import de.brittytino.android.launcher.widgets.GRID_SIZE
 import de.brittytino.android.launcher.widgets.WidgetPosition
 
-/** The core needs some space, below that it would just be clutter between the widgets. */
+/** The companion needs some space, below that it would just be clutter between the widgets. */
 private const val MIN_FREE_ROWS = 5
 private val MIN_HEIGHT = 200.dp
+
+private val STATUS_HEIGHT = 92.dp
+private val STATUS_WIDTH = 440.dp
+
+/** Where the feet of the companion are, as a fraction of its height. */
+private const val FEET = 0.80f
 
 /** @return the largest range of rows which isn't covered by any widget, null if there is no space */
 internal fun freeRows(widgets: List<WidgetPosition>): IntRange? {
@@ -91,145 +82,116 @@ internal fun freeRows(widgets: List<WidgetPosition>): IntRange? {
 }
 
 /**
- * The scene behind the widgets of the home screen.
+ * The scene behind the widgets of the home screen: the companion in its landscape.
  *
- * @param rows rows of the widget grid which are available to the core, null to only show the backdrop
- * @param backdrop whether the scene is drawn on its own dark backdrop or on the wallpaper
+ * @param rows rows of the widget grid which are available to the companion, null to only show the
+ * landscape
+ * @param backdrop whether to draw the landscape, otherwise the wallpaper is visible
  */
 @Composable
-fun HomeScene(
+internal fun HomeScene(
     player: PlayerState,
     rows: IntRange?,
     backdrop: Boolean,
     targets: HomeTargets,
-    clock: SceneClock = rememberSceneClock()
+    sky: SkyColors = rememberSky()
 ) {
-    if (backdrop) Dust(clock)
-    if (rows == null) return
-
+    val insets = WindowInsets.safeDrawing.asPaddingValues()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val cell = maxHeight / GRID_SIZE.toInt()
-        val height = cell * rows.count()
-        if (height < MIN_HEIGHT) return@BoxWithConstraints
-        val wide = maxWidth > height * 1.35f
+        val top = cell * (rows?.first ?: 0)
+        val bottom = minOf(cell * (rows?.let { it.last + 1 } ?: 0), maxHeight - insets.calculateBottomPadding()) - 16.dp
+        val height = bottom - top
+        val visible = rows != null && height >= MIN_HEIGHT
+        val wide = maxWidth > height * 1.5f
 
-        Box(
+        val size = minOf(if (wide) height else height - STATUS_HEIGHT - 8.dp, maxWidth, 440.dp)
+        val mascotTop = if (wide) bottom - size else bottom - STATUS_HEIGHT - 8.dp - size
+        val mascotLeft = if (wide) (maxWidth - size - STATUS_WIDTH) / 2 else (maxWidth - size) / 2
+
+        if (backdrop) {
+            Landscape(sky, ground = if (visible) (mascotTop + size * FEET) / maxHeight else 0.82f)
+        }
+        if (!visible) return@BoxWithConstraints
+
+        val description = stringResource(
+            R.string.command_center_core_description,
+            stringResource(player.rank.label), player.level, (player.levelProgress * 100).toInt()
+        )
+        Mascot(
+            mood = MascotMood.IDLE,
+            rank = player.rank,
+            light = sky.light,
+            modifier = Modifier
+                .offset(mascotLeft, mascotTop)
+                .size(size)
+                .homeTarget(HomeTarget.COMPANION, targets, description)
+        )
+        Status(
+            player, targets,
             Modifier
-                .offset(y = cell * rows.first)
-                .fillMaxWidth()
-                .height(height)
-                // only has an effect where the area touches a system bar
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(horizontal = 24.dp, vertical = 12.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            if (wide) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(40.dp)
-                ) {
-                    Core(player, targets, clock, Modifier.fillMaxHeight().heightIn(max = 420.dp))
-                    Column(Modifier.widthIn(max = 280.dp)) {
-                        Status(player, backdrop, Alignment.Start, targets)
-                    }
-                }
-            } else {
-                Column(
-                    Modifier.fillMaxHeight(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Core(player, targets, clock, Modifier.weight(1f, fill = false).widthIn(max = 420.dp))
-                    Status(player, backdrop, Alignment.CenterHorizontally, targets)
-                    Spacer(Modifier.height(12.dp))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun Dust(clock: SceneClock) {
-    val dust = remember { DustField() }
-    val color = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
-    Canvas(Modifier.fillMaxSize()) {
-        drawIntoCanvas {
-            dust.draw(
-                it.nativeCanvas, size.width, size.height, density,
-                clock.time, clock.tilt.x, clock.tilt.y, color
-            )
-        }
-    }
-}
-
-@Composable
-private fun Core(player: PlayerState, targets: HomeTargets, clock: SceneClock, modifier: Modifier) {
-    val description = stringResource(
-        R.string.command_center_core_description,
-        stringResource(player.rank.label), player.level, (player.levelProgress * 100).toInt()
-    )
-    Core3D(
-        player.toCoreModel(),
-        modifier
-            .aspectRatio(1f)
-            .homeTarget(HomeTarget.CORE, targets, CircleShape)
-            .semantics { contentDescription = description },
-        clock = clock
-    )
-}
-
-@Composable
-private fun Status(
-    player: PlayerState,
-    backdrop: Boolean,
-    alignment: Alignment.Horizontal,
-    targets: HomeTargets
-) {
-    val colors = MaterialTheme.colorScheme
-    // The wallpaper may have any color.
-    val shadow = if (backdrop) null else Shadow(Color.Black, blurRadius = 8f)
-    val secondary = if (backdrop) colors.onSurfaceVariant else colors.onBackground
-
-    Column(horizontalAlignment = alignment) {
-        Text(
-            stringResource(R.string.home_rank_level, stringResource(player.rank.label), player.level),
-            style = MaterialTheme.typography.titleMedium.copy(shadow = shadow),
-            fontWeight = FontWeight.SemiBold,
-            color = colors.onBackground
-        )
-        Spacer(Modifier.height(2.dp))
-        val today = pluralStringResource(
-            R.plurals.home_minutes_today, player.todayMinutes, player.todayMinutes
-        )
-        Text(
-            if (player.streak > 0) {
-                val streak = pluralStringResource(
-                    R.plurals.command_center_streak, player.streak, player.streak
+                .offset(
+                    x = if (wide) mascotLeft + size else (maxWidth - minOf(STATUS_WIDTH, maxWidth - 32.dp)) / 2,
+                    y = if (wide) bottom - (size + STATUS_HEIGHT) / 2 else bottom - STATUS_HEIGHT
                 )
-                "$streak · $today"
-            } else {
-                today
-            },
-            style = MaterialTheme.typography.bodyMedium.copy(shadow = shadow),
-            color = secondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+                .size(minOf(STATUS_WIDTH, maxWidth - 32.dp), STATUS_HEIGHT)
         )
-        Spacer(Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun Status(player: PlayerState, targets: HomeTargets, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier
+            .background(colors.surface, RoundedCornerShape(30.dp))
+            .padding(start = 20.dp, end = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(R.string.home_rank_level, stringResource(player.rank.label), player.level),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = colors.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(6.dp))
+            ProgressBar(player.levelProgress)
+            Spacer(Modifier.height(6.dp))
+            val today = stringResource(R.string.home_minutes_today, player.todayMinutes)
+            Text(
+                if (player.streak > 0) {
+                    val streak = pluralStringResource(
+                        R.plurals.command_center_streak, player.streak, player.streak
+                    )
+                    "$streak · $today"
+                } else {
+                    today
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
         Box(
             Modifier
-                .homeTarget(HomeTarget.FOCUS, targets, CircleShape)
-                .background(colors.primary.copy(alpha = if (backdrop) 0.14f else 0.9f), CircleShape)
-                .border(1.dp, colors.primary.copy(alpha = 0.45f), CircleShape)
-                .heightIn(min = 48.dp)
-                .padding(horizontal = 28.dp),
-            contentAlignment = Alignment.Center
+                .size(width = 104.dp, height = 58.dp)
+                .homeTarget(HomeTarget.FOCUS, targets, stringResource(R.string.command_center_start_focus))
         ) {
-            Text(
-                stringResource(R.string.command_center_start_focus),
-                style = MaterialTheme.typography.titleSmall,
-                color = if (backdrop) colors.primary else colors.onPrimary
-            )
+            TactileSurface(targets.pressed == HomeTarget.FOCUS, colors.primary) {
+                Text(
+                    stringResource(R.string.home_focus),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.onPrimary,
+                    maxLines = 1,
+                    softWrap = false
+                )
+            }
         }
     }
 }
@@ -238,19 +200,13 @@ private fun Status(
 private fun Modifier.homeTarget(
     target: HomeTarget,
     targets: HomeTargets,
-    shape: RoundedCornerShape
+    description: String
 ): Modifier = composed {
     val interactions = remember { MutableInteractionSource() }
     val focused by interactions.collectIsFocusedAsState()
-    val scale by animateFloatAsState(
-        if (targets.pressed == target) 0.94f else 1f,
-        spring(dampingRatio = 0.5f, stiffness = 420f),
-        label = "press"
-    )
     DisposableEffect(target) { onDispose { targets.remove(target) } }
 
     onGloballyPositioned { targets.place(target, it.boundsInRoot()) }
-        .graphicsLayer { scaleX = scale; scaleY = scale }
         .onKeyEvent {
             val enter = it.key == Key.Enter || it.key == Key.DirectionCenter || it.key == Key.NumPadEnter
             if (enter && it.type == KeyEventType.KeyUp) targets.click(target)
@@ -258,9 +214,10 @@ private fun Modifier.homeTarget(
         }
         .focusable(interactionSource = interactions)
         .then(
-            if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape) else Modifier
+            if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.tertiary, RoundedCornerShape(26.dp)) else Modifier
         )
         .semantics {
+            contentDescription = description
             role = Role.Button
             onClick { targets.click(target); true }
         }

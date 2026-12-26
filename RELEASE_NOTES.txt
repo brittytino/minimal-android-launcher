@@ -1,3 +1,13 @@
+Unreleased
+
+## What's New
+*   **A 3D companion:** A little fox lives on the home screen. It waves, looks around, meditates while you focus and falls asleep when you leave the phone alone.
+*   **New look:** Living landscape which follows the time of day, new colors, tactile buttons and transitions with depth.
+*   **Command Center:** Levels, daily missions, badges, streaks and statistics. Points are only given for staying away from the phone.
+*   **Growing delays:** Delayed apps take longer with every visit. Can be turned off in the settings.
+*   **Time limits:** Decide how long you want to stay before a delayed app opens.
+*   **Planned focus sessions:** Choose a duration and see how much is left.
+
 v1.0.14 (Release 114)
 
 ## What's New

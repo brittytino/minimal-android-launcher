@@ -21,6 +21,11 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import de.brittytino.android.launcher.Application
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.MascotMood
+import de.brittytino.android.launcher.ui.settings.ProgressBar
+import de.brittytino.android.launcher.ui.settings.TactileButton
 import de.brittytino.android.launcher.apps.AbstractDetailedAppInfo
 import de.brittytino.android.launcher.apps.AppInfo
 import de.brittytino.android.launcher.apps.PinnedShortcutInfo
@@ -38,10 +43,8 @@ import de.brittytino.android.launcher.ui.settings.SettingsToggle
 import de.brittytino.android.launcher.ui.settings.IconArrow
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.data.FocusSessionController
+import de.brittytino.android.launcher.game.PlayerState
 import de.brittytino.android.launcher.game.Rank
-import de.brittytino.android.launcher.ui.scene3d.Core3D
-import de.brittytino.android.launcher.ui.scene3d.CoreModel
-import de.brittytino.android.launcher.ui.scene3d.tiltOnPress
 import de.brittytino.android.launcher.ui.settings.delay.TChip
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -129,8 +132,11 @@ fun FocusModeScreen(viewModel: FocusModeViewModel, onBack: () -> Unit) {
             onBack = { showAppSelector = false }
         )
     } else {
+        val player by remember { (context.applicationContext as Application).progressRepository.player }
+            .collectAsStateWithLifecycle(PlayerState())
         FocusModeDashboard(
             focusState = focusState,
+            rank = player.rank,
             appsCount = focusState.focusApps.size,
             onOpenAppSelector = { showAppSelector = true },
             onToggleQuietMode = { viewModel.setQuietMode(it) },
@@ -434,6 +440,7 @@ private val DURATIONS = listOf(15, 25, 45, 60, 90, 0)
 @Composable
 fun FocusModeDashboard(
     focusState: FocusModeViewModel.FocusStateModel,
+    rank: Rank,
     appsCount: Int,
     onOpenAppSelector: () -> Unit,
     onToggleQuietMode: (Boolean) -> Unit,
@@ -447,7 +454,7 @@ fun FocusModeDashboard(
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val twoPane = maxWidth >= 720.dp
         val hero: @Composable ColumnScope.(Modifier) -> Unit = { modifier ->
-            FocusHero(focusState, onStartFocus, onStopFocus, modifier)
+            FocusHero(focusState, rank, onStartFocus, onStopFocus, modifier)
         }
         val configuration: @Composable ColumnScope.() -> Unit = {
             // Everything is settled before the session starts, otherwise there is always
@@ -543,10 +550,11 @@ fun FocusModeDashboard(
     }
 }
 
-/** The core fills up while the session is running. */
+/** The companion sits down and stays calm while the session is running. */
 @Composable
 private fun ColumnScope.FocusHero(
     focusState: FocusModeViewModel.FocusStateModel,
+    rank: Rank,
     onStartFocus: () -> Unit,
     onStopFocus: () -> Unit,
     modifier: Modifier
@@ -560,15 +568,20 @@ private fun ColumnScope.FocusHero(
         else -> focusState.focusedMillis % HOUR_MS / HOUR_MS.toFloat()
     }
 
-    Core3D(
-        CoreModel(rank = Rank.SCOUT, progress = progress),
-        modifier.fillMaxWidth().aspectRatio(1f),
+    Mascot(
+        mood = if (focusState.state == FocusModeRepository.FocusState.ACTIVE) {
+            MascotMood.CALM
+        } else {
+            MascotMood.IDLE
+        },
+        modifier = modifier.fillMaxWidth().aspectRatio(1f),
+        rank = rank,
         interactive = true
     )
     Text(
         "Focus Mode",
         style = MaterialTheme.typography.headlineMedium,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.ExtraBold,
         color = colors.onBackground
     )
     Spacer(Modifier.height(4.dp))
@@ -585,30 +598,26 @@ private fun ColumnScope.FocusHero(
         style = MaterialTheme.typography.titleMedium,
         color = if (focusState.isActive) colors.tertiary else colors.onSurfaceVariant
     )
+    if (focusState.isActive) {
+        Spacer(Modifier.height(14.dp))
+        ProgressBar(progress, Modifier.widthIn(max = 260.dp))
+    }
     Spacer(Modifier.height(20.dp))
-    Button(
+    TactileButton(
         onClick = onStartFocus,
-        modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().tiltOnPress(4f).height(60.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = when (focusState.state) {
-                FocusModeRepository.FocusState.PAUSED -> colors.tertiary
-                FocusModeRepository.FocusState.ACTIVE -> colors.secondaryContainer
-                else -> colors.primary
-            },
-            contentColor = when (focusState.state) {
-                FocusModeRepository.FocusState.PAUSED -> colors.onTertiary
-                FocusModeRepository.FocusState.ACTIVE -> colors.onSecondaryContainer
-                else -> colors.onPrimary
-            }
-        )
+        modifier = Modifier.fillMaxWidth(),
+        color = when (focusState.state) {
+            FocusModeRepository.FocusState.PAUSED -> colors.tertiary
+            FocusModeRepository.FocusState.ACTIVE -> colors.secondaryContainer
+            else -> colors.primary
+        }
     ) {
         Text(
             when (focusState.state) {
                 FocusModeRepository.FocusState.ACTIVE -> "Pause Focus"
                 FocusModeRepository.FocusState.PAUSED -> "Continue Focus"
                 else -> "Start Focus"
-            },
-            style = MaterialTheme.typography.titleMedium
+            }
         )
     }
     if (focusState.state == FocusModeRepository.FocusState.ACTIVE) {

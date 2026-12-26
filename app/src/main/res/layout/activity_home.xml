@@ -10,10 +10,15 @@
     android:fitsSystemWindows="true"
     tools:context=".ui.HomeActivity">
 
-    <androidx.compose.ui.platform.ComposeView
-        android:id="@+id/home_scene"
+    <de.brittytino.android.launcher.ui.home.PassThroughLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent">
+
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/home_scene"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </de.brittytino.android.launcher.ui.home.PassThroughLayout>
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/focus_guideline"

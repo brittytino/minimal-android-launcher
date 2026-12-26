@@ -48,6 +48,12 @@ We follow an Evolutionary Agile approach.
 *   **Focus Enforcement:**
     *   **Focus Mode:** Strict 15-minute cooldowns, blocked apps, and intentional friction.
     *   **Launch Delays:** Customizable pauses (3-15s) before opening problematic apps.
+    *   **Growing Delay:** Every visit to a delayed app costs more time than the last one.
+    *   **Time Limits:** Decide how long you want to stay before the app opens, and be reminded when the time is up.
+*   **A Companion Which Likes It Quiet:**
+    *   **The Fox:** A 3D fox lives on your home screen. It waves when you come back, meditates while you focus and falls asleep when you leave the phone alone.
+    *   **Command Center:** Levels, daily missions, badges and streaks. Points are only given for focus sessions and for turning back, never for opening or tapping anything.
+    *   **Living Landscape:** The sky follows the time of day. It can be turned off to show your wallpaper.
 *   **Dynamic Aesthetics:**
     *   **Motivational Engine:** Daily high-contrast wallpapers with productivity-focused quotes.
     *   **Adaptive Theme:** Seamless Light/Dark mode integration across the entire UI.
@@ -56,7 +62,7 @@ We follow an Evolutionary Agile approach.
     *   **Heatmap & Stats:** Visual progress tracking directly on your home screen.
 *   **Minimalist Interface:**
     *   **Timebomber Clock:** High-visibility time awareness.
-    *   **Text-Only Home:** No icons, no widgets, just the time and your agenda.
+    *   **Calm Home:** No icons, just the time, your companion and one button to focus. During a focus session only the allowed apps are listed.
     *   **Universal Search:** Instant app access via gestures.
 *   **Privacy:** 100% Open Source, Zero Trackers, Offline-first.
 

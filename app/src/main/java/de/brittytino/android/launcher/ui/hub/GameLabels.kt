@@ -7,9 +7,7 @@ import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.game.Badge
 import de.brittytino.android.launcher.game.Mission
 import de.brittytino.android.launcher.game.MissionType
-import de.brittytino.android.launcher.game.PlayerState
 import de.brittytino.android.launcher.game.Rank
-import de.brittytino.android.launcher.ui.scene3d.CoreModel
 
 @get:StringRes
 val Rank.label: Int
@@ -41,5 +39,3 @@ fun Mission.label(): String = when (type) {
     MissionType.DEEP_SESSION -> stringResource(R.string.mission_deep_session)
     MissionType.RESIST -> stringResource(R.string.mission_resist, target)
 }
-
-fun PlayerState.toCoreModel() = CoreModel(rank, levelProgress, missions.map { it.completed })

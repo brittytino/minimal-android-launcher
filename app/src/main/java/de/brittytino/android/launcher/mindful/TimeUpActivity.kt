@@ -10,7 +10,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -20,9 +19,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.MascotMood
+import de.brittytino.android.launcher.ui.settings.TactileButton
 import de.brittytino.android.launcher.R
-import de.brittytino.android.launcher.ui.scene3d.Core3D
-import de.brittytino.android.launcher.ui.scene3d.CoreModel
 import de.brittytino.android.launcher.ui.settings.SettingsTheme
 
 /**
@@ -79,7 +79,7 @@ fun TimeUpScreen(minutes: Int, onLeave: () -> Unit, onExtend: () -> Unit) {
     BackHandler(onBack = onLeave)
     InterruptionLayout(
         scene = {
-            Core3D(CoreModel(progress = 1f), it, breath = rememberBreath().scale)
+            Mascot(MascotMood.IDLE, it, interactive = true)
         }
     ) {
         Text(
@@ -94,7 +94,7 @@ fun TimeUpScreen(minutes: Int, onLeave: () -> Unit, onExtend: () -> Unit) {
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(32.dp))
-        Button(onClick = onLeave, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+        TactileButton(onClick = onLeave, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.time_up_leave))
         }
         TextButton(onClick = onExtend, modifier = Modifier.fillMaxWidth().height(48.dp)) {

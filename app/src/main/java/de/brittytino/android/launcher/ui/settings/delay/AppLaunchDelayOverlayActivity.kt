@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -41,17 +42,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.MascotMood
+import de.brittytino.android.launcher.ui.settings.ProgressBar
+import de.brittytino.android.launcher.ui.settings.TactileButton
 import de.brittytino.android.launcher.Application
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.apps.AppInfo
 import de.brittytino.android.launcher.mindful.InterruptionLayout
 import de.brittytino.android.launcher.mindful.LaunchGuard
 import de.brittytino.android.launcher.mindful.VisitTimer
-import de.brittytino.android.launcher.mindful.rememberBreath
+import de.brittytino.android.launcher.mindful.rememberInhaling
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import de.brittytino.android.launcher.ui.UIObjectActivity
-import de.brittytino.android.launcher.ui.scene3d.Core3D
-import de.brittytino.android.launcher.ui.scene3d.CoreModel
 import de.brittytino.android.launcher.ui.settings.SettingsTheme
 import kotlinx.coroutines.delay
 
@@ -161,7 +164,7 @@ fun DelayOverlayScreen(
 ) {
     var timeLeft by rememberSaveable { mutableIntStateOf(delaySeconds) }
     var limit by rememberSaveable { mutableIntStateOf(TIME_LIMITS.first()) }
-    val breath = rememberBreath()
+    val inhaling by rememberInhaling()
 
     LaunchedEffect(Unit) {
         while (timeLeft > 0) {
@@ -174,20 +177,18 @@ fun DelayOverlayScreen(
     InterruptionLayout(
         scene = { modifier ->
             Box(modifier, contentAlignment = Alignment.BottomCenter) {
-                Core3D(
-                    CoreModel(progress = 1 - timeLeft / delaySeconds.toFloat()),
-                    Modifier.matchParentSize(),
-                    breath = breath.scale
-                )
+                Mascot(MascotMood.BREATHING, Modifier.matchParentSize(), mayFallAsleep = false)
                 Text(
                     stringResource(
-                        if (breath.inhaling) R.string.gate_breathe_in else R.string.gate_breathe_out
+                        if (inhaling) R.string.gate_breathe_in else R.string.gate_breathe_out
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
     ) {
+        Spacer(Modifier.height(12.dp))
+        ProgressBar(1 - timeLeft / delaySeconds.toFloat(), Modifier.widthIn(max = 220.dp))
         Spacer(Modifier.height(16.dp))
         icon()
         Spacer(Modifier.height(16.dp))
@@ -231,7 +232,7 @@ fun DelayOverlayScreen(
 
         Spacer(Modifier.height(24.dp))
         // Turning back is the easy choice, it is available immediately.
-        Button(onClick = onCancel, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+        TactileButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.gate_not_now))
         }
         Spacer(Modifier.height(8.dp))

@@ -1,7 +1,7 @@
 package de.brittytino.android.launcher.preferences.theme
 
 /**
- * How lively the 3D scenes are.
+ * How lively the companion is.
  *
  * Changes here must also be added to @array/settings_scene_motion_values
  */

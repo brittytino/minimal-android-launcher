@@ -492,15 +492,15 @@
     <string name="invalid_shortcut">Invalid shortcut</string>
     <string name="content_description_toggle_favorites">Filter favorite apps</string>
 
-    <!-- 3D scene -->
-    <string name="settings_scene_section">3D home screen</string>
-    <string name="settings_scene_enabled">Show the core</string>
-    <string name="settings_scene_enabled_summary">Your level, streak and focus time on the home screen</string>
-    <string name="settings_scene_backdrop">Dark backdrop</string>
-    <string name="settings_scene_backdrop_summary">Cover the wallpaper with a calm, dark backdrop</string>
+    <!-- Companion -->
+    <string name="settings_scene_section">Companion</string>
+    <string name="settings_scene_enabled">Show the companion</string>
+    <string name="settings_scene_enabled_summary">A little fox on the home screen, with your level, streak and focus time</string>
+    <string name="settings_scene_backdrop">Landscape</string>
+    <string name="settings_scene_backdrop_summary">Show hills and a sky which follows the time of day instead of the wallpaper</string>
     <string name="settings_scene_motion">Motion</string>
     <string name="settings_scene_motion_item_full">Always moving</string>
-    <string name="settings_scene_motion_item_settle">Comes to rest after a few seconds</string>
+    <string name="settings_scene_motion_item_settle">Falls asleep after a few seconds</string>
     <string name="settings_scene_motion_item_off">Still image</string>
 
     <!-- Focus and friction -->
@@ -595,10 +595,8 @@
 
     <!-- Focus Mode -->
     <string name="home_rank_level">%1$s · Level %2$d</string>
-    <plurals name="home_minutes_today">
-        <item quantity="one">%1$d focus minute today</item>
-        <item quantity="other">%1$d focus minutes today</item>
-    </plurals>
+    <string name="home_minutes_today">%1$d min today</string>
+    <string name="home_focus">Focus</string>
     <plurals name="home_focus_minutes_left">
         <item quantity="one">%1$d minute left</item>
         <item quantity="other">%1$d minutes left</item>

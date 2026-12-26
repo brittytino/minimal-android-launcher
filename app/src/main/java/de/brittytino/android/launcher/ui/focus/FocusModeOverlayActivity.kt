@@ -21,10 +21,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.MascotMood
+import de.brittytino.android.launcher.ui.settings.ProgressBar
+import de.brittytino.android.launcher.ui.settings.TactileButton
 import de.brittytino.android.launcher.data.FocusModeRepository
-import de.brittytino.android.launcher.mindful.rememberBreath
-import de.brittytino.android.launcher.ui.scene3d.Core3D
-import de.brittytino.android.launcher.ui.scene3d.CoreModel
 import de.brittytino.android.launcher.viewmodel.FocusModeViewModel
 import de.brittytino.android.launcher.ui.settings.SettingsTheme
 
@@ -124,11 +125,12 @@ fun FocusActiveScreen(progress: Float, onUnlockRequest: () -> Unit, onHome: () -
         modifier = Modifier.safeDrawingPadding().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Core3D(
-            CoreModel(progress = progress),
-            Modifier.weight(1f, fill = false).widthIn(max = 360.dp).aspectRatio(1f),
-            breath = rememberBreath().scale
+        Mascot(
+            MascotMood.CALM,
+            Modifier.weight(1f, fill = false).widthIn(max = 360.dp).aspectRatio(1f)
         )
+        Spacer(modifier = Modifier.height(12.dp))
+        ProgressBar(progress, Modifier.widthIn(max = 260.dp))
         Spacer(modifier = Modifier.height(24.dp))
         Text(
             "Focus Mode Active",
@@ -144,7 +146,7 @@ fun FocusActiveScreen(progress: Float, onUnlockRequest: () -> Unit, onHome: () -
         )
         Spacer(modifier = Modifier.height(32.dp))
         // Going back to work is the easy choice.
-        Button(onClick = onHome, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().height(56.dp)) {
+        TactileButton(onClick = onHome, modifier = Modifier.fillMaxWidth()) {
             Text("Back to home")
         }
         TextButton(onClick = onUnlockRequest, modifier = Modifier.height(48.dp)) {

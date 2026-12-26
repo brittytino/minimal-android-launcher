@@ -54,7 +54,7 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                 @PreferenceGroup(name = "theme", prefix = "settings_theme_", suffix = "_key", value = {
                         @Preference(name = "wallpaper", type = void.class),
                         @Preference(name = "color_theme", type = ColorTheme.class, defaultValue = "DEFAULT"),
-                        @Preference(name = "background", type = Background.class, defaultValue = "DIM"),
+                        @Preference(name = "background", type = Background.class, defaultValue = "SOLID"),
                         @Preference(name = "font", type = Font.class, defaultValue = "SYSTEM_DEFAULT"),
                         @Preference(name = "text_shadow", type = boolean.class, defaultValue = "false"),
                         @Preference(name = "monochrome_icons", type = boolean.class, defaultValue = "false"),

@@ -12,7 +12,6 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -120,11 +119,7 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
     private fun showWidgets() {
         displayedFocusApps = null
         applyWindowStyle(solidColor = null)
-        binding.root.background = if (backdropVisible) {
-            AppCompatResources.getDrawable(this, R.drawable.home_backdrop)
-        } else {
-            null
-        }
+        binding.root.background = null
         val widgets = LauncherPreferences.widgets().widgets() ?: setOf()
         freeRows = freeRows(widgets.filter { it.panelId == WidgetPanel.HOME.id }.map { it.position })
         binding.homeWidgetContainer.updateWidgets(this, widgets)
@@ -260,7 +255,7 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
 
     private fun onTargetClicked(target: HomeTarget) {
         when (target) {
-            HomeTarget.CORE -> LauncherAction.COMMAND_CENTER.invoke(this)
+            HomeTarget.COMPANION -> LauncherAction.COMMAND_CENTER.invoke(this)
             HomeTarget.FOCUS -> startActivity(Intent(this, FocusModeActivity::class.java))
         }
     }
@@ -300,6 +295,11 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
             LauncherAction.SETTINGS.invoke(this)
         }
         
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            // The landscape extends below the system bars. Newer versions: see onResume()
+            binding.root.setOnApplyWindowInsetsListener { _, insets -> insets }
+        }
+
         binding.focusSessionInfo.setOnClickListener { onTargetClicked(HomeTarget.FOCUS) }
         binding.focusAppsList.layoutManager = LinearLayoutManager(this)
 
