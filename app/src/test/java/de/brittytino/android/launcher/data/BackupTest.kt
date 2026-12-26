@@ -7,6 +7,7 @@ import de.brittytino.android.launcher.game.FocusSessionEntity
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import de.brittytino.android.launcher.preferences.PREFERENCE_VERSION
 import de.brittytino.android.launcher.preferences.migratePreferencesToNewVersion
+import de.brittytino.android.launcher.preferences.legacy.KEY_WALLPAPER_REPLACED
 import de.brittytino.android.launcher.preferences.theme.FoxWallpaper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -83,11 +84,13 @@ class BackupTest {
         LauncherPreferences.getSharedPreferences().edit {
             remove("scene.wallpaper")
             putBoolean("scene.backdrop", true)
+            putLong("wallpaper_rotation_date", 20_000)
         }
         LauncherPreferences.internal().versionCode(102)
         migratePreferencesToNewVersion(app)
         assertEquals(PREFERENCE_VERSION, LauncherPreferences.internal().versionCode())
         assertEquals(FoxWallpaper.PHONE, LauncherPreferences.scene().wallpaper())
         assertFalse(LauncherPreferences.getSharedPreferences().contains("scene.backdrop"))
+        assertTrue(LauncherPreferences.getSharedPreferences().getBoolean(KEY_WALLPAPER_REPLACED, false))
     }
 }

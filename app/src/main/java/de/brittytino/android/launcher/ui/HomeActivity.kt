@@ -30,6 +30,15 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import de.brittytino.android.launcher.Application
 import de.brittytino.android.launcher.R
+import de.brittytino.android.launcher.preferences.legacy.KEY_WALLPAPER_REPLACED
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import de.brittytino.android.launcher.ui.components.QuietButton
+import de.brittytino.android.launcher.ui.components.showFoxDialog
+import de.brittytino.android.launcher.ui.settings.SettingsActivity
+import de.brittytino.android.launcher.ui.settings.SettingsPage
+import de.brittytino.android.launcher.ui.settings.openWallpaperPicker
+import androidx.compose.ui.res.stringResource
+import androidx.core.content.edit
 import de.brittytino.android.launcher.actions.Action
 import de.brittytino.android.launcher.actions.Gesture
 import de.brittytino.android.launcher.actions.LauncherAction
@@ -391,8 +400,32 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         super.onPause()
     }
 
+    /** Shown once after the update from a version which has changed the wallpaper of the device. */
+    private fun offerWallpaper() {
+        val preferences = LauncherPreferences.getSharedPreferences()
+        if (!preferences.getBoolean(KEY_WALLPAPER_REPLACED, false)) return
+        val shown = showFoxDialog(this) { close ->
+            FoxDialog(
+                stringResource(R.string.wallpaper_back_title), close, stringResource(R.string.wallpaper_back_text),
+                confirm = stringResource(R.string.wallpaper_back_mine),
+                onConfirm = {
+                    close()
+                    openWallpaperPicker()
+                },
+                dismiss = stringResource(R.string.tutorial_later)
+            ) {
+                QuietButton(stringResource(R.string.wallpaper_back_fox)) {
+                    close()
+                    startActivity(SettingsActivity.createIntent(this@HomeActivity, SettingsPage.HOME))
+                }
+            }
+        }
+        if (shown) preferences.edit { remove(KEY_WALLPAPER_REPLACED) }
+    }
+
     override fun onResume() {
         super.onResume()
+        offerWallpaper()
         updateSettingsFallbackButtonVisibility()
 
         // Whoever is back home doesn't need to be reminded anymore.

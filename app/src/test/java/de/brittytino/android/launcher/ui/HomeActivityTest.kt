@@ -7,6 +7,13 @@ import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.data.FocusModeRepository.FocusState
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import androidx.core.content.edit
+import de.brittytino.android.launcher.preferences.legacy.KEY_WALLPAPER_REPLACED
+import org.robolectric.shadows.ShadowDialog
+import org.robolectric.Shadows.shadowOf
+import android.os.Looper
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,6 +42,7 @@ class HomeActivityTest {
         Robolectric.buildActivity(HomeActivity::class.java).use { controller ->
             controller.setup()
             assertEquals(View.GONE, sessionHeader(controller.get()))
+            assertNull("only after an update", ShadowDialog.getLatestDialog())
 
             controller.pause()
             app.focusController.start(25)
@@ -45,6 +53,14 @@ class HomeActivityTest {
             app.focusController.stop()
             controller.resume()
             assertEquals(View.GONE, sessionHeader(controller.get()))
+
+            controller.pause()
+            val preferences = LauncherPreferences.getSharedPreferences()
+            preferences.edit { putBoolean(KEY_WALLPAPER_REPLACED, true) }
+            controller.resume()
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            assertTrue("offers to choose a wallpaper", ShadowDialog.getLatestDialog().isShowing)
+            assertTrue("once", !preferences.contains(KEY_WALLPAPER_REPLACED))
             controller.pause().stop()
         }
     }

@@ -839,4 +839,8 @@
         <item quantity="one">%d submission</item>
         <item quantity="other">%d submissions</item>
     </plurals>
+    <string name="wallpaper_back_title">Your wall is yours again</string>
+    <string name="wallpaper_back_text">I used to swap your wallpaper every day. That wasn\'t polite, and I\'ve stopped. Will you hang up your favorite one again?</string>
+    <string name="wallpaper_back_mine">Choose my wallpaper</string>
+    <string name="wallpaper_back_fox">Show me the fox ones</string>
 </resources>

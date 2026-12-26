@@ -106,15 +106,19 @@ import kotlinx.coroutines.launch
 class TutorialActivity : FoxActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setScreen { TutorialScreen(::finishTutorial) }
-    }
-
-    private fun finishTutorial() {
-        if (!LauncherPreferences.internal().started()) {
-            LauncherPreferences.internal().started(true)
-            LauncherPreferences.internal().startedTime(System.currentTimeMillis() / 1000L)
+        setScreen {
+            TutorialScreen({
+                markAsFinished()
+                finish()
+            })
         }
-        finish()
+    }
+}
+
+private fun markAsFinished() {
+    if (!LauncherPreferences.internal().started()) {
+        LauncherPreferences.internal().started(true)
+        LauncherPreferences.internal().startedTime(System.currentTimeMillis() / 1000L)
     }
 }
 
@@ -172,6 +176,9 @@ fun TutorialScreen(onFinish: () -> Unit, start: TutorialStep = TutorialStep.WELC
                         !last -> go(pager.currentPage + 1)
                         isDefault -> onFinish()
                         else -> {
+                            // Android opens the new home screen before it returns to this one,
+                            // which would start the tutorial again
+                            markAsFinished()
                             val roles = roleManager(context)
                             if (roles != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                                 role.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
