@@ -1,5 +1,10 @@
 package de.brittytino.android.launcher.ui
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import de.brittytino.android.launcher.preferences.theme.ColorTheme
+import de.brittytino.android.launcher.ui.home.FoxTalk
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.Configuration
@@ -147,7 +152,7 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
                     is AppInfo -> raw.packageName
                     is PinnedShortcutInfo -> raw.packageName
                     else -> null
-                }?.let(focusController.repository::isAppAllowed) == true
+                }?.let { it != packageName && focusController.repository.isAppAllowed(it) } == true
             }
             .sortedBy { it.getLabel().lowercase() }
         if (allowed != displayedFocusApps) {
@@ -204,8 +209,14 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         }
     }
 
-    private fun isDarkMode() = (resources.configuration.uiMode and
-            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    /** Like the other screens, see SettingsTheme. */
+    private fun isDarkMode() = when (LauncherPreferences.theme().colorTheme()) {
+        ColorTheme.LIGHT -> false
+        ColorTheme.DYNAMIC -> (resources.configuration.uiMode and
+                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+
+        else -> true
+    }
 
     /** @param solidColor color of the whole window including system bars, null to show the wallpaper */
     @Suppress("DEPRECATION") // required to support API level < 30
@@ -265,6 +276,17 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         return super.onTouchEvent(event)
     }
 
+    /** What the fox says. Updated when the user returns and when the state changes. */
+    @Composable
+    private fun speech(player: PlayerState): String {
+        var text by remember { mutableStateOf(FoxTalk.say(this, player)) }
+        LifecycleResumeEffect(player) {
+            text = FoxTalk.say(this@HomeActivity, player)
+            onPauseOrDispose { }
+        }
+        return text
+    }
+
     /** On devices with a keyboard, typing searches for an app. */
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
         val character = event?.unicodeChar?.toChar()
@@ -309,7 +331,7 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
             SceneTheme {
                 val state by player.collectAsStateWithLifecycle(PlayerState())
                 if (sceneVisible || backdropVisible) {
-                    HomeScene(state, freeRows.takeIf { sceneVisible }, backdropVisible, targets)
+                    HomeScene(state, freeRows.takeIf { sceneVisible }, backdropVisible, targets, speech = speech(state))
                 }
             }
         }

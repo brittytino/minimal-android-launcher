@@ -159,7 +159,7 @@ internal fun Landscape(sky: SkyColors, ground: Float) {
         }
 
         // sun or moon with its halo, off to the side
-        val sun = Offset(size.width * 0.80f, horizon * 0.62f + away * 40.dp.toPx())
+        val sun = Offset(size.width * 0.84f, horizon * 0.47f + away * 40.dp.toPx())
         val radius = 26.dp.toPx()
         drawCircle(
             Brush.radialGradient(listOf(sky.sun.copy(alpha = 0.55f), Color.Transparent), sun, radius * 5),

@@ -33,25 +33,26 @@ The decision to create a hard fork was made two years later.-->
 ## Visual
 
 - This app uses the system wallpaper instead of a custom solution.
-- The font has been changed to Montserrat, other fonts can be selected.
+- Rounded fonts (Fredoka and Nunito, bundled) which fit the companion, other fonts can be selected.
 - Font Awesome Icons were replaced by Material icons.
 - The gear button on the home screen was removed. A smaller button is shown at the top right when necessary.
 
 - Default theme with a warm accent on night blue, matching light and black themes and tactile buttons.
 
-## Companion and Command Center
+## Companion and Fox Den
 
 - A 3D fox lives in a landscape on the home screen, whose sky follows the time of day. Both can be turned off in the settings.
-  - Swipes work everywhere, including on the fox. A tap on it opens the Command Center.
+  - Swipes work everywhere, including on the fox. A tap on it opens the Fox Den.
   - It falls asleep after a few seconds. After that nothing is rendered, so it doesn't use any power.
   - It doesn't move when animations are disabled in the system settings or when power saving is active.
   - Every rank gives it something new to wear.
-- The Command Center shows level, daily missions, badges, focus time and the apps opened most often.
+- The fox has something helpful to say: a greeting, the next alarm in the evening or a low battery. It says the same thing all day, so there is no reason to check.
+- The Fox Den (action `command_center`) shows level, daily missions, badges, focus time and the apps opened most often.
 - Points can only be earned by not using the phone: with focus sessions and by turning back from a delayed app.
 
 ## Less distraction
 
-- Focus sessions have a planned duration.
+- Focus sessions have a planned duration and can be for anything: work, study, reading, family and friends, moving or resting.
 - The delay in front of an app grows with every visit and resets at midnight.
 - Before a delayed app opens, a time limit can be set. When it is over, the launcher asks whether you are done.
 

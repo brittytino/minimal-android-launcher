@@ -148,6 +148,7 @@
     <string name="settings_theme_font">Font</string>
 
     <!-- names for @array/settings_theme_font_values -->
+    <string name="settings_theme_font_item_fox">Fox (Fredoka &amp; Nunito)</string>
     <string name="settings_theme_font_item_system_default">System default</string>
     <string name="settings_theme_font_item_sans_serif">Sans serif</string>
     <string name="settings_theme_font_item_serif">Serif</string>
@@ -273,7 +274,7 @@
     <string name="list_app_hidden_remove">Show</string>
     <string name="list_app_rename">Rename</string>
 
-    <string name="list_apps_search_hint">Search</string>
+    <string name="list_apps_search_hint">What are you looking for?</string>
     <string name="list_apps_search_hint_no_auto_launch">Search (no auto launch)</string>
 
     <string name="list_other_settings">T Launcher Settings</string>
@@ -305,29 +306,29 @@
       -
       -->
     <string name="tutorial_title">Welcome</string>
-    <string name="tutorial_start_text">Experience a minimal, distraction-free home screen.\n\nTake a moment to learn the basics.</string>
+    <string name="tutorial_start_text">Hi! I\'m your new fox.\n\nI look after your time, so your phone doesn\'t eat it. Swipe on and I\'ll show you around.</string>
 
-    <string name="tutorial_concept_title">Concept</string>
-    <string name="tutorial_concept_text">T Launcher is engineered for focus.\n\nNo icons. No ads. No data collection. Just you and your goals.</string>
-    <string name="tutorial_concept_text_2">Open Source &amp; Privacy First.</string>
+    <string name="tutorial_concept_title">Our little deal</string>
+    <string name="tutorial_concept_text">You decide what matters. I keep the noise away.\n\nWhen you focus, I meditate. When you put the phone down, I nap. We both win.\n\nNo ads, no tracking, no tricks.</string>
+    <string name="tutorial_concept_text_2">Open source. What happens here stays here.</string>
     <string name="tutorial_concept_label_version">Version 1.0.0</string>
 
-    <string name="tutorial_usage_title">Usage</string>
-    <string name="tutorial_usage_text">Your home screen contains the local date and time. No distraction.</string>
-    <string name="tutorial_usage_text_2">You can launch your most important apps with touch gestures or button presses.</string>
+    <string name="tutorial_usage_title">Getting around</string>
+    <string name="tutorial_usage_text">Home shows the time, the date and me. Nothing blinks, nothing begs.</string>
+    <string name="tutorial_usage_text_2">Swipe, tap or press a volume button to reach the apps you need most.</string>
 
-    <string name="tutorial_app_list_title">All Apps</string>
-    <string name="tutorial_app_list_text">You can quickly search through all apps in the app list.\n\nSwipe up to open it, or bind it to a different gesture.</string>
-    <string name="tutorial_app_list_text_2">Once only one app matches, it launches automatically.\nThis can be disabled by prefixing the query with a space.</string>
+    <string name="tutorial_app_list_title">Sniffing out apps</string>
+    <string name="tutorial_app_list_text">Swipe up and type a few letters. I find the app for you.</string>
+    <string name="tutorial_app_list_text_2">Only one match left? It opens right away. Start with a space if you\'d rather tap it yourself.</string>
 
 
-    <string name="tutorial_setup_title">Setup</string>
-    <string name="tutorial_setup_text">We chose some default apps for you. You can change them now if you want to:</string>
-    <string name="tutorial_setup_text_2">You can also change your selection later.</string>
+    <string name="tutorial_setup_title">Your shortcuts</string>
+    <string name="tutorial_setup_text">I picked a few apps for your gestures. Change whatever you like:</string>
+    <string name="tutorial_setup_text_2">You can always change this later in the settings.</string>
 
-    <string name="tutorial_finish_title">You are ready.</string>
-    <string name="tutorial_finish_text">Everything is set.\n\nEnjoy the focus.</string>
-    <string name="tutorial_finish_button">Begin Journey</string>
+    <string name="tutorial_finish_title">Ready when you are!</string>
+    <string name="tutorial_finish_text">That\'s all. Go and enjoy your day,\nI\'ll keep an eye on things here.</string>
+    <string name="tutorial_finish_button">Let\'s go</string>
 
 
     <string name="settings">Settings</string>
@@ -493,51 +494,51 @@
     <string name="content_description_toggle_favorites">Filter favorite apps</string>
 
     <!-- Companion -->
-    <string name="settings_scene_section">Companion</string>
-    <string name="settings_scene_enabled">Show the companion</string>
-    <string name="settings_scene_enabled_summary">A little fox on the home screen, with your level, streak and focus time</string>
-    <string name="settings_scene_backdrop">Landscape</string>
-    <string name="settings_scene_backdrop_summary">Show hills and a sky which follows the time of day instead of the wallpaper</string>
-    <string name="settings_scene_motion">Motion</string>
-    <string name="settings_scene_motion_item_full">Always moving</string>
-    <string name="settings_scene_motion_item_settle">Falls asleep after a few seconds</string>
-    <string name="settings_scene_motion_item_off">Still image</string>
+    <string name="settings_scene_section">Your fox</string>
+    <string name="settings_scene_enabled">Fox on the home screen</string>
+    <string name="settings_scene_enabled_summary">Keeps you company and shows level, streak and focus time</string>
+    <string name="settings_scene_backdrop">Hills and sky</string>
+    <string name="settings_scene_backdrop_summary">A landscape which follows the time of day. Turn it off to see your wallpaper</string>
+    <string name="settings_scene_motion">How lively is it?</string>
+    <string name="settings_scene_motion_item_full">Never sleeps</string>
+    <string name="settings_scene_motion_item_settle">Naps after a few seconds</string>
+    <string name="settings_scene_motion_item_off">Sits still like a photo</string>
 
     <!-- Focus and friction -->
     <string name="settings_mindful_section">Focus</string>
-    <string name="settings_mindful_command_center_summary">Missions, streak and today\'s activity</string>
+    <string name="settings_mindful_command_center_summary">Missions, badges and how today went</string>
     <string name="settings_mindful_focus_mode">Focus Mode</string>
-    <string name="settings_mindful_focus_mode_summary">Block everything except the apps you need</string>
-    <string name="settings_mindful_escalating_delay">Growing delay</string>
-    <string name="settings_mindful_escalating_delay_summary">Delayed apps take 2 seconds longer with every visit, up to 30 seconds. Resets at midnight</string>
-    <string name="settings_mindful_visit_timer">Ask for a time limit</string>
-    <string name="settings_mindful_visit_timer_summary">Decide how long you want to stay before a delayed app opens</string>
+    <string name="settings_mindful_focus_mode_summary">Only the apps you choose stay awake</string>
+    <string name="settings_mindful_escalating_delay">Slower every time</string>
+    <string name="settings_mindful_escalating_delay_summary">Each visit to a delayed app takes 2 seconds longer, up to 30 seconds. Starts fresh at midnight</string>
+    <string name="settings_mindful_visit_timer">Ask how long I want to stay</string>
+    <string name="settings_mindful_visit_timer_summary">Your fox lets you know when the time is up</string>
 
     <!-- Command Center -->
-    <string name="command_center">Command Center</string>
+    <string name="command_center">Fox Den</string>
     <string name="command_center_level">Level %1$d</string>
     <string name="command_center_xp">%1$d of %2$d XP</string>
-    <string name="command_center_start_focus">Start focus</string>
-    <string name="command_center_continue_focus">Go to focus session</string>
-    <string name="command_center_missions">Today\'s missions</string>
-    <string name="command_center_today">Today</string>
+    <string name="command_center_start_focus">Let\'s focus</string>
+    <string name="command_center_continue_focus">Back to my focus time</string>
+    <string name="command_center_missions">Today\'s little adventures</string>
+    <string name="command_center_today">Your day so far</string>
     <string name="command_center_focus_minutes">Focus minutes</string>
-    <string name="command_center_resisted">Times resisted</string>
+    <string name="command_center_resisted">Times you turned back</string>
     <string name="command_center_opens">Apps opened</string>
-    <string name="command_center_week">Focus minutes this week</string>
-    <string name="command_center_week_goal">Daily goal: %1$d min</string>
-    <string name="command_center_most_opened">Opened most today</string>
-    <string name="command_center_most_opened_hint">Tap to put a delay in front of an app</string>
-    <string name="command_center_badges">Badges</string>
+    <string name="command_center_week">Your week in focus minutes</string>
+    <string name="command_center_week_goal">A cosy daily goal: %1$d min</string>
+    <string name="command_center_most_opened">Where your paws went today</string>
+    <string name="command_center_most_opened_hint">Tap an app to put a little pause in front of it</string>
+    <string name="command_center_badges">Treasures</string>
     <string name="command_center_badge_progress">%1$d of %2$d</string>
-    <string name="command_center_badge_unlocked">Unlocked</string>
+    <string name="command_center_badge_unlocked">Found!</string>
     <string name="command_center_reward">+%1$d XP</string>
     <string name="command_center_core_description">%1$s, level %2$d. %3$d percent of the way to the next level</string>
     <plurals name="command_center_streak">
-        <item quantity="one">%d day streak</item>
-        <item quantity="other">%d day streak</item>
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
     </plurals>
-    <string name="command_center_streak_none">No streak yet</string>
+    <string name="command_center_streak_none">Today is a good day to start</string>
     <plurals name="command_center_minutes">
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
@@ -547,56 +548,82 @@
         <item quantity="other">%d times</item>
     </plurals>
 
-    <string name="rank_drifter">Drifter</string>
-    <string name="rank_scout">Scout</string>
-    <string name="rank_navigator">Navigator</string>
-    <string name="rank_commander">Commander</string>
-    <string name="rank_sentinel">Sentinel</string>
-    <string name="rank_luminary">Luminary</string>
+    <string name="rank_drifter">Curious Kit</string>
+    <string name="rank_scout">Little Scout</string>
+    <string name="rank_navigator">Trail Finder</string>
+    <string name="rank_commander">Forest Guide</string>
+    <string name="rank_sentinel">Night Watcher</string>
+    <string name="rank_luminary">Golden Fox</string>
 
     <string name="mission_focus_minutes">Focus for %1$d minutes</string>
-    <string name="mission_complete_sessions">Finish %1$d timed sessions</string>
-    <string name="mission_early_start">Start a session before 10 a.m. and finish it</string>
-    <string name="mission_deep_session">Finish a session of 45 minutes or more</string>
-    <string name="mission_resist">Turn back from a delayed app %1$d times</string>
+    <string name="mission_complete_sessions">Finish %1$d focus sessions</string>
+    <string name="mission_early_start">Early fox: start before 10 a.m. and see it through</string>
+    <string name="mission_deep_session">Deep burrow: 45 minutes or more in one go</string>
+    <string name="mission_resist">Turn back from a tempting app %1$d times</string>
 
-    <string name="badge_first_session">First session</string>
-    <string name="badge_streak_week">7 day streak</string>
-    <string name="badge_streak_month">30 day streak</string>
-    <string name="badge_deep_ten_hours">10 focused hours</string>
-    <string name="badge_deep_hundred_hours">100 focused hours</string>
-    <string name="badge_resist_fifty">Resisted 50 times</string>
+    <string name="badge_first_session">First steps</string>
+    <string name="badge_streak_week">7 days on the trail</string>
+    <string name="badge_streak_month">30 days on the trail</string>
+    <string name="badge_deep_ten_hours">10 calm hours</string>
+    <string name="badge_deep_hundred_hours">100 calm hours</string>
+    <string name="badge_resist_fifty">Turned back 50 times</string>
 
     <!-- Launch delay -->
-    <string name="gate_title">Do you need %1$s right now?</string>
-    <string name="gate_first_visit">You haven\'t opened it today</string>
+    <string name="gate_title">Is %1$s what you were looking for?</string>
+    <string name="gate_first_visit">Your first visit today</string>
     <plurals name="gate_visits">
-        <item quantity="one">Opened %d time today</item>
-        <item quantity="other">Opened %d times today</item>
+        <item quantity="one">You stopped by once today</item>
+        <item quantity="other">You stopped by %d times today</item>
     </plurals>
-    <string name="gate_breathe_in">Breathe in</string>
-    <string name="gate_breathe_out">Breathe out</string>
-    <string name="gate_time_limit">I want to stay for</string>
+    <string name="gate_breathe_in">Breathe in with me…</string>
+    <string name="gate_breathe_out">…and slowly out</string>
+    <string name="gate_time_limit">How long do you want to stay?</string>
     <string name="gate_minutes">%1$d min</string>
     <string name="gate_no_limit">No limit</string>
-    <string name="gate_not_now">Not now</string>
-    <string name="gate_open">Open</string>
-    <string name="gate_open_in">Open in %1$d s</string>
+    <string name="gate_not_now">Not now, thanks</string>
+    <string name="gate_open">Yes, open it</string>
+    <string name="gate_open_in">Ready in %1$d s</string>
     <string name="gate_launch_failed">This app can\'t be opened</string>
 
     <string name="notification_channel_time_up">Time limits</string>
-    <string name="time_up_title">Time\'s up</string>
+    <string name="time_up_title">Psst, time to go!</string>
     <plurals name="time_up_message">
-        <item quantity="one">The %d minute you wanted to spend is over</item>
-        <item quantity="other">The %d minutes you wanted to spend are over</item>
+        <item quantity="one">The minute you wanted to stay is over</item>
+        <item quantity="other">The %d minutes you wanted to stay are over</item>
     </plurals>
-    <string name="time_up_leave">Done for now</string>
+    <string name="time_up_leave">I\'m done</string>
     <string name="time_up_extend">%1$d more minutes</string>
 
     <!-- Focus Mode -->
     <string name="home_rank_level">%1$s · Level %2$d</string>
     <string name="home_minutes_today">%1$d min today</string>
     <string name="home_focus">Focus</string>
+    <string name="fox_battery">Only %1$d%% battery left. Time for a snack?</string>
+    <string name="fox_alarm">Alarm is set for %1$s. Sleep tight!</string>
+    <string name="fox_missions_done">All adventures done. I\'m proud of us!</string>
+    <string-array name="fox_morning">
+        <item>Good morning! What matters today?</item>
+        <item>Morning! One thing at a time.</item>
+        <item>Hello, early bird. Shall we start small?</item>
+        <item>A fresh day, just for you.</item>
+    </string-array>
+    <string-array name="fox_day">
+        <item>Need something? Swipe up and type.</item>
+        <item>You are doing fine. Keep going!</item>
+        <item>Don\'t forget to drink some water.</item>
+        <item>Look up for a moment. Nice, right?</item>
+    </string-array>
+    <string-array name="fox_evening">
+        <item>Good evening! How was your day?</item>
+        <item>Time to slow down a little.</item>
+        <item>Somebody would love to hear from you.</item>
+        <item>The best part of the day has no screen.</item>
+    </string-array>
+    <string-array name="fox_night">
+        <item>Yawn… shall we both get some sleep?</item>
+        <item>The internet will still be there tomorrow.</item>
+        <item>Good night. I watch over the hills.</item>
+    </string-array>
     <plurals name="home_focus_minutes_left">
         <item quantity="one">%1$d minute left</item>
         <item quantity="other">%1$d minutes left</item>
@@ -605,10 +632,77 @@
         <item quantity="one">Focused for %1$d minute</item>
         <item quantity="other">Focused for %1$d minutes</item>
     </plurals>
-    <string name="home_focus_paused">Paused, continues in %1$s</string>
-    <string name="focus_duration">Duration</string>
+    <string name="home_focus_paused">Taking a break, back in %1$s</string>
+    <string name="content_description_back">Back</string>
+    <string name="focus_kind">What is it for?</string>
+    <string name="focus_kind_work">Work</string>
+    <string name="focus_kind_work_line">Let\'s get this done</string>
+    <string name="focus_kind_study">Study</string>
+    <string name="focus_kind_study_line">Your brain is growing</string>
+    <string name="focus_kind_read">Read</string>
+    <string name="focus_kind_read_line">One more chapter</string>
+    <string name="focus_kind_family">Family &amp; friends</string>
+    <string name="focus_kind_family_line">Be there, really there</string>
+    <string name="focus_kind_move">Move</string>
+    <string name="focus_kind_move_line">Fresh air for both of us</string>
+    <string name="focus_kind_rest">Rest</string>
+    <string name="focus_kind_rest_line">Doing nothing is allowed</string>
+    <string name="focus_title">Focus time</string>
+    <string name="focus_tagline">You focus, I keep watch</string>
+    <string name="focus_resuming">Back to it in %1$s</string>
+    <string name="focus_start">Let\'s focus</string>
+    <string name="focus_pause">Take a short break</string>
+    <string name="focus_resume">I\'m back</string>
+    <string name="focus_stop">End focus time</string>
+    <string name="focus_pause_cooldown">Next break in %1$d min</string>
+    <string name="focus_pause_available">You can take a 2 minute break</string>
+    <string name="focus_setup">House rules</string>
+    <string name="focus_apps">Apps that stay awake</string>
+    <string name="focus_quiet_mode">Keep notifications closed</string>
+    <string name="focus_quiet_mode_summary">Folds the notification shade away</string>
+    <string name="focus_lock">If I want to stop early</string>
+    <string name="focus_lock_phrase">Type a random phrase</string>
+    <string name="focus_lock_password">Enter a password</string>
+    <string name="focus_password_set">Password is set</string>
+    <string name="focus_password_missing">Choose a password first</string>
+    <string name="focus_confirm_title">Shall we?</string>
+    <string name="focus_confirm_ends">Ends by itself after %1$d minutes.</string>
+    <string name="focus_confirm_open">Runs until you end it.</string>
+    <string name="focus_confirm_blocked">All other apps take a nap. Calls always work.</string>
+    <string name="focus_confirm_quiet">The notification shade stays closed.</string>
+    <string name="focus_confirm_pause">A 2 minute break is possible every 15 minutes.</string>
+    <string name="focus_confirm_stop">Ending early takes your phrase or password.</string>
+    <string name="focus_confirm_start">Go!</string>
+    <string name="focus_unlock_title">Leaving already?</string>
+    <string name="focus_unlock_phrase">No hard feelings. Type this to end it:</string>
+    <string name="focus_unlock_password">No hard feelings. Enter your password to end it:</string>
+    <string name="focus_unlock_hint_phrase">Phrase</string>
+    <string name="focus_unlock_hint_password">Password</string>
+    <string name="focus_unlock_wrong">Not quite, try again</string>
+    <string name="focus_unlock_confirm">End it</string>
+    <string name="focus_password_title">Choose a password</string>
+    <string name="focus_password_label">Password (at least 8 characters)</string>
+    <string name="focus_password_repeat">Once more</string>
+    <string name="focus_password_too_short">It needs at least 8 characters</string>
+    <string name="focus_password_mismatch">These two don\'t match</string>
+    <string name="focus_password_save">Save</string>
+    <string name="focus_show">Show</string>
+    <string name="focus_hide">Hide</string>
+    <string name="focus_pause_title">Time for a break?</string>
+    <string name="focus_pause_text">2 minutes to stretch. Then we continue by ourselves.</string>
+    <string name="focus_pause_start">Take a break</string>
+    <string name="focus_select_apps">Which apps stay awake?</string>
+    <string name="focus_blocked_title">This one is napping</string>
+    <string name="focus_blocked_text">You\'re in your focus time. The app is back when we\'re done.</string>
+    <string name="focus_blocked_home">Back to my focus</string>
+    <string name="focus_blocked_unlock">I need to stop</string>
+    <plurals name="focus_apps_count">
+        <item quantity="one">%1$d app, plus calls</item>
+        <item quantity="other">%1$d apps, plus calls</item>
+    </plurals>
+    <string name="focus_duration">For how long?</string>
     <string name="focus_minutes">%1$d min</string>
-    <string name="focus_open_ended">Open end</string>
+    <string name="focus_open_ended">Until I stop</string>
     <string name="focus_remaining">%1$s left</string>
     <string name="focus_elapsed">Focused for %1$s</string>
 </resources>

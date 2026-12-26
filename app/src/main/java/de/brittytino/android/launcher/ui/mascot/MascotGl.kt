@@ -11,10 +11,13 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /** OpenGL ES 2 context which draws into a [SurfaceTexture]. Must be used from a single thread. */
-internal class EglSurface(texture: SurfaceTexture) {
+internal class EglSurface(private val texture: SurfaceTexture) {
     private val display: EGLDisplay = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
     private var context: EGLContext = EGL14.EGL_NO_CONTEXT
     private var surface: EGLSurface = EGL14.EGL_NO_SURFACE
+    private val config: EGLConfig
+    private var width = 0
+    private var height = 0
 
     init {
         val version = IntArray(2)
@@ -32,30 +35,47 @@ internal class EglSurface(texture: SurfaceTexture) {
                     EGL14.EGL_NONE
                 ), 0, configs, 0, 1, count, 0
             )
-            val config = checkNotNull(configs[0].takeIf { count[0] > 0 }) { "eglChooseConfig" }
+            config = checkNotNull(configs[0].takeIf { count[0] > 0 }) { "eglChooseConfig" }
             context = EGL14.eglCreateContext(
                 display, config, EGL14.EGL_NO_CONTEXT,
                 intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE), 0
             )
             check(context != EGL14.EGL_NO_CONTEXT) { "eglCreateContext" }
-            surface = EGL14.eglCreateWindowSurface(
-                display, config, texture, intArrayOf(EGL14.EGL_NONE), 0
-            )
-            check(surface != EGL14.EGL_NO_SURFACE) { "eglCreateWindowSurface" }
-            check(EGL14.eglMakeCurrent(display, surface, surface, context)) { "eglMakeCurrent" }
         } catch (e: RuntimeException) {
             release()
             throw e
         }
     }
 
-    fun swap(): Boolean = EGL14.eglSwapBuffers(display, surface)
+    /**
+     * Has to be called before drawing. An existing surface would only notice the new size after
+     * the next frame, so it is replaced.
+     */
+    fun prepare(width: Int, height: Int) {
+        if (width == this.width && height == this.height) return
+        this.width = width
+        this.height = height
+        destroySurface()
+        texture.setDefaultBufferSize(width, height)
+        surface = EGL14.eglCreateWindowSurface(
+            display, config, texture, intArrayOf(EGL14.EGL_NONE), 0
+        )
+        check(surface != EGL14.EGL_NO_SURFACE) { "eglCreateWindowSurface" }
+        check(EGL14.eglMakeCurrent(display, surface, surface, context)) { "eglMakeCurrent" }
+    }
 
-    fun release() {
+    private fun destroySurface() {
         EGL14.eglMakeCurrent(
             display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT
         )
         if (surface != EGL14.EGL_NO_SURFACE) EGL14.eglDestroySurface(display, surface)
+        surface = EGL14.EGL_NO_SURFACE
+    }
+
+    fun swap(): Boolean = EGL14.eglSwapBuffers(display, surface)
+
+    fun release() {
+        destroySurface()
         if (context != EGL14.EGL_NO_CONTEXT) EGL14.eglDestroyContext(display, context)
         // The display is shared with the rest of the process, so it is not terminated.
         EGL14.eglReleaseThread()

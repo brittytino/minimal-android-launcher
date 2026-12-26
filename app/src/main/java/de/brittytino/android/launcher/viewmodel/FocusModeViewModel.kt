@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
 import de.brittytino.android.launcher.apps.AbstractDetailedAppInfo
+import de.brittytino.android.launcher.data.FocusKind
 import de.brittytino.android.launcher.data.FocusModeRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,7 +32,8 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
         customPassword = repository.customPassword,
         pauseTimeRemaining = repository.pauseTimeRemaining,
         lastPauseTimestamp = repository.lastPauseTimestamp,
-        plannedMinutes = repository.preferredMinutes
+        plannedMinutes = repository.preferredMinutes,
+        kind = repository.focusKind
     ))
     val focusState: StateFlow<FocusStateModel> = _focusState.asStateFlow()
 
@@ -69,6 +71,7 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
             } else {
                 repository.sessionPlannedMinutes
             },
+            kind = repository.focusKind,
             focusedMillis = controller.focusedMillis(),
             remainingMillis = controller.remainingMillis()
         )
@@ -81,6 +84,12 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
     fun setPlannedMinutes(minutes: Int) {
         repository.preferredMinutes = minutes
         refreshState()
+    }
+
+    /** Suggests a duration, which can still be changed afterwards. */
+    fun setKind(kind: FocusKind) {
+        repository.focusKind = kind
+        setPlannedMinutes(kind.minutes)
     }
 
     fun updateFocusApps(packageName: String, isSelected: Boolean) {
@@ -167,6 +176,7 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
         val lastPauseTimestamp: Long,
         /** 0 if the session is open-ended */
         val plannedMinutes: Int = 0,
+        val kind: FocusKind? = null,
         val focusedMillis: Long = 0,
         /** null if there is no session or it is open-ended */
         val remainingMillis: Long? = null

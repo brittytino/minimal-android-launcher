@@ -23,8 +23,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.isSystemInDarkTheme
 import de.brittytino.android.launcher.preferences.theme.ColorTheme
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
+import de.brittytino.android.launcher.preferences.theme.Font as SelectedFont
 import android.app.Activity
+import androidx.core.os.ConfigurationCompat
 import androidx.core.view.WindowCompat
 
 /** Default theme: a clear night, lit by a warm fox. Keep in sync with colorThemeDefault in styles.xml. */
@@ -133,28 +136,43 @@ fun SceneTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = NightColors, typography = launcherTypography(), content = content)
 }
 
+private val NUNITO = FontFamily(
+    Font(R.font.nunito_medium, FontWeight.Normal),
+    Font(R.font.nunito_medium, FontWeight.Medium),
+    Font(R.font.nunito_extrabold, FontWeight.Bold),
+    Font(R.font.nunito_extrabold, FontWeight.ExtraBold)
+)
+private val FREDOKA = FontFamily(Font(R.font.fredoka_semibold, FontWeight.ExtraBold))
+
+/** The other languages have letters which Fredoka doesn't contain. */
+private val FREDOKA_LANGUAGES = setOf("en", "de", "es", "fr", "it", "nl", "pt")
+
 @Composable
 private fun launcherTypography(): Typography {
     // Map selected launcher font to a Compose FontFamily so Compose UI reflects the chosen font
     val selected = LauncherPreferences.theme().font()
     val fontFamily = when (selected) {
-        de.brittytino.android.launcher.preferences.theme.Font.INTER -> FontFamily(Font(R.font.inter))
-        de.brittytino.android.launcher.preferences.theme.Font.MONTSERRAT -> FontFamily(Font(R.font.montserrat))
-        de.brittytino.android.launcher.preferences.theme.Font.LATO -> FontFamily(Font(R.font.lato))
-        de.brittytino.android.launcher.preferences.theme.Font.NOTO_SANS -> FontFamily(Font(R.font.noto_sans))
+        SelectedFont.INTER -> FontFamily(Font(R.font.inter))
+        SelectedFont.MONTSERRAT -> FontFamily(Font(R.font.montserrat))
+        SelectedFont.LATO -> FontFamily(Font(R.font.lato))
+        SelectedFont.NOTO_SANS -> FontFamily(Font(R.font.noto_sans))
+        SelectedFont.FOX, SelectedFont.NUNITO -> NUNITO
         else -> FontFamily.Default
     }
+    val headings = if (selected == SelectedFont.FOX &&
+        LocalConfiguration.current.let(ConfigurationCompat::getLocales)[0]?.language in FREDOKA_LANGUAGES
+    ) FREDOKA else fontFamily
 
     // Build a typography that uses the selected family for main text styles
     val baseTypo = Typography()
     return baseTypo.copy(
-        displayLarge = baseTypo.displayLarge.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
-        displayMedium = baseTypo.displayMedium.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
-        displaySmall = baseTypo.displaySmall.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
-        headlineLarge = baseTypo.headlineLarge.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
-        headlineMedium = baseTypo.headlineMedium.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
-        headlineSmall = baseTypo.headlineSmall.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
-        titleLarge = baseTypo.titleLarge.copy(fontFamily = fontFamily, fontWeight = FontWeight.ExtraBold),
+        displayLarge = baseTypo.displayLarge.copy(fontFamily = headings, fontWeight = FontWeight.ExtraBold),
+        displayMedium = baseTypo.displayMedium.copy(fontFamily = headings, fontWeight = FontWeight.ExtraBold),
+        displaySmall = baseTypo.displaySmall.copy(fontFamily = headings, fontWeight = FontWeight.ExtraBold),
+        headlineLarge = baseTypo.headlineLarge.copy(fontFamily = headings, fontWeight = FontWeight.ExtraBold),
+        headlineMedium = baseTypo.headlineMedium.copy(fontFamily = headings, fontWeight = FontWeight.ExtraBold),
+        headlineSmall = baseTypo.headlineSmall.copy(fontFamily = headings, fontWeight = FontWeight.ExtraBold),
+        titleLarge = baseTypo.titleLarge.copy(fontFamily = headings, fontWeight = FontWeight.ExtraBold),
         titleMedium = baseTypo.titleMedium.copy(fontFamily = fontFamily),
         titleSmall = baseTypo.titleSmall.copy(fontFamily = fontFamily),
         bodyLarge = baseTypo.bodyLarge.copy(fontFamily = fontFamily),

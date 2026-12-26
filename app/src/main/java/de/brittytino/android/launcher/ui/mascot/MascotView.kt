@@ -113,6 +113,9 @@ internal class MascotView(
         private var quality = INITIAL_QUALITY
         private var averageSeconds = FRAME_SECONDS
 
+        /** Even the lowest quality is too much for this device, so it only gets still images. */
+        private var tooSlow = false
+
         @Volatile private var tiltX = 0f
         @Volatile private var tiltY = 0f
 
@@ -150,6 +153,8 @@ internal class MascotView(
                 val source = resources.openRawResource(R.raw.mascot_fragment)
                     .bufferedReader().use { it.readText() }
                 egl = EglSurface(texture)
+                // there has to be a surface before anything can be compiled
+                bufferSize().let { (width, height) -> egl.prepare(width, height) }
                 renderFrames(egl, MascotProgram(source))
             } catch (_: InterruptedException) {
             } catch (e: RuntimeException) {
@@ -188,7 +193,7 @@ internal class MascotView(
 
                 val still = animate(current, delta)
                 val (width, height) = bufferSize()
-                texture.setDefaultBufferSize(width, height)
+                egl.prepare(width, height)
                 program.draw(
                     width, height, animator.time, animator.pose, current.rank, current.light
                 )
@@ -211,7 +216,7 @@ internal class MascotView(
 
         /** @return whether nothing is going to move anymore */
         private fun animate(state: MascotState, delta: Float): Boolean {
-            if (state.motion == SceneMotion.OFF) {
+            if (state.motion == SceneMotion.OFF || tooSlow) {
                 input.set(emptyList())
                 animator.mood = state.mood
                 animator.settle()
@@ -244,6 +249,9 @@ internal class MascotView(
             if (averageSeconds > FRAME_SECONDS * 1.35f && quality > MIN_QUALITY) {
                 quality = (quality * 0.85f).coerceAtLeast(MIN_QUALITY)
                 averageSeconds = FRAME_SECONDS
+            } else if (averageSeconds > UNBEARABLE_SECONDS) {
+                tooSlow = true
+                quality = INITIAL_QUALITY
             }
         }
     }
@@ -251,6 +259,7 @@ internal class MascotView(
     private companion object {
         /** 30 frames per second are smooth enough for a small fox. */
         const val FRAME_SECONDS = 1 / 30f
+        const val UNBEARABLE_SECONDS = 1 / 8f
         const val MAX_PIXELS = 720f
         const val INITIAL_QUALITY = 0.85f
         const val MIN_QUALITY = 0.42f

@@ -8,7 +8,8 @@ import de.brittytino.android.launcher.R
  */
 
 @Suppress("unused")
-enum class Font(val id: Int) {
+enum class Font(private val id: Int, private val clockId: Int = id) {
+    FOX(R.style.fontFox, R.style.fontFoxClock),
     SYSTEM_DEFAULT(R.style.fontSystemDefault),
     INTER(R.style.fontInter),
     MANROPE(R.style.fontManrope),
@@ -30,5 +31,9 @@ enum class Font(val id: Int) {
 
     fun applyToTheme(theme: Resources.Theme) {
         theme.applyStyle(id, true)
+    }
+
+    fun applyToClock(theme: Resources.Theme) {
+        theme.applyStyle(clockId, true)
     }
 }

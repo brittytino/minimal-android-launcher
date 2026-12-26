@@ -153,6 +153,16 @@
         <!--<item name="android:textSize">18sp</item>-->
     </style>
 
+    <!-- Default: round, like the companion -->
+    <style name="fontFox">
+        <item name="android:fontFamily">@font/nunito</item>
+    </style>
+
+    <!-- Default for the clock. There are only few letters in this font. -->
+    <style name="fontFoxClock">
+        <item name="android:fontFamily">@font/fredoka_semibold</item>
+    </style>
+
     <style name="fontHack">
         <!-- Hack font removed; keep style name for compatibility but point to Inter -->
         <item name="android:fontFamily">@font/inter</item>
@@ -195,7 +205,7 @@
     </style>
 
     <style name="fontNunito">
-        <item name="android:fontFamily">sans-serif-rounded</item>
+        <item name="android:fontFamily">@font/nunito</item>
     </style>
 
     <style name="fontPoppins">

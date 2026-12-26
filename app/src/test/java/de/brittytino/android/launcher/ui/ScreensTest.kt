@@ -1,5 +1,8 @@
 package de.brittytino.android.launcher.ui
 
+import androidx.compose.ui.platform.LocalContext
+import de.brittytino.android.launcher.R
+import de.brittytino.android.launcher.data.FocusKind
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -96,7 +99,8 @@ class ScreensTest {
     private fun Home(player: PlayerState, hour: Float = 11f) = SceneTheme {
         HomeScene(
             player, rows = 4..11, backdrop = true,
-            targets = HomeTargets(LocalView.current) {}, sky = skyAt(hour)
+            targets = HomeTargets(LocalView.current) {}, sky = skyAt(hour),
+            speech = LocalContext.current.resources.getStringArray(R.array.fox_evening)[2]
         )
     }
 
@@ -118,10 +122,11 @@ class ScreensTest {
                     isQuietMode = false, customPassword = null,
                     pauseTimeRemaining = 80_000, lastPauseTimestamp = 0,
                     plannedMinutes = 25,
+                    kind = FocusKind.READ,
                     focusedMillis = if (active) 16 * 60_000L else 0,
                     remainingMillis = if (active) 9 * 60_000L else null
                 ),
-                player.rank, 4, {}, {}, {}, {}, {}, {}, {}
+                player.rank, 4, {}, {}, {}, {}, {}, {}, {}, {}
             )
         }
     }
@@ -138,6 +143,9 @@ class ScreensTest {
     @Test @Config(qualifiers = PHONE) fun homeNew() = render("home_new") { Home(PlayerState()) }
     @Test @Config(qualifiers = LANDSCAPE) fun homeLandscape() = render("home_landscape") { Home(player) }
     @Test @Config(qualifiers = TABLET) fun homeTablet() = render("home_tablet") { Home(player, hour = 23f) }
+
+    @Test @Config(qualifiers = SMALL, fontScale = 1.5f)
+    fun homeLargeText() = render("home_large_text") { Home(player) }
 
     @Test @Config(qualifiers = TALL) fun commandCenter() = render("command_center") { CommandCenter() }
     @Test @Config(qualifiers = TABLET) fun commandCenterTablet() = render("command_center_tablet") { CommandCenter() }
@@ -178,6 +186,7 @@ class ScreensTest {
         var preferencesInitialized = false
 
         const val PHONE = "w393dp-h852dp-xhdpi"
+        const val SMALL = "w360dp-h640dp-xhdpi"
         const val TALL = "w393dp-h1700dp-xhdpi"
         const val LANDSCAPE = "w852dp-h393dp-land-xhdpi"
         const val TABLET = "w1280dp-h800dp-land-hdpi"

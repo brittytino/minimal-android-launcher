@@ -10,6 +10,19 @@
     android:animateLayoutChanges="true"
     tools:context=".ui.tutorial.tabs.TutorialFragment5Finish">
 
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/tutorial_finish_fox"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/tutorial_finish_title"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_max="320dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
     <TextView
         android:id="@+id/tutorial_finish_title"
         android:layout_width="wrap_content"
@@ -17,10 +30,11 @@
         android:layout_marginTop="16dp"
         android:text="@string/tutorial_finish_title"
         android:textSize="30sp"
+        android:fontFamily="@font/nunito"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tutorial_finish_fox"
         app:layout_constraintBottom_toTopOf="@+id/tutorial_finish_text"
         app:layout_constraintVertical_chainStyle="packed" />
 
@@ -45,14 +59,9 @@
         android:layout_marginBottom="80dp"
         android:paddingStart="48dp"
         android:paddingEnd="48dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp"
-        android:background="@drawable/button_rounded"
         android:text="@string/tutorial_finish_button"
         android:textAllCaps="false"
         android:textSize="20sp"
-        android:textColor="@android:color/white"
-        android:elevation="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

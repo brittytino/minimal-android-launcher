@@ -11,16 +11,16 @@ The settings can be opened by binding the Settings action to a gesture (this is 
 
 [^1]: i.e., the 'All Apps', 'Favorite Apps', and 'Private Space' views.
 
-## Companion
+## Your fox
 
-* `Show the companion`: the fox on the home screen, with level, streak and focus time.
-* `Landscape`: hills and a sky which follows the time of day, instead of the wallpaper.
-* `Motion`: `Always moving`, `Falls asleep after a few seconds` (default) or `Still image`.
+* `Fox on the home screen`: with level, streak and focus time.
+* `Hills and sky`: hills and a sky which follows the time of day, instead of the wallpaper.
+* `How lively is it?`: `Never sleeps`, `Naps after a few seconds` (default) or `Sits still like a photo`.
 
 ## Focus
 
-* `Growing delay`: delayed apps take 2 seconds longer with every visit, up to 30 seconds. Resets at midnight.
-* `Ask for a time limit`: decide how long you want to stay before a delayed app opens.
+* `Slower every time`: delayed apps take 2 seconds longer with every visit, up to 30 seconds. Resets at midnight.
+* `Ask how long I want to stay`: decide how long you want to stay before a delayed app opens.
 
 ## Appearance
 
@@ -47,7 +47,7 @@ Set the font used within the app settings. This setting does not affect the date
 
 **type:**&nbsp;`dropdown`
 
-**options:**&nbsp;`Hack`,`System default`,`Sans serif`,`Serif`,`Monospace`,`Serif monospace`
+**options:**&nbsp;`Fox (Fredoka & Nunito)`,`System default`,`Inter`,`Montserrat`,`Lato`,`Noto Sans`
 
 ### Text Shadow
 
@@ -84,7 +84,7 @@ Set the home screen font for date and time. This setting does not affect the fon
 
 **type:**&nbsp;`dropdown`
 
-**options:**&nbsp;`Hack`,`System default`,`Sans serif`,`Serif`,`Monospace`,`Serif monospace`
+**options:**&nbsp;`Fox (Fredoka & Nunito)`,`System default`,`Inter`,`Montserrat`,`Lato`,`Noto Sans`
 
 ### Color
 

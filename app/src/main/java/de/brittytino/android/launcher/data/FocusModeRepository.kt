@@ -85,6 +85,12 @@ class FocusModeRepository(private val context: Context) {
         get() = prefs.getInt(KEY_PREFERRED_MINUTES, DEFAULT_SESSION_MINUTES)
         set(value) = prefs.edit().putInt(KEY_PREFERRED_MINUTES, value).apply()
 
+    /** What the sessions are for, null if nothing was chosen. */
+    var focusKind: FocusKind?
+        get() = prefs.getString(KEY_KIND, null)
+            ?.let { name -> FocusKind.entries.firstOrNull { it.name == name } }
+        set(value) = prefs.edit().putString(KEY_KIND, value?.name).apply()
+
     // It must always be possible to make and receive calls, regardless of the vendor's phone app.
     private val defaultDialer: String? by lazy {
         (context.getSystemService(Context.TELECOM_SERVICE) as? TelecomManager)?.defaultDialerPackage
@@ -120,6 +126,7 @@ class FocusModeRepository(private val context: Context) {
         private const val KEY_SESSION_STARTED_AT = "focus_session_started_at"
         private const val KEY_SESSION_PLANNED_MINUTES = "focus_session_planned_minutes"
         private const val KEY_SESSION_PAUSED_MILLIS = "focus_session_paused_millis"
+        private const val KEY_KIND = "focus_kind"
         private const val KEY_PREFERRED_MINUTES = "focus_preferred_minutes"
         const val DEFAULT_SESSION_MINUTES = 25
     }

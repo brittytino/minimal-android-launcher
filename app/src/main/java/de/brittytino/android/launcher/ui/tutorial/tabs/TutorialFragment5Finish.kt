@@ -1,5 +1,7 @@
 package de.brittytino.android.launcher.ui.tutorial.tabs
 
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.MascotMood
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -25,6 +27,9 @@ class TutorialFragment5Finish : Fragment(), UIObject {
         savedInstanceState: Bundle?
     ): View {
         binding = Tutorial5FinishBinding.inflate(inflater, container, false)
+        binding.tutorialFinishFox.setContent {
+            Mascot(MascotMood.HAPPY, mayFallAsleep = false)
+        }
         return binding.root
     }
 

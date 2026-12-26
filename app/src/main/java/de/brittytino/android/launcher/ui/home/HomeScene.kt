@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -36,6 +37,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -45,6 +47,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.game.PlayerState
@@ -63,8 +66,15 @@ private val MIN_HEIGHT = 200.dp
 private val STATUS_HEIGHT = 92.dp
 private val STATUS_WIDTH = 440.dp
 
+/** Space above the companion for one line. A second one covers a bit of the sky. */
+private val BUBBLE_HEIGHT = 34.dp
+private val BUBBLE_MAX_HEIGHT = 160.dp
+
 /** Where the feet of the companion are, as a fraction of its height. */
 private const val FEET = 0.80f
+
+/** There is nothing above the ears. */
+private const val EARS = 0.09f
 
 /** @return the largest range of rows which isn't covered by any widget, null if there is no space */
 internal fun freeRows(widgets: List<WidgetPosition>): IntRange? {
@@ -94,8 +104,28 @@ internal fun HomeScene(
     rows: IntRange?,
     backdrop: Boolean,
     targets: HomeTargets,
-    sky: SkyColors = rememberSky()
+    sky: SkyColors = rememberSky(),
+    speech: String? = null
 ) {
+    // Large text is fine, but the elements have to fit between the widgets.
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, density.fontScale.coerceIn(0.85f, 1.5f))
+    ) { Scene(player, rows, backdrop, targets, sky, speech) }
+}
+
+@Composable
+private fun Scene(
+    player: PlayerState,
+    rows: IntRange?,
+    backdrop: Boolean,
+    targets: HomeTargets,
+    sky: SkyColors,
+    speech: String?
+) {
+    val textScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val statusHeight = STATUS_HEIGHT * textScale
+    val bubbleHeight = if (speech == null) 0.dp else BUBBLE_HEIGHT * textScale
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val cell = maxHeight / GRID_SIZE.toInt()
@@ -105,8 +135,8 @@ internal fun HomeScene(
         val visible = rows != null && height >= MIN_HEIGHT
         val wide = maxWidth > height * 1.5f
 
-        val size = minOf(if (wide) height else height - STATUS_HEIGHT - 8.dp, maxWidth, 440.dp)
-        val mascotTop = if (wide) bottom - size else bottom - STATUS_HEIGHT - 8.dp - size
+        val size = minOf(if (wide) height else height - statusHeight - 8.dp - bubbleHeight, maxWidth, 440.dp)
+        val mascotTop = if (wide) bottom - size else bottom - statusHeight - 8.dp - size
         val mascotLeft = if (wide) (maxWidth - size - STATUS_WIDTH) / 2 else (maxWidth - size) / 2
 
         if (backdrop) {
@@ -132,15 +162,27 @@ internal fun HomeScene(
             Modifier
                 .offset(
                     x = if (wide) mascotLeft + size else (maxWidth - minOf(STATUS_WIDTH, maxWidth - 32.dp)) / 2,
-                    y = if (wide) bottom - (size + STATUS_HEIGHT) / 2 else bottom - STATUS_HEIGHT
+                    y = if (wide) bottom - statusHeight - 8.dp else bottom - statusHeight
                 )
-                .size(minOf(STATUS_WIDTH, maxWidth - 32.dp), STATUS_HEIGHT)
+                .size(minOf(STATUS_WIDTH, maxWidth - 32.dp), statusHeight)
         )
+        if (speech != null) {
+            // above the head, or next to it if there is more space
+            val bubbleBottom = if (wide) bottom - statusHeight - 16.dp else mascotTop + size * EARS
+            Box(
+                Modifier
+                    .offset(if (wide) mascotLeft + size else 0.dp, bubbleBottom - BUBBLE_MAX_HEIGHT)
+                    .size(if (wide) minOf(STATUS_WIDTH, maxWidth - 32.dp) else maxWidth, BUBBLE_MAX_HEIGHT)
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.BottomCenter
+            ) { SpeechBubble(speech, tail = !wide) }
+        }
     }
 }
 
 @Composable
 private fun Status(player: PlayerState, targets: HomeTargets, modifier: Modifier) {
+    val textScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     val colors = MaterialTheme.colorScheme
     Row(
         modifier
@@ -179,7 +221,7 @@ private fun Status(player: PlayerState, targets: HomeTargets, modifier: Modifier
         }
         Box(
             Modifier
-                .size(width = 104.dp, height = 58.dp)
+                .size(width = 104.dp * textScale.coerceAtMost(1.15f), height = 58.dp * textScale)
                 .homeTarget(HomeTarget.FOCUS, targets, stringResource(R.string.command_center_start_focus))
         ) {
             TactileSurface(targets.pressed == HomeTarget.FOCUS, colors.primary) {

@@ -11,9 +11,9 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="?cardBackgroundColor"
+        app:cardBackgroundColor="?attr/panelColor"
         app:cardElevation="8dp"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="24dp"
         app:cardUseCompatPadding="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

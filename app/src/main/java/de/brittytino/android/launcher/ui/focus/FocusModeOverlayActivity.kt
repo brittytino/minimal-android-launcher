@@ -1,5 +1,7 @@
 package de.brittytino.android.launcher.ui.focus
 
+import androidx.compose.ui.res.stringResource
+import de.brittytino.android.launcher.R
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -133,24 +135,25 @@ fun FocusActiveScreen(progress: Float, onUnlockRequest: () -> Unit, onHome: () -
         ProgressBar(progress, Modifier.widthIn(max = 260.dp))
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            "Focus Mode Active",
+            stringResource(R.string.focus_blocked_title),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            "Access to this app is restricted.",
+            stringResource(R.string.focus_blocked_text),
             style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
         )
         Spacer(modifier = Modifier.height(32.dp))
         // Going back to work is the easy choice.
         TactileButton(onClick = onHome, modifier = Modifier.fillMaxWidth()) {
-            Text("Back to home")
+            Text(stringResource(R.string.focus_blocked_home))
         }
         TextButton(onClick = onUnlockRequest, modifier = Modifier.height(48.dp)) {
-            Text("Unlock", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.focus_blocked_unlock), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -171,7 +174,7 @@ fun FocusUnlockScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            "Unlock Focus Mode",
+            stringResource(R.string.focus_unlock_title),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -179,7 +182,7 @@ fun FocusUnlockScreen(
 
         if (lockType == FocusModeRepository.LockType.RANDOM_STRING) {
             Text(
-                "Type the following phrase:",
+                stringResource(R.string.focus_unlock_phrase),
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
             )
             Spacer(modifier = Modifier.height(8.dp))
@@ -192,7 +195,7 @@ fun FocusUnlockScreen(
             )
         } else if (lockType == FocusModeRepository.LockType.CUSTOM_PASSWORD) {
             Text(
-                "Enter your password:",
+                stringResource(R.string.focus_unlock_password),
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
             )
         }
@@ -221,7 +224,7 @@ fun FocusUnlockScreen(
         
         if (error) {
             Text(
-                text = "Incorrect, try again.", 
+                text = stringResource(R.string.focus_unlock_wrong), 
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(top = 8.dp)
             )
@@ -231,7 +234,7 @@ fun FocusUnlockScreen(
 
         Row {
             TextButton(onClick = onCancel) {
-                Text("Cancel", color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))
+                Text(stringResource(android.R.string.cancel), color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))
             }
             Spacer(modifier = Modifier.width(16.dp))
             Button(
@@ -249,7 +252,7 @@ fun FocusUnlockScreen(
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
             ) {
-                Text("Unlock", color = MaterialTheme.colorScheme.onError)
+                Text(stringResource(R.string.focus_unlock_confirm), color = MaterialTheme.colorScheme.onError)
             }
         }
     }

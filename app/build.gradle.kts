@@ -125,6 +125,11 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // The preferences and the application are singletons, so tests need their own process.
+        unitTests.all {
+            it.setForkEvery(1)
+            it.maxParallelForks = 2
+        }
     }
 
     sourceSets {

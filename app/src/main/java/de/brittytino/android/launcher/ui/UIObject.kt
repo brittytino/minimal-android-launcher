@@ -72,7 +72,7 @@ interface UIObject {
 
         if (isHomeScreen()) {
             Background.TRANSPARENT.applyToTheme(theme)
-            LauncherPreferences.clock().font().applyToTheme(theme)
+            LauncherPreferences.clock().font().applyToClock(theme)
         } else {
             LauncherPreferences.theme().background().applyToTheme(theme)
             LauncherPreferences.theme().font().applyToTheme(theme)

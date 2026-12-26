@@ -17,6 +17,8 @@
         android:layout_marginTop="16dp"
         android:text="@string/tutorial_concept_title"
         android:textSize="30sp"
+        android:fontFamily="@font/nunito"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

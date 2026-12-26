@@ -52,7 +52,8 @@ We follow an Evolutionary Agile approach.
     *   **Time Limits:** Decide how long you want to stay before the app opens, and be reminded when the time is up.
 *   **A Companion Which Likes It Quiet:**
     *   **The Fox:** A 3D fox lives on your home screen. It waves when you come back, meditates while you focus and falls asleep when you leave the phone alone.
-    *   **Command Center:** Levels, daily missions, badges and streaks. Points are only given for focus sessions and for turning back, never for opening or tapping anything.
+    *   **For Everyone:** Presets for work, study, reading, family time, exercise and rest. Large text is supported, and phones which can't keep up get a still image.
+    *   **Fox Den:** Levels, daily missions, badges and streaks. Points are only given for focus sessions and for turning back, never for opening or tapping anything.
     *   **Living Landscape:** The sky follows the time of day. It can be turned off to show your wallpaper.
 *   **Dynamic Aesthetics:**
     *   **Motivational Engine:** Daily high-contrast wallpapers with productivity-focused quotes.
