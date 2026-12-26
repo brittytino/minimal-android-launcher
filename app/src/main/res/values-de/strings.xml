@@ -14,9 +14,6 @@
       -
       -->
     <string name="settings_title">Einstellungen</string>
-    <string name="settings_tab_actions">Aktionen</string>
-    <string name="settings_tab_launcher">Launcher</string>
-    <string name="settings_tab_meta">Meta</string>
     <!--
       -
       - Settings : Apps
@@ -67,8 +64,6 @@
     <string name="settings_gesture_time">Uhr</string>
     <string name="settings_gesture_description_time">Auf die Uhrzeit klicken</string>
     <string name="settings_apps_choose">App wählen</string>
-    <string name="settings_apps_install">Apps installieren</string>
-    <string name="settings_apps_toast_store_not_found">Store nicht gefunden</string>
     <!--
       -
       - Settings : Launcher
@@ -82,21 +77,17 @@
     <string name="settings_clock_flip_date_time">Datum und Uhrzeit tauschen</string>
     <string name="settings_theme_color_theme_item_dynamic">Dynamisch</string>
     <string name="settings_theme_text_shadow">Textschatten</string>
-    <string name="settings_theme_background">Hintergrund (Alle Apps und Einstellungen)</string>
     <string name="settings_theme_background_item_solid">Einfarbig</string>
     <string name="settings_theme_font">Schriftart</string>
-    <string name="settings_theme_font_item_serif_monospace">Serif-Monospace</string>
     <string name="settings_theme_monochrome_icons">Einfarbige Icons</string>
     <string name="settings_launcher_section_date_time"><![CDATA[Datum & Uhrzeit]]></string>
     <string name="settings_theme_color_theme">Farbschema</string>
     <string name="settings_theme_color_theme_item_default">Standard</string>
     <string name="settings_theme_color_theme_item_dark">Dunkel</string>
     <string name="settings_theme_color_theme_item_light">Hell</string>
-    <string name="settings_theme_wallpaper">Hintergrund auswählen</string>
     <string name="settings_launcher_section_display">Bildschirm</string>
     <string name="settings_display_screen_timeout_disabled">Bildschirm nicht ausschalten</string>
     <string name="settings_display_rotate_screen">Bildschirm drehen</string>
-    <string name="settings_launcher_section_functionality">Funktionalität</string>
     <string name="settings_enabled_gestures_double_swipe">Doppelte Wischgesten</string>
     <string name="settings_enabled_gestures_double_swipe_summary">Mit zwei Fingern wischen</string>
     <string name="settings_enabled_gestures_edge_swipe">Kantengesten</string>
@@ -104,7 +95,6 @@
     <string name="settings_functionality_auto_launch">Suchergebnis starten</string>
     <string name="settings_functionality_search_web_summary">Beim Durchsuchen der Apps Enter drücken, um stattdessen im Internet zu suchen.</string>
     <string name="settings_functionality_auto_keyboard">Tastatur automatisch öffnen</string>
-    <string name="settings_launcher_sensitivity">Empfindlichkeit</string>
     <string name="settings_list_app_name_format_item_default">Normal</string>
     <string name="settings_list_app_name_format_item_uppercase">Grossbuchstaben</string>
     <string name="settings_list_app_name_format_item_lowercase">Kleinbuchstaben</string>
@@ -117,14 +107,11 @@
     <string name="settings_apps_hide_bound_apps">Apps, die an eine Geste gebunden sind, nicht in der Liste anzeigen</string>
     <string name="settings_list_layout_item_grid">Raster</string>
     <string name="settings_general_choose_home_screen">Launcher wählen</string>
-    <string name="settings_meta_cant_select_launcher">App Info</string>
     <string name="settings_meta_show_tutorial">Zum Tutorial</string>
     <string name="settings_meta_reset">Einstellungen zurücksetzen</string>
     <string name="settings_meta_reset_confirm">Alle Einstellungen gehen verloren. Weitermachen?</string>
     <string name="settings_meta_view_code">Source Code ansehen</string>
     <string name="settings_meta_report_bug">Einen Fehler melden</string>
-    <string name="settings_meta_discord">Unserem Discord beitreten</string>
-    <string name="settings_meta_contact">Entwickler kontaktieren</string>
     <string name="dialog_report_bug_create_report">Report erstellen</string>
     <string name="settings_meta_fork_contact">Entwickler des Fork kontaktieren</string>
     <string name="settings_meta_join_chat">Dem T Launcher-Chat beitreten</string>
@@ -137,13 +124,10 @@
       -->
     <string name="list_title_view">Alle Apps</string>
     <string name="list_title_hidden">Versteckte Apps</string>
-    <string name="activity_select_action_title">Aktion wählen</string>
     <string name="list_tab_app">Apps</string>
-    <string name="list_tab_other">Andere</string>
     <string name="list_app_delete">Deinstallieren</string>
     <string name="list_app_info">App Info</string>
     <string name="list_app_hidden_remove">Sichtbar machen</string>
-    <string name="list_app_rename">Umbenennen</string>
     <string name="list_apps_search_hint">Suchen</string>
     <string name="list_apps_search_hint_no_auto_launch">Suchen (kein Schnellstart)</string>
     <string name="list_other_settings">T Launcher Einstellungen</string>
@@ -168,23 +152,16 @@
     <string name="tutorial_concept_text">T Launcher bietet eine minimalistische, effiziente und ablenkungsfreie Umgebung.\n\nDie App ist freie Software, enthält keine Werbung und sammelt keinerlei Daten.</string>
     <string name="tutorial_concept_text_2">Der Quellcode ist bei GitHub zu finden.</string>
     <string name="tutorial_usage_title">Benutzung</string>
-    <string name="tutorial_usage_text">Der Homescreen zeigt nur das Datum und die Uhrzeit. Keine Ablenkung.</string>
-    <string name="tutorial_usage_text_2">Häufig verwendete Apps können mittels Gesten, z.B. Wischen oder den Lautstärketasten geöffnet werden.</string>
-    <string name="tutorial_setup_title">Einrichtung</string>
-    <string name="tutorial_setup_text">Es wurden Standardapps ausgewählt, die Zuordnung kann hier angepasst werden:</string>
-    <string name="tutorial_setup_text_2">Die Auswahl kann in den Einstellungen später jederzeit geändert werden.</string>
     <string name="tutorial_finish_title">Los gehts!</string>
     <string name="tutorial_finish_text">Es kann losgehen!\n\nWir hoffen, dass diese App hilfreich ist!\n\n- Finn (der Entwickler)\nund Josia (der einige Änderungen vorgenommen hat und den Fork T Launcher entwickelt)</string>
     <string name="tutorial_finish_button">Starten</string>
     <string name="settings">Einstellungen</string>
-    <string name="ic_menu_alt">Mehr Optionen</string>
     <string name="list_other_expand_notifications_panel">Benachrichtigungsleiste aufklappen</string>
     <string name="alert_cant_expand_status_bar_panel">Fehler: Die Funktion wird von diesem Gerät leider nicht unterstützt.</string>
     <string name="settings_clock_show_seconds">Sekunden anzeigen</string>
     <string name="undo">Rückgängig</string>
     <string name="list_other_expand_settings_panel">Schnelleinstellungen</string>
     <string name="settings_enabled_gestures_edge_swipe_summary">An den Kanten wischen</string>
-    <string name="settings_launcher_section_apps">Apps</string>
     <string name="list_title_favorite">Favoriten</string>
     <string name="list_app_favorite_add">Zu Favoriten hinzufügen</string>
     <string name="list_app_favorite_remove">Aus Favoriten entfernen</string>
@@ -202,35 +179,12 @@
     <string name="dialog_rename_title">%1$s umbenennen</string>
     <string name="toast_private_space_default_home_screen">T Launcher muss als Standardlauncher eingerichtet sein um auf den privaten Bereich zugreifen zu können.</string>
     <string name="toast_lock_screen_not_supported">Fehler: Auf diesem Gerät kann der Bildschirm nicht mittels Bedienungshilfe gesperrt werden. Bitte stattdessen Geräteadministrator verwenden.</string>
-    <string name="accessibility_service_name">T Launcher</string>
     <string name="alert_lock_screen_failed">Fehler: Bildschirm konnte nicht gesperrt werden.</string>
     <string name="toast_accessibility_service_not_enabled">Die Bedienungshilfe ist nicht aktiviert. Bitte in den Einstellungen aktivieren</string>
     <string name="screen_lock_method_dialog_title">Methode zum Sperren wählen</string>
     <string name="screen_lock_method_use_accessibility">Bedienungshilfe verwenden</string>
     <string name="screen_lock_method_use_device_admin">Geräteadministrator verwenden</string>
     <string name="accessibility_service_description">T Launcher als Bedienungshilfe zu aktivieren ermöglicht es T Launcher, den Bildschirm zu sperren. Achtung: Hierfür sind weitgehende Berechtigungen erforderlich. Solche Berechtigungen sollten niemals leichtfertig vergeben werden. T Launcher wird diese Berechtigungen ausschließlich zum Sperren des Bildschirms verwenden. Alternativ kann der Bildschirm auch mithilfe von Geräteadministratorberechtigungen gesperrt werden. Dann ist jedoch ein Entsperren mit Fingerabdruck oder Gesichtserkennung nicht möglich.</string>
-    <string name="screen_lock_method_dialog_text"><![CDATA[
-        <h1>Methode zum Sperren auswählen</h1>
-        Es gibt zwei Möglichkeiten, wie T Launcher den Bildschirm sperren kann.
-        Leider haben beide Nachteile:<br/><br/>
-
-
-        <h3>Geräteadministrator</h3>
-        Ein Entsperren mittels Fingerabdruck oder Gesichtserkennung ist nicht möglich.
-        <br/>
-        <br/>
-
-        <h3>Bedienungshilfe</h3>
-        Dies erfordert sehr weitgehende Berechtigungen.
-        T Launcher wird diese ausschließlich zum Sperren des Bildschirms verwenden.
-        <br/>
-        (Irgendeiner gerade heruntergeladenen App sollte man eine solche Behauptung natürlich nicht einfach glauben.
-        Der <a href=\"https://github.com/brittytino/Launcher\">Quelltext</a> dieser App ist jedoch frei verfügbar und kann überprüft werden.)
-
-
-        <br/><br/><br/><br/>
-        Die Auswahl kann später in den Einstellungen geändert werden.
-        ]]></string>
     <string name="settings_theme_background_item_transparent">Transparent</string>
     <string name="settings_theme_background_item_dim">Dimmen</string>
     <string name="settings_theme_background_item_blur">Weichzeichnen</string>
@@ -239,17 +193,14 @@
     <string name="settings_list_layout_item_default">Standard</string>
     <string name="settings_list_layout_item_text">Text</string>
     <string name="settings_theme_font_item_system_default">Systemstandard</string>
-    <string name="settings_theme_font_item_sans_serif">Serifenlos</string>
     <string name="settings_theme_font_item_serif">Serif</string>
     <string name="settings_theme_font_item_monospace">Monospace</string>
     <string name="dialog_consent_accessibility_ok">Bedienungshilfe aktivieren</string>
-    <string name="dialog_cancel">Abbrechen</string>
     <string name="settings_functionality_auto_launch_summary">Leertaste drücken um diese Funktion zu unterdrücken.</string>
     <string name="settings_functionality_search_web">Im Internet suchen</string>
     <string name="dialog_report_bug_title">Bug melden</string>
     <string name="dialog_report_bug_button_clipboard">In Zwischenablage kopieren</string>
     <string name="toast_private_space_locked">Privater Bereich gesperrt</string>
-    <string name="toast_private_space_unlocked">Privater Bereich entsperrt</string>
     <string name="toast_private_space_not_available">Der private Bereich ist nicht verfügbar</string>
     <string name="dialog_select_color_red">Rot</string>
     <string name="dialog_select_color_alpha">Transparenz</string>
@@ -292,9 +243,7 @@
     <string name="settings_display_hide_status_bar">Statusleiste verstecken</string>
     <string name="settings_display_hide_navigation_bar">Navigationsleiste verstecken</string>
     <string name="tooltip_lock_private_space">Privaten Bereich sperren</string>
-    <string name="tutorial_concept_label_version">Version</string>
     <string name="tutorial_app_list_title">Alle Apps</string>
-    <string name="tutorial_app_list_text_2">Sobald nur noch eine App passt, wird diese automatisch gestartet.\nDas lässt sich unterdrücken, indem der Suche ein Leerzeichen vorangestellt wird.</string>
     <string name="settings_gesture_swipe_larger"><![CDATA[>]]></string>
     <string name="settings_gesture_description_swipe_smaller">Oben rechts -&gt; mitte links -&gt; unten rechts</string>
     <string name="settings_gesture_description_swipe_larger">Oben links -&gt; mitte rechts -&gt; unten links</string>
@@ -308,12 +257,10 @@
     <string name="settings_gesture_description_tap_left">Tippen, dann nach links wischen</string>
     <string name="settings_gesture_tap_right">Tippen und rechts</string>
     <string name="settings_gesture_description_tap_right">Tippen, dann nach rechts wischen</string>
-    <string name="dialog_report_bug_security_info">Sicherheitslücken bitte nicht öffentlich bei GitHub melden, sondern auf dem folgenden Weg:</string>
     <string name="list_other_list_private_space">Privater Bereich</string>
     <string name="list_other_track_play_pause">Musik: Wiedergabe / Pause</string>
     <string name="settings_list_reverse_layout">Appliste umkehren</string>
     <string name="settings_widgets_widgets">Widgets verwalten</string>
-    <string name="widget_menu_configure">Konfigurieren</string>
     <string name="widget_clock_label">Uhr</string>
     <string name="notification_crash_explanation">Entschuldigung! Für weitere Informationen klicken.</string>
     <string name="report_crash_button_copy">Absturzbericht in die Zwischenablage kopieren</string>
@@ -330,14 +277,12 @@
     <string name="settings_functionality_auto_close_keyboard">Tastatur beim Scrollen schließen</string>
     <string name="report_crash_title">T Launcher ist abgestürzt</string>
     <string name="content_description_add_widget_panel">Widget-Panel hinzufügen</string>
-    <string name="content_description_close">Schließen</string>
     <plurals name="widget_panel_number_of_widgets">
         <item quantity="one">Enthält %1$d Widget.</item>
         <item quantity="other">Enthält %1$d Widgets.</item>
     </plurals>
     <string name="settings_widgets_custom_panels">Widget-Panels verwalten</string>
     <string name="widget_panel_default_name">Widget-Panel #%1$d</string>
-    <string name="dialog_ok">Ok</string>
     <string name="widget_panels_title">Widget-Panels</string>
     <string name="dialog_select_widget_panel_title">Wähle ein Widget-Panel aus</string>
     <string name="dialog_create_widget_panel_title">Erstelle ein neues Widget-Panel</string>

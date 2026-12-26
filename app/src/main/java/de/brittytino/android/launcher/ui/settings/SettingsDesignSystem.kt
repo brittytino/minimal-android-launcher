@@ -8,7 +8,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.*
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import de.brittytino.android.launcher.ui.components.preference
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import de.brittytino.android.launcher.preferences.LauncherPreferences
@@ -97,7 +101,8 @@ fun SettingsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val themePreference = LauncherPreferences.theme().colorTheme()
+    // changes are visible at once, no screen has to be restarted
+    val themePreference by preference { LauncherPreferences.theme().colorTheme() }
     val effectiveDarkTheme = when (themePreference) {
         ColorTheme.LIGHT -> false
         ColorTheme.DARK -> true
@@ -125,9 +130,10 @@ fun SettingsTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = launcherTypography(),
-        content = content
-    )
+        typography = launcherTypography()
+    ) {
+        CompositionLocalProvider(LocalContentColor provides colorScheme.onBackground, content = content)
+    }
 }
 
 /** Always dark, for content which floats on top of the scene or the wallpaper. */
@@ -150,7 +156,7 @@ private val FREDOKA_LANGUAGES = setOf("en", "de", "es", "fr", "it", "nl", "pt")
 @Composable
 private fun launcherTypography(): Typography {
     // Map selected launcher font to a Compose FontFamily so Compose UI reflects the chosen font
-    val selected = LauncherPreferences.theme().font()
+    val selected by preference { LauncherPreferences.theme().font() }
     val fontFamily = when (selected) {
         SelectedFont.INTER -> FontFamily(Font(R.font.inter))
         SelectedFont.MONTSERRAT -> FontFamily(Font(R.font.montserrat))
@@ -182,94 +188,4 @@ private fun launcherTypography(): Typography {
         labelMedium = baseTypo.labelMedium.copy(fontFamily = fontFamily),
         labelSmall = baseTypo.labelSmall.copy(fontFamily = fontFamily)
     )
-}
-
-@Composable
-fun SettingsScaffold(content: @Composable ColumnScope.() -> Unit) {
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .padding(padding)
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            content = content
-        )
-    }
-}
-
-@Composable
-fun SettingsSectionHeader(title: String) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 4.dp)
-    )
-}
-
-@Composable
-fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
-    Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(0.dp), // Items handle their own padding usually, or add here
-            content = content
-        )
-    }
-}
-
-@Composable
-fun SettingsItem(
-    title: String,
-    subtitle: String? = null,
-    icon: ImageVector? = null,
-    textColor: Color = MaterialTheme.colorScheme.onSurface,
-    onClick: (() -> Unit)? = null,
-    action: (@Composable () -> Unit)? = null
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.width(16.dp))
-        }
-        Column(Modifier.weight(1f)) {
-            Text(title, fontWeight = FontWeight.SemiBold, color = textColor)
-            if (subtitle != null) {
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        if (action != null) {
-            action()
-        } else if (onClick != null) {
-            Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
-
-@Composable
-fun SettingsToggle(
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
-) {
-    Switch(
-        checked = checked,
-        onCheckedChange = onCheckedChange
-    )
-}
-
-@Composable
-fun IconArrow() {
-    Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
 }

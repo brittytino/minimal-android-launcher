@@ -57,6 +57,7 @@ import de.brittytino.android.launcher.ui.mascot.MascotMood
 import de.brittytino.android.launcher.ui.settings.ProgressBar
 import de.brittytino.android.launcher.ui.settings.TactileSurface
 import de.brittytino.android.launcher.widgets.GRID_SIZE
+import de.brittytino.android.launcher.preferences.theme.FoxWallpaper
 import de.brittytino.android.launcher.widgets.WidgetPosition
 
 /** The companion needs some space, below that it would just be clutter between the widgets. */
@@ -96,31 +97,29 @@ internal fun freeRows(widgets: List<WidgetPosition>): IntRange? {
  *
  * @param rows rows of the widget grid which are available to the companion, null to only show the
  * landscape
- * @param backdrop whether to draw the landscape, otherwise the wallpaper is visible
+ * @param wallpaper the landscape, if it isn't the wallpaper of the device
  */
 @Composable
 internal fun HomeScene(
     player: PlayerState,
     rows: IntRange?,
-    backdrop: Boolean,
+    wallpaper: FoxWallpaper,
     targets: HomeTargets,
-    sky: SkyColors = rememberSky(),
     speech: String? = null
 ) {
     // Large text is fine, but the elements have to fit between the widgets.
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalDensity provides Density(density.density, density.fontScale.coerceIn(0.85f, 1.5f))
-    ) { Scene(player, rows, backdrop, targets, sky, speech) }
+    ) { Scene(player, rows, wallpaper, targets, speech) }
 }
 
 @Composable
 private fun Scene(
     player: PlayerState,
     rows: IntRange?,
-    backdrop: Boolean,
+    wallpaper: FoxWallpaper,
     targets: HomeTargets,
-    sky: SkyColors,
     speech: String?
 ) {
     val textScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
@@ -139,8 +138,8 @@ private fun Scene(
         val mascotTop = if (wide) bottom - size else bottom - statusHeight - 8.dp - size
         val mascotLeft = if (wide) (maxWidth - size - STATUS_WIDTH) / 2 else (maxWidth - size) / 2
 
-        if (backdrop) {
-            Landscape(sky, ground = if (visible) (mascotTop + size * FEET) / maxHeight else 0.82f)
+        if (wallpaper != FoxWallpaper.PHONE) {
+            Landscape(wallpaper, ground = if (visible) (mascotTop + size * FEET) / maxHeight else 0.82f)
         }
         if (!visible) return@BoxWithConstraints
 
@@ -151,7 +150,7 @@ private fun Scene(
         Mascot(
             mood = MascotMood.IDLE,
             rank = player.rank,
-            light = sky.light,
+            light = wallpaper.sky.light,
             modifier = Modifier
                 .offset(mascotLeft, mascotTop)
                 .size(size)

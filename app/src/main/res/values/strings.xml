@@ -20,21 +20,10 @@
 
     <string name="action_developer_panel">Developer Panel</string>
     <string name="leetcode_feature_disabled">Developer Panel is disabled in settings</string>
-    <string name="settings_leetcode_enabled_title">Enable Developer Panel</string>
-    <string name="settings_leetcode_enabled_summary">Access LeetCode stats, heatmap &amp; friends</string>
-    <string name="settings_leetcode_enabled_key">settings_leetcode_enabled_key</string>
 
-    <string name="settings_theme_change_wallpaper_title">Change Wallpaper</string>
-    <string name="settings_theme_change_wallpaper_summary">Tap to generate a new motivational pattern instantly.</string>
-    <string name="settings_theme_change_wallpaper_key">theme.change_wallpaper</string>
 
-    <string name="settings_wellbeing_delay_key">settings_wellbeing_delay</string>
-    <string name="settings_wellbeing_delay_title">App Launch Delay</string>
     <string name="settings_wellbeing_delay_summary">Add intentional friction to selected apps</string>
 
-    <string name="settings_tab_actions">Actions</string>
-    <string name="settings_tab_launcher">Launcher</string>
-    <string name="settings_tab_meta">Meta</string>
 
     <!--
       -
@@ -120,8 +109,6 @@
 
     <string name="settings_apps_choose">Choose App</string>
 
-    <string name="settings_apps_install">Install apps</string>
-    <string name="settings_apps_toast_store_not_found">Store not found</string>
 
     <!--
       -
@@ -138,7 +125,6 @@
     <string name="settings_theme_color_theme_item_dynamic">Dynamic</string>
 
     <string name="settings_theme_text_shadow">Text shadow</string>
-    <string name="settings_theme_background">Background (app list and setting)</string>
     <string name="settings_theme_background_item_transparent">Transparent</string>
     <string name="settings_theme_background_item_dim">Dim</string>
     <string name="settings_theme_background_item_blur">Blur</string>
@@ -150,11 +136,8 @@
     <!-- names for @array/settings_theme_font_values -->
     <string name="settings_theme_font_item_fox">Fox (Fredoka &amp; Nunito)</string>
     <string name="settings_theme_font_item_system_default">System default</string>
-    <string name="settings_theme_font_item_sans_serif">Sans serif</string>
     <string name="settings_theme_font_item_serif">Serif</string>
     <string name="settings_theme_font_item_monospace">Monospace</string>
-    <string name="settings_theme_font_item_serif_monospace">Serif monospace</string>
-    <string name="settings_theme_font_item_system_sf" translatable="false">System (SF Style)</string>
     <string name="settings_theme_font_item_inter" translatable="false">Inter</string>
     <string name="settings_theme_font_item_proxima_nova" translatable="false">Proxima Nova</string>
     <string name="settings_theme_font_item_lato" translatable="false">Lato</string>
@@ -174,7 +157,6 @@
     <string name="settings_clock_show_seconds">Show seconds</string>
     <string name="settings_clock_flip_date_time">Flip date and time</string>
 
-    <string name="settings_theme_wallpaper">Choose a wallpaper</string>
 
     <string name="settings_launcher_section_display">Display</string>
 
@@ -183,7 +165,6 @@
     <string name="settings_display_hide_navigation_bar">Hide navigation bar</string>
     <string name="settings_display_rotate_screen">Rotate screen</string>
 
-    <string name="settings_launcher_section_functionality">Functionality</string>
 
     <string name="settings_enabled_gestures_double_swipe">Double swipe gestures</string>
     <string name="settings_enabled_gestures_double_swipe_summary">Swipe with two fingers</string>
@@ -198,9 +179,7 @@
     <string name="settings_functionality_auto_keyboard">Start keyboard for search</string>
     <string name="settings_functionality_auto_close_keyboard">Close keyboard when scrolling</string>
 
-    <string name="settings_launcher_sensitivity">Sensitivity</string>
 
-    <string name="settings_launcher_section_apps">Apps</string>
     <string name="settings_apps_hidden">Hidden apps</string>
     <string name="settings_apps_hide_bound_apps">Don\'t show apps that are bound to a gesture in the app list</string>
     <string name="settings_apps_hide_paused_apps">Hide paused apps</string>
@@ -224,7 +203,6 @@
       -
       -->
     <string name="settings_general_choose_home_screen">Set T Launcher as home screen</string>
-    <string name="settings_meta_cant_select_launcher">App Info</string>
 
     <string name="settings_meta_show_tutorial">View T Launcher Tutorial</string>
 
@@ -237,7 +215,6 @@
     <string name="dialog_report_bug_title">Report a bug</string>
     <string name="dialog_report_bug_info">Thank you for helping to improve T Launcher!\nPlease consider adding the following information to your bug report:</string>
     <string name="dialog_report_bug_button_clipboard">Copy to clipboard</string>
-    <string name="dialog_report_bug_security_info">Please do not report security vulnerabilities publicly on GitHub, but use the following instead:</string>
     <string name="dialog_report_bug_button_security">Report a security vulnerability</string>
     <string name="dialog_report_bug_create_report">Create report</string>
 
@@ -247,9 +224,7 @@
 
     <string name="settings_meta_privacy">Privacy Policy</string>
 
-    <string name="settings_meta_contact">Contact the original developer</string>
 
-    <string name="settings_meta_discord">Join us on discord!</string>
 
     <!--
       -
@@ -261,10 +236,8 @@
     <string name="list_title_hidden">Hidden Apps</string>
     <string name="list_title_private_space">Private Space</string>
 
-    <string name="activity_select_action_title">Choose Action</string>
 
     <string name="list_tab_app">Apps</string>
-    <string name="list_tab_other">Other</string>
 
     <string name="list_app_delete">Uninstall</string>
     <string name="list_app_info">App Info</string>
@@ -272,7 +245,6 @@
     <string name="list_app_favorite_remove">Remove from favorites</string>
     <string name="list_app_hidden_add">Hide</string>
     <string name="list_app_hidden_remove">Show</string>
-    <string name="list_app_rename">Rename</string>
 
     <string name="list_apps_search_hint">What are you looking for?</string>
     <string name="list_apps_search_hint_no_auto_launch">Search (no auto launch)</string>
@@ -306,25 +278,18 @@
       -
       -->
     <string name="tutorial_title">Welcome</string>
-    <string name="tutorial_start_text">Hi! I\'m your new fox.\n\nI look after your time, so your phone doesn\'t eat it. Swipe on and I\'ll show you around.</string>
+    <string name="tutorial_start_text">Hi! I\'m your new fox.\n\nI look after your time, so your phone doesn\'t eat it. Let me show you around.</string>
 
     <string name="tutorial_concept_title">Our little deal</string>
     <string name="tutorial_concept_text">You decide what matters. I keep the noise away.\n\nWhen you focus, I meditate. When you put the phone down, I nap. We both win.\n\nNo ads, no tracking, no tricks.</string>
     <string name="tutorial_concept_text_2">Open source. What happens here stays here.</string>
-    <string name="tutorial_concept_label_version">Version 1.0.0</string>
 
     <string name="tutorial_usage_title">Getting around</string>
-    <string name="tutorial_usage_text">Home shows the time, the date and me. Nothing blinks, nothing begs.</string>
-    <string name="tutorial_usage_text_2">Swipe, tap or press a volume button to reach the apps you need most.</string>
 
     <string name="tutorial_app_list_title">Sniffing out apps</string>
     <string name="tutorial_app_list_text">Swipe up and type a few letters. I find the app for you.</string>
-    <string name="tutorial_app_list_text_2">Only one match left? It opens right away. Start with a space if you\'d rather tap it yourself.</string>
 
 
-    <string name="tutorial_setup_title">Your shortcuts</string>
-    <string name="tutorial_setup_text">I picked a few apps for your gestures. Change whatever you like:</string>
-    <string name="tutorial_setup_text_2">You can always change this later in the settings.</string>
 
     <string name="tutorial_finish_title">Ready when you are!</string>
     <string name="tutorial_finish_text">That\'s all. Go and enjoy your day,\nI\'ll keep an eye on things here.</string>
@@ -332,7 +297,6 @@
 
 
     <string name="settings">Settings</string>
-    <string name="ic_menu_alt">More options</string>
     <string name="alert_cant_expand_status_bar_panel">Error: Can\'t expand status bar. This action is using functionality that is not part of the published Android API. Unfortunately, it does not seem to work on your device.</string>
     <string name="alert_requires_android_m">This functionality requires Android 6 or later.</string>
     <string name="alert_requires_android_v">This functionality requires Android 15 or later.</string>
@@ -349,13 +313,11 @@
     <string name="alert_enable_accessibility_failed">Error: Failed to enable the accessibility service.</string>
     <string name="toast_accessibility_service_not_enabled">T Launcher\'s accessibility service is not enabled. Please enable it in settings</string>
     <string name="toast_private_space_locked">Private space locked</string>
-    <string name="toast_private_space_unlocked">Private space unlocked</string>
     <string name="toast_private_space_not_available">Private space is not available</string>
     <string name="toast_private_space_default_home_screen">T Launcher needs to be the default home screen to access private space.</string>
     <string name="tooltip_lock_private_space">Lock private space</string>
     <string name="tooltip_unlock_private_space">Unlock private space</string>
     <string name="toast_lock_screen_not_supported">Error: Locking the screen using accessibility is not supported on this device. Please use device admin instead.</string>
-    <string name="accessibility_service_name">T Launcher</string>
     <string name="accessibility_service_description">
         Setting T Launcher as an accessibility service allows it to lock the screen and open the recent apps menu.
         Note that excessive permissions are required. You should never grant such permissions lightly to any app.
@@ -372,30 +334,6 @@
 
 
     <string name="screen_lock_method_dialog_title">Choose Method for Locking</string>
-    <string name="screen_lock_method_dialog_text"><![CDATA[
-        <h1>Choose locking method</h1>
-        There are two methods to lock the screen.
-        Unfortunately both have downsides:<br/><br/>
-
-        <h3>Device Admin</h3>
-        Doesn\'t work with unlocking by fingerprint or face recognition.
-
-        <br/>
-        <br/>
-
-        <h3>Accessibility Service</h3>
-        Requires excessive privileges.
-        T Launcher will use those privileges only for locking the screen.
-        <br/>
-        (You really should not trust a random app you just downloaded with such a claim, but you can check the <a href=\"https://github.com/brittytino/minimal-android-launcher\">source code</a>.)
-        <br/>
-        On some devices, the start-up PIN will no longer be used for encrypting data after activating an accessibility service.
-        This can be <a href="https://issuetracker.google.com/issues/37010136#comment36">reactivated</a> afterwards.
-
-        <br/><br/><br/><br/>
-        You can change your selection later in settings.
-        ]]>
-    </string>
     <string name="screen_lock_method_use_accessibility">Use Accessibility Service</string>
     <string name="screen_lock_method_use_device_admin">Use Device Admin</string>
     <string name="settings_actions_lock_method">Choose method for locking the screen</string>
@@ -418,7 +356,6 @@
      T Launcher <strong>will never collect any data</strong>. In particular, T Launcher does not use the accessibility service to collect any data.]]></string>
     <string name="dialog_consent_accessibility_title">Activating the Accessibility Service</string>
     <string name="dialog_consent_accessibility_ok">Activate Accessibility Service</string>
-    <string name="dialog_cancel">Cancel</string>
     <string name="settings_meta_licenses">Open Source Licenses</string>
     <string name="legal_info_title">Open Source Licenses</string>
     <string name="toast_activity_not_found_search_web">No app found to handle search.</string>
@@ -426,7 +363,6 @@
     <string name="select_widget_title">Choose Widget</string>
 
     <string name="widget_menu_remove">Remove</string>
-    <string name="widget_menu_configure">Configure</string>
     <string name="widget_menu_enable_interaction">Enable Interaction</string>
     <string name="widget_menu_disable_interaction">Disable Interaction</string>
 
@@ -443,11 +379,9 @@
     </plurals>
 
 
-    <string name="dialog_ok">Ok</string>
     <string name="widget_panels_title">Widget Panels</string>
     <string name="dialog_select_widget_panel_title">Select a Widget Panel</string>
     <string name="dialog_create_widget_panel_title">Create new widget panel</string>
-    <string name="dialog_select_widget_panel_info_no_panels"><![CDATA[No widget panels found. You can create widget panels in Settings > Launcher > Manage Widget Panels.]]></string>
     <string name="list_other_open_widget_panel">Open Widget Panel</string>
     <string name="alert_widget_panel_not_found">This widget panel no longer exists.</string>
     <string name="settings_launcher_section_widgets">Widgets</string>
@@ -483,10 +417,6 @@
       -->
     <string name="content_description_add_widget">Add widget</string>
     <string name="content_description_add_widget_panel">Add widget panel</string>
-    <string name="content_description_close">Close</string>
-    <string name="content_description_navigate_back">Navigate back</string>
-    <string name="content_description_navigate_next">Navigate next</string>
-    <string name="content_description_lock">Lock</string>
     <string name="content_description_settings_actions_row_button_remove">Remove binding</string>
     <string name="toast_cant_launch_app">Error: Can\'t launch app</string>
     <string name="action_unknown">Invalid action (probably an uninstalled app)</string>
@@ -497,15 +427,12 @@
     <string name="settings_scene_section">Your fox</string>
     <string name="settings_scene_enabled">Fox on the home screen</string>
     <string name="settings_scene_enabled_summary">Keeps you company and shows level, streak and focus time</string>
-    <string name="settings_scene_backdrop">Hills and sky</string>
-    <string name="settings_scene_backdrop_summary">A landscape which follows the time of day. Turn it off to see your wallpaper</string>
     <string name="settings_scene_motion">How lively is it?</string>
     <string name="settings_scene_motion_item_full">Never sleeps</string>
     <string name="settings_scene_motion_item_settle">Naps after a few seconds</string>
     <string name="settings_scene_motion_item_off">Sits still like a photo</string>
 
     <!-- Focus and friction -->
-    <string name="settings_mindful_section">Focus</string>
     <string name="settings_mindful_command_center_summary">Missions, badges and how today went</string>
     <string name="settings_mindful_focus_mode">Focus Mode</string>
     <string name="settings_mindful_focus_mode_summary">Only the apps you choose stay awake</string>
@@ -618,7 +545,7 @@
     <string name="fox_select_widget">Pick something you\'ll be happy to see every day.</string>
     <string name="fox_widget_panels">Little extra rooms for your widgets. Tidy, isn\'t it?</string>
     <string name="fox_pin_shortcut">Ooh, a shortcut! Shall I keep it for you?</string>
-    <string name="fox_crash">I tripped, and I\'m really sorry. Will you tell my makers what happened?</string>
+    <string name="fox_crash">I\'m really sorry. Will you tell my makers what happened?</string>
     <string name="fox_legal">I didn\'t grow up alone. These kind people helped me.</string>
     <string name="fox_delay">Which apps steal your time? I\'ll ask you to take a breath first.</string>
     <string name="fox_developer">One problem a day. I bring the snacks, you bring the code.</string>
@@ -738,4 +665,178 @@
     <string name="focus_open_ended">Until I stop</string>
     <string name="focus_remaining">%1$s left</string>
     <string name="focus_elapsed">Focused for %1$s</string>
+
+    <!-- Screens -->
+    <string name="wallpaper_title">Behind your fox</string>
+    <string name="wallpaper_phone">My wallpaper</string>
+    <string name="wallpaper_meadow">Meadow</string>
+    <string name="wallpaper_sunset">Sunset</string>
+    <string name="wallpaper_moonlight">Moonlight</string>
+    <string name="wallpaper_autumn">Autumn</string>
+    <string name="wallpaper_snow">Snow</string>
+    <string name="wallpaper_choose_phone">Change my phone\'s wallpaper</string>
+    <string name="wallpaper_choose_phone_summary">Opens Android\'s own picker. I never touch it myself</string>
+    <string name="search_clear">Clear search</string>
+    <string name="toast_not_available">Your phone doesn\'t have a screen for this</string>
+    <string name="settings_phone">Phone settings</string>
+    <string name="settings_default_home_summary">One tap, so the home button brings you to me</string>
+    <string name="settings_section_home">Our home</string>
+    <string name="settings_section_calm">Calm</string>
+    <string name="settings_section_more">Everything else</string>
+    <string name="settings_page_home">Home screen</string>
+    <string name="settings_page_home_summary">Wallpaper, clock and your fox</string>
+    <string name="settings_page_gestures">Gestures</string>
+    <string name="settings_page_gestures_summary">What each swipe and tap does</string>
+    <string name="settings_page_drawer">App list</string>
+    <string name="settings_page_drawer_summary">Layout, search and hidden apps</string>
+    <string name="settings_page_look">Look and screen</string>
+    <string name="settings_page_look_summary">Colors, font, icons and display</string>
+    <string name="settings_page_helpers">Gentle helpers</string>
+    <string name="settings_page_helpers_summary">Pauses, visit timer and notes</string>
+    <string name="settings_page_about">Help and about</string>
+    <string name="settings_page_about_summary">Tutorial, updates and the people behind it</string>
+    <string name="settings_widgets_summary">Place them on the home screen</string>
+    <string name="settings_panels_summary">Extra pages you open with a gesture</string>
+    <string name="settings_developer_summary">Your LeetCode progress</string>
+    <string name="settings_developer_enable">Developer panel</string>
+    <string name="settings_developer_enable_summary">Shows your LeetCode progress. It needs the internet</string>
+    <string name="fox_settings_home">This is our living room. Shall we redecorate?</string>
+    <string name="fox_settings_drawer">All your apps live here. I keep them tidy.</string>
+    <string name="fox_settings_helpers">Small nudges, never nagging. You choose which ones I may use.</string>
+    <string name="fox_settings_look">New coat, new me! What suits us?</string>
+    <string name="fox_plan">Pick a time and I\'ll sit down with you, every time.</string>
+    <string name="fox_backup">I pack everything into one little box, and it stays with you.</string>
+    <string name="fox_goodbye">Oh. It was lovely with you. I\'ll help you pack.</string>
+    <string name="fox_focus_apps">These may stay awake while we focus. Fewer is calmer.</string>
+    <string name="plan_title">Focus plan</string>
+    <string name="plan_summary">Focus time that starts by itself</string>
+    <string name="plan_enable">Start focus time for me</string>
+    <string name="plan_enable_summary">Uses your focus rules and tells you when it starts</string>
+    <string name="plan_days">On these days</string>
+    <string name="plan_start">Starting at</string>
+    <string name="plan_start_change">Tap to change</string>
+    <string name="note_plan_title">It\'s our time</string>
+    <string name="delay_title">Take a breath first</string>
+    <string name="delay_waits">Opens after %1$s</string>
+    <string name="delay_seconds">%1$d s</string>
+    <string name="delay_minutes">%1$d min</string>
+    <string name="backup_title">Backup and reset</string>
+    <string name="backup_summary">Save everything or start over</string>
+    <string name="backup_save">Save a backup</string>
+    <string name="backup_save_summary">Settings, gestures, delays and your fox\'s progress. Passwords stay out</string>
+    <string name="backup_restore">Restore a backup</string>
+    <string name="backup_restore_summary">Bring back everything from a file</string>
+    <string name="backup_restore_confirm">This replaces your current settings and progress.</string>
+    <string name="backup_restore_choose">Choose the file</string>
+    <string name="backup_saved">All packed. Your backup is saved</string>
+    <string name="backup_failed">That didn\'t work. Try another folder</string>
+    <string name="backup_restored">Everything is back in its place</string>
+    <string name="backup_invalid">I can\'t read this file. Is it one of my backups?</string>
+    <string name="backup_section_fresh">Fresh start</string>
+    <string name="reset_summary">Everything goes back to how it was on day one</string>
+    <string name="gestures_swipes">Swipes</string>
+    <string name="gestures_taps">Taps and buttons</string>
+    <string name="gestures_two_fingers">With two fingers</string>
+    <string name="gestures_edges">Along the edges</string>
+    <string name="gestures_shapes">Shapes</string>
+    <string name="gestures_nothing">Nothing yet</string>
+    <string name="drawer_section_list">The list</string>
+    <string name="drawer_section_search">Search</string>
+    <string name="drawer_section_hidden">Out of sight</string>
+    <string name="drawer_background">Background</string>
+    <string name="drawer_hidden_summary">See them or bring them back</string>
+    <string name="look_monochrome_summary">Less color, less temptation</string>
+    <string name="look_shadow_summary">Easier to read on bright wallpapers</string>
+    <string name="look_home_only">Only on the home screen</string>
+    <string name="look_screen_on_summary">While the home screen is open. Uses more battery</string>
+    <string name="color_invalid">A color looks like #FF8A3D</string>
+    <string name="about_section_help">Need a paw?</string>
+    <string name="about_section_app">This app</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_version_summary">Look for an update</string>
+    <string name="report_security_summary">For problems which others shouldn\'t read about yet</string>
+    <string name="goodbye_title">Say goodbye</string>
+    <string name="goodbye_summary">Leave without losing anything</string>
+    <string name="goodbye_uninstall">Uninstall T Launcher</string>
+    <string name="goodbye_stay">I\'ll stay a little longer</string>
+    <string name="goodbye_before">Before you go</string>
+    <string name="goodbye_backup_summary">If you ever come back, we continue where we stopped</string>
+    <string name="goodbye_home">Choose another home screen</string>
+    <string name="goodbye_home_summary">So your home button works right away</string>
+    <string name="goodbye_home_done">Done, another home screen is set</string>
+    <string name="goodbye_admin">Give back the screen lock permission</string>
+    <string name="goodbye_admin_summary">Android needs this before it can uninstall me</string>
+    <string name="goodbye_text">Everything I know about you is stored only on this phone and is deleted with me. Your wallpaper and your apps stay as they are.</string>
+    <string name="list_app_new">New</string>
+    <string name="app_menu_delay">Take a breath first</string>
+    <string name="app_menu_rename">Rename</string>
+    <string name="rename_text">Boring names tempt less. Leave it empty to get the old one back.</string>
+    <string name="uninstall_title">Let %1$s go?</string>
+    <string name="uninstall_text">Android will ask you once more.</string>
+    <string name="uninstall_shortcut_text">The shortcut disappears. The app itself stays.</string>
+    <string name="lock_method_text">How may I switch off the screen?</string>
+    <string name="lock_method_admin_text">Simple and private. You unlock with your PIN afterwards</string>
+    <string name="lock_method_accessibility_text">Fingerprint and face keep working, but Android gives me far more access than I need</string>
+    <string name="panel_delete_title">Remove %1$s?</string>
+    <string name="panel_delete_text">All widgets in it are removed too.</string>
+    <string name="panels_none">There is no widget panel yet.</string>
+    <string name="pin_shortcut_add">Keep it</string>
+    <string name="select_action_other">Something else</string>
+    <string name="select_widget_search">Search widgets</string>
+    <string name="widget_menu_title">This widget</string>
+    <string name="widget_menu_interaction_summary">Whether it reacts to taps or leaves them to your gestures</string>
+    <string name="widget_favorites_label">Favorite apps</string>
+    <string name="widget_favorites_description">Four apps within reach</string>
+    <string name="developer_panel_add">Add</string>
+    <string name="developer_panel_add_friend">Add a friend</string>
+    <string name="developer_panel_username">LeetCode name</string>
+    <string name="developer_panel_refresh">Refresh</string>
+    <string name="developer_panel_remove">Remove</string>
+    <string name="developer_panel_offline">No connection. This is what I remember</string>
+    <string name="developer_panel_dismiss">Got it</string>
+    <string name="developer_panel_friends">Friends</string>
+    <string name="developer_panel_solved">Solved</string>
+    <string name="developer_panel_easy">Easy</string>
+    <string name="developer_panel_medium">Medium</string>
+    <string name="developer_panel_hard">Hard</string>
+    <string name="developer_panel_heatmap">The last year</string>
+    <string name="developer_panel_less">Less</string>
+    <string name="developer_panel_more">More</string>
+    <string name="developer_panel_daily">Problem of the day</string>
+    <string name="developer_panel_solve">Solve it</string>
+    <string name="update_title">I learned new tricks!</string>
+    <string name="update_text">You have version %1$s, version %2$s is ready.</string>
+    <string name="update_now">Show me</string>
+    <string name="update_skip">Skip this version</string>
+    <string name="update_none">You already have the newest version</string>
+    <string name="update_failed">I couldn\'t look for updates. Are you online?</string>
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_later">Later</string>
+    <string name="tutorial_restore">I have a backup</string>
+    <string name="tutorial_make_home">Make it my home screen</string>
+    <string name="tutorial_wallpaper_text">Keep your own wallpaper or move into my world. I only draw behind your home screen and never change your phone\'s wallpaper.</string>
+    <string name="tutorial_gestures_text">I picked a few apps for you. Tap one to change it.</string>
+    <string name="tutorial_fact_quiet">Calm by design</string>
+    <string name="tutorial_fact_quiet_text">Nothing blinks and nothing begs. I sleep when you don\'t need me, which saves battery too.</string>
+    <string name="tutorial_fact_private">Private</string>
+    <string name="tutorial_fact_fox">Pet me</string>
+    <string name="tutorial_fact_fox_text">Tap me on the home screen to see our adventures. Hold an empty spot for the settings.</string>
+    <string name="tutorial_tempting_title">Which ones steal your time?</string>
+    <string name="tutorial_tempting_text">I\'ll ask you to take a breath before they open. Often that\'s all it takes.</string>
+    <string name="tutorial_tempting_choose">Choose apps</string>
+    <string name="tutorial_tempting_more">More apps</string>
+    <string name="tutorial_notes_title">May I write to you?</string>
+    <string name="tutorial_notes_text">Rarely and without a sound: when your focus time is over, when a visit is long enough, and good night.</string>
+    <string name="tutorial_notes_allow">Allow notes from your fox</string>
+    <string name="tutorial_notes_allow_text">Android will ask you</string>
+    <string name="tutorial_notes_allowed">You\'ll hear from me</string>
+    <plurals name="note_plan_text">
+        <item quantity="one">%d minute just for you. I\'m already sitting.</item>
+        <item quantity="other">%d minutes just for you. I\'m already sitting.</item>
+    </plurals>
+    <plurals name="developer_panel_submissions">
+        <item quantity="one">%d submission</item>
+        <item quantity="other">%d submissions</item>
+    </plurals>
 </resources>

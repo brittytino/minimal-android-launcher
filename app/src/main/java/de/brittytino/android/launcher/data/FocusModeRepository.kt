@@ -2,6 +2,7 @@ package de.brittytino.android.launcher.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.security.SecureRandom
 import android.telecom.TelecomManager
 import androidx.preference.PreferenceManager
 
@@ -129,6 +130,27 @@ class FocusModeRepository(private val context: Context) {
         private const val KEY_KIND = "focus_kind"
         private const val KEY_PREFERRED_MINUTES = "focus_preferred_minutes"
         const val DEFAULT_SESSION_MINUTES = 25
+
+        private const val PHRASE_LENGTH = 12
+        private const val PHRASE_CHARS = "ABCDEFGHIJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
+
+        /** These are only valid for this device, and none of them may end up in a file. */
+        val PRIVATE_KEYS = setOf(
+            KEY_FOCUS_STATE, KEY_IS_ACTIVE, KEY_LOCK_TYPE, KEY_CUSTOM_PASSWORD, KEY_SESSION_PHRASE,
+            KEY_PREVIOUS_FOCUS_STATE, KEY_PAUSE_TIME_REMAINING, KEY_LAST_PAUSE_TIMESTAMP,
+            KEY_SESSION_STARTED_AT, KEY_SESSION_PLANNED_MINUTES, KEY_SESSION_PAUSED_MILLIS
+        )
+    }
+
+    /** Generates the phrase which is needed to end the next session early. */
+    fun prepareSession() {
+        currentSessionPhrase = SecureRandom().let { random ->
+            (1..PHRASE_LENGTH).map { PHRASE_CHARS[random.nextInt(PHRASE_CHARS.length)] }.joinToString("")
+        }
+        // a session which was started by itself must not be impossible to end
+        if (lockType == LockType.CUSTOM_PASSWORD && customPassword.isNullOrEmpty()) {
+            lockType = LockType.RANDOM_STRING
+        }
     }
 
     enum class LockType {

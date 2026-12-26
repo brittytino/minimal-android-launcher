@@ -1,140 +1,69 @@
 package de.brittytino.android.launcher.ui.settings
 
-import androidx.viewpager2.widget.ViewPager2
+import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
-import android.content.res.Resources
 import android.os.Bundle
-import android.provider.Settings
-import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
-import androidx.viewpager2.adapter.FragmentStateAdapter
-import com.google.android.material.tabs.TabLayoutMediator
-import de.brittytino.android.launcher.R
-import de.brittytino.android.launcher.databinding.SettingsBinding
-import de.brittytino.android.launcher.preferences.LauncherPreferences
-import de.brittytino.android.launcher.preferences.theme.Background
-import de.brittytino.android.launcher.preferences.theme.ColorTheme
-import de.brittytino.android.launcher.ui.UIObject
-import de.brittytino.android.launcher.ui.settings.actions.SettingsFragmentActions
-import de.brittytino.android.launcher.ui.settings.launcher.SettingsFragmentLauncher
-import de.brittytino.android.launcher.ui.settings.meta.SettingsFragmentMeta
-import de.brittytino.android.launcher.ui.UIObjectActivity
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import de.brittytino.android.launcher.ui.components.FoxActivity
 
-/**
- * The [SettingsActivity] is a tabbed activity:
- *
- * | Actions    |   Choose apps or intents to be launched   | [SettingsFragmentActions] |
- * | Theme      |   Select a theme / Customize              | [SettingsFragmentLauncher]   |
- * | Meta       |   About Launcher / Contact etc.           | [SettingsFragmentMeta]    |
- *
- * Settings are closed automatically if the activity goes `onPause` unexpectedly.
- */
-class SettingsActivity : UIObjectActivity() {
+enum class SettingsPage { HUB, HOME, GESTURES, DRAWER, HELPERS, PLAN, LOOK, BACKUP, ABOUT, GOODBYE }
 
-    private val solidBackground = LauncherPreferences.theme().background() == Background.SOLID
-            || LauncherPreferences.theme().colorTheme() == ColorTheme.LIGHT
-
-    private val sharedPreferencesListener =
-        SharedPreferences.OnSharedPreferenceChangeListener { _, prefKey ->
-            if (solidBackground &&
-                (prefKey == LauncherPreferences.theme().keys().background() ||
-                        prefKey == LauncherPreferences.theme().keys().colorTheme())
-            ) {
-                // Switching from solid background to a transparent background using `recreate()`
-                // causes a very ugly glitch, making the settings unreadable.
-                // This ugly workaround causes a jump to the top of the list, but at least
-                // the text stays readable.
-                val i = Intent(this, SettingsActivity::class.java)
-                    .also { it.putExtra(EXTRA_TAB, 1) }
-                finish()
-                startActivity(i)
-            } else
-                if (prefKey?.startsWith("theme.") == true ||
-                    prefKey?.startsWith("display.") == true
-                ) {
-                    recreate()
-                }
-        }
-    private lateinit var binding: SettingsBinding
-
+/** One overview with a page for each topic. */
+class SettingsActivity : FoxActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Initialise layout
-        binding = SettingsBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        // set up tabs and swiping in settings
-        val sectionsPagerAdapter = SettingsSectionsPagerAdapter(this)
-        binding.settingsViewpager.apply {
-            adapter = sectionsPagerAdapter
-            setCurrentItem(intent.getIntExtra(EXTRA_TAB, 0), false)
-        }
-        TabLayoutMediator(binding.settingsTabs, binding.settingsViewpager) { tab, position ->
-            tab.text = sectionsPagerAdapter.getPageTitle(position)
-        }.attach()
-        binding.settingsViewpager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
-            override fun onPageSelected(position: Int) = binding.settingsFox.say(FOX_HINTS[position])
-        })
-    }
-
-    override fun onStart() {
-        super.onStart()
-        LauncherPreferences.getSharedPreferences()
-            .registerOnSharedPreferenceChangeListener(sharedPreferencesListener)
-    }
-
-    override fun onPause() {
-        LauncherPreferences.getSharedPreferences()
-            .unregisterOnSharedPreferenceChangeListener(sharedPreferencesListener)
-        super.onPause()
-    }
-
-    override fun setOnClicks() {
-        // As older APIs somehow do not recognize the xml defined onClick
-        binding.settingsClose.setOnClickListener { finish() }
-        // open device settings (see https://stackoverflow.com/a/62092663/12787264)
-        binding.settingsSystem.setOnClickListener {
-            startActivity(Intent(Settings.ACTION_SETTINGS))
-        }
+        val start = intent.getStringExtra(EXTRA_PAGE)
+            ?.let { name -> SettingsPage.entries.firstOrNull { it.name == name } } ?: SettingsPage.HUB
+        setScreen { SettingsScreen(start) { finish() } }
     }
 
     companion object {
-        private const val EXTRA_TAB = "tab"
+        private const val EXTRA_PAGE = "page"
+
+        fun createIntent(context: Context, page: SettingsPage): Intent =
+            Intent(context, SettingsActivity::class.java).putExtra(EXTRA_PAGE, page.name)
     }
 }
 
-private val TAB_TITLES = arrayOf(
-    R.string.settings_tab_actions,
-    R.string.settings_tab_launcher,
-    R.string.settings_tab_meta
-)
+@Composable
+fun SettingsScreen(start: SettingsPage, onClose: () -> Unit) {
+    var page by rememberSaveable { mutableStateOf(start) }
+    // the overview returns to where it was scrolled to
+    val states = rememberSaveableStateHolder()
+    val back = { if (page == start) onClose() else page = SettingsPage.HUB }
+    BackHandler(enabled = page != start) { page = SettingsPage.HUB }
 
-private val FOX_HINTS = intArrayOf(
-    R.string.fox_settings_actions,
-    R.string.fox_settings_launcher,
-    R.string.fox_settings_meta
-)
-
-class SettingsSectionsPagerAdapter(private val activity: FragmentActivity) :
-    FragmentStateAdapter(activity) {
-
-    override fun createFragment(position: Int): Fragment {
-        return when (position) {
-            0 -> SettingsFragmentActions()
-            1 -> SettingsFragmentLauncher()
-            2 -> SettingsFragmentMeta()
-            else -> Fragment()
+    AnimatedContent(
+        page, label = "page",
+        transitionSpec = {
+            val direction = if (targetState == SettingsPage.HUB) -1 else 1
+            (slideInHorizontally { it / 8 * direction } + fadeIn()) togetherWith fadeOut()
         }
-    }
-
-    fun getPageTitle(position: Int): CharSequence {
-        return activity.resources.getString(TAB_TITLES[position])
-    }
-
-    override fun getItemCount(): Int {
-        return 3
+    ) { current ->
+        states.SaveableStateProvider(current) {
+            when (current) {
+                SettingsPage.HUB -> HubPage({ page = it }, onClose)
+                SettingsPage.HOME -> HomePage(back)
+                SettingsPage.GESTURES -> GesturesPage(back)
+                SettingsPage.DRAWER -> DrawerPage(back)
+                SettingsPage.HELPERS -> HelpersPage(back)
+                SettingsPage.PLAN -> PlanPage(back)
+                SettingsPage.LOOK -> LookPage(back)
+                SettingsPage.BACKUP -> BackupPage(back)
+                SettingsPage.ABOUT -> AboutPage(back)
+                SettingsPage.GOODBYE -> GoodbyePage(back)
+            }
+        }
     }
 }

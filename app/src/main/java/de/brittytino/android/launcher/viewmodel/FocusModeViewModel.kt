@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.security.SecureRandom
 
 class FocusModeViewModel(application: Application) : AndroidViewModel(application) {
     private val controller = (application as de.brittytino.android.launcher.Application).focusController
@@ -37,7 +36,7 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
     ))
     val focusState: StateFlow<FocusStateModel> = _focusState.asStateFlow()
 
-    private val _unlockPhrase = MutableStateFlow(repository.currentSessionPhrase ?: generateRandomPhrase())
+    private val _unlockPhrase = MutableStateFlow(repository.currentSessionPhrase ?: "")
     val unlockPhrase: StateFlow<String> = _unlockPhrase.asStateFlow()
 
     init {
@@ -121,8 +120,7 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
             return "Password setup required" 
         }
 
-        val phrase = generateRandomPhrase()
-        repository.currentSessionPhrase = phrase
+        repository.prepareSession()
         controller.start(repository.preferredMinutes)
         refreshState()
         return null
@@ -157,13 +155,6 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
         refreshState()
     }
 
-    private fun generateRandomPhrase(): String {
-        val chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-        val sr = SecureRandom()
-        return (1..12)
-            .map { chars[sr.nextInt(chars.length)] }
-            .joinToString("")
-    }
 
     data class FocusStateModel(
         val isActive: Boolean,

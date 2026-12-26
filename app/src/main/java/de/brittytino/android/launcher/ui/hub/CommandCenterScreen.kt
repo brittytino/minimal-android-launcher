@@ -1,6 +1,7 @@
 package de.brittytino.android.launcher.ui.hub
 
 import androidx.compose.animation.core.Animatable
+import de.brittytino.android.launcher.ui.components.FoxScreen
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -87,52 +88,41 @@ fun CommandCenterScreen(
     onManageDelays: () -> Unit,
     onClose: () -> Unit
 ) {
-    BoxWithConstraints(
-        Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .safeDrawingPadding()
-    ) {
-        if (maxWidth >= TWO_PANE_MIN_WIDTH) {
-            Row(Modifier.fillMaxSize().padding(horizontal = 24.dp)) {
-                Column(
-                    Modifier.weight(1f).fillMaxHeight().padding(vertical = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Hero(player, focusRunning, onFocus, Modifier.weight(1f, fill = false))
+    FoxScreen(stringResource(R.string.command_center), onClose) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            if (maxWidth >= TWO_PANE_MIN_WIDTH) {
+                Row(Modifier.fillMaxSize().padding(horizontal = 24.dp)) {
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight().padding(vertical = 24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Hero(player, focusRunning, onFocus, Modifier.weight(1f, fill = false))
+                    }
+                    Column(
+                        Modifier.weight(1.1f).fillMaxHeight()
+                            .verticalScroll(rememberScrollState())
+                            .padding(start = 24.dp, bottom = 32.dp),
+                        verticalArrangement = Arrangement.spacedBy(28.dp)
+                    ) {
+                        Details(player, mostOpened, onManageDelays)
+                    }
                 }
+            } else {
                 Column(
-                    Modifier.weight(1.1f).fillMaxHeight()
+                    Modifier.fillMaxSize()
                         .verticalScroll(rememberScrollState())
-                        .padding(start = 24.dp, top = 72.dp, bottom = 32.dp),
-                    verticalArrangement = Arrangement.spacedBy(28.dp)
+                        .padding(horizontal = 20.dp)
+                        .padding(bottom = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Details(player, mostOpened, onManageDelays)
+                    Hero(player, focusRunning, onFocus, Modifier.widthIn(max = 340.dp))
+                    Spacer(Modifier.height(36.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(28.dp)) {
+                        Details(player, mostOpened, onManageDelays)
+                    }
                 }
             }
-        } else {
-            Column(
-                Modifier.fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp)
-                    .padding(top = 24.dp, bottom = 32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Hero(player, focusRunning, onFocus, Modifier.widthIn(max = 340.dp))
-                Spacer(Modifier.height(36.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(28.dp)) {
-                    Details(player, mostOpened, onManageDelays)
-                }
-            }
-        }
-
-        IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)) {
-            Icon(
-                Icons.Default.Close,
-                contentDescription = stringResource(R.string.content_description_close),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }

@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
@@ -58,7 +59,8 @@ fun TactileButton(
     Box(
         modifier
             .widthIn(max = 420.dp)
-            .height(62.dp)
+            // two lines fit if the text is large
+            .height(62.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.6f))
             .clip(SHAPE)
             .clickable(interactions, indication = null, enabled, role = Role.Button, onClick = onClick)
     ) {

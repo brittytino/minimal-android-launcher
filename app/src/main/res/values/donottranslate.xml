@@ -23,34 +23,6 @@
         <string name="settings_list_reverse_layout_key" translatable="false">list.reverse_layout</string>
         <string name="settings_general_choose_home_screen_key" translatable="false">general.select_launcher</string>
 
-        <!-- values of de.brittytino.android.launcher.preferences.list.ListLayout -->
-        <string-array name="settings_list_layout_values" translatable="false">
-                <item>DEFAULT</item>
-                <item>TEXT</item>
-                <item>GRID</item>
-                <item>GRID_ONLY_ICONS</item>
-        </string-array>
-
-        <string-array name="settings_list_layout_items" translatable="false">
-                <item>@string/settings_list_layout_item_default</item>
-                <item>@string/settings_list_layout_item_text</item>
-                <item>@string/settings_list_layout_item_grid</item>
-                <item>@string/settings_list_layout_item_grid_only_icons</item>
-        </string-array>
-
-        <!-- values de.brittytino.android.launcher.preferences.list.AppName -->
-        <string-array name="settings_list_app_name_format_values" translatable="false">
-            <item>DEFAULT</item>
-            <item>UPPERCASE</item>
-            <item>LOWERCASE</item>
-        </string-array>
-
-        <string-array name="settings_list_app_name_format_items" translatable="false">
-            <item>@string/settings_list_app_name_format_item_default</item>
-            <item>@string/settings_list_app_name_format_item_uppercase</item>
-            <item>@string/settings_list_app_name_format_item_lowercase</item>
-        </string-array>
-
         <!--
           -
           - Settings : Gestures
@@ -85,35 +57,10 @@
           -
           -->
         <string name="settings_theme_color_theme_key" translatable="false">theme.color_theme</string>
-        <string-array name="settings_theme_color_theme_values" translatable="false">
-                <item>DEFAULT</item>
-                <item>DARK</item>
-                <item>LIGHT</item>
-                <item>DYNAMIC</item>
-        </string-array>
-        <string-array name="settings_theme_color_theme_items" translatable="false">
-                <item>@string/settings_theme_color_theme_item_default</item>
-                <item>@string/settings_theme_color_theme_item_dark</item>
-                <item>@string/settings_theme_color_theme_item_light</item>
-                <item>@string/settings_theme_color_theme_item_dynamic</item>
-        </string-array>
 
         <string name="settings_theme_text_shadow_key" translatable="false">theme.text_shadow</string>
         <string name="settings_theme_background_key" translatable="false">theme.background</string>
-        <string-array name="settings_theme_background_values" translatable="false">
-                <item>TRANSPARENT</item>
-                <item>DIM</item>
-                <item>BLUR</item>
-                <item>SOLID</item>
-        </string-array>
-        <string-array name="settings_theme_background_items" translatable="false">
-                <item>@string/settings_theme_background_item_transparent</item>
-                <item>@string/settings_theme_background_item_dim</item>
-                <item>@string/settings_theme_background_item_blur</item>
-                <item>@string/settings_theme_background_item_solid</item>
-        </string-array>
 
-        <string name="settings_theme_wallpaper_key" translatable="false">theme.wallpaper</string>
         <string name="settings_theme_font_key" translatable="false">theme.font</string>
 
         <!-- visible values for de.brittytino.android.launcher.preferences.theme.Font -->
@@ -124,15 +71,6 @@
                 <item>MONTSERRAT</item>
                 <item>LATO</item>
                 <item>NOTO_SANS</item>
-        </string-array>
-        <!-- names for @array/settings_theme_font_values (visible list) -->
-        <string-array name="settings_theme_font_items" translatable="false">
-                <item>@string/settings_theme_font_item_fox</item>
-                <item>@string/settings_theme_font_item_system_default</item>
-                <item>@string/settings_theme_font_item_inter</item>
-                <item>@string/settings_theme_font_item_montserrat</item>
-                <item>@string/settings_theme_font_item_lato</item>
-                <item>@string/settings_theme_font_item_noto_sans</item>
         </string-array>
         <string name="settings_theme_monochrome_icons_key" translatable="false">theme.monochrome_icons</string>
 
@@ -148,7 +86,6 @@
         <string name="settings_clock_date_visible_key" translatable="false">clock.date_visible</string>
         <string name="settings_clock_localized_key" translatable="false">clock.date_localized</string>
         <string name="settings_clock_flip_date_time_key" translatable="false">clock.date_time_flip</string>
-
 
         <!--
           -
@@ -168,9 +105,7 @@
         <string name="settings_functionality_search_auto_open_keyboard_key" translatable="false">functionality.search_auto_keyboard</string>
         <string name="settings_functionality_search_auto_close_keyboard_key" translatable="false">functionality.search_auto_close_keyboard</string>
 
-
         <string name="settings_actions_lock_method_key" translatable="false">settings_action_lock_method</string>
-
 
         <!--
           -
@@ -194,7 +129,6 @@
           -
           -->
        <string name="swipe" translatable="false"><![CDATA[>>>>>>]]></string>
-
 
         <!-- Legal -->
         <string name="legal_info_text"><![CDATA[
@@ -248,7 +182,7 @@
           -
           -->
         <string name="settings_scene_enabled_key" translatable="false">scene.enabled</string>
-        <string name="settings_scene_backdrop_key" translatable="false">scene.backdrop</string>
+        <string name="settings_scene_wallpaper_key" translatable="false">scene.wallpaper</string>
         <string name="settings_scene_motion_key" translatable="false">scene.motion</string>
         <!-- values of de.brittytino.android.launcher.preferences.theme.SceneMotion -->
         <string-array name="settings_scene_motion_values" translatable="false">
@@ -256,14 +190,15 @@
                 <item>SETTLE</item>
                 <item>OFF</item>
         </string-array>
-        <string-array name="settings_scene_motion_items" translatable="false">
-                <item>@string/settings_scene_motion_item_full</item>
-                <item>@string/settings_scene_motion_item_settle</item>
-                <item>@string/settings_scene_motion_item_off</item>
-        </string-array>
         <string name="settings_mindful_command_center_key" translatable="false">mindful.command_center</string>
         <string name="settings_mindful_focus_mode_key" translatable="false">mindful.focus_mode</string>
         <string name="settings_mindful_escalating_delay_key" translatable="false">mindful.escalating_delay</string>
         <string name="settings_mindful_visit_timer_key" translatable="false">mindful.visit_timer</string>
         <string name="settings_mindful_evening_note_key" translatable="false">mindful.evening_note</string>
+        <string name="settings_mindful_plan_enabled_key" translatable="false">mindful.plan_enabled</string>
+        <string name="settings_mindful_plan_days_key" translatable="false">mindful.plan_days</string>
+        <string name="settings_mindful_plan_start_key" translatable="false">mindful.plan_start</string>
+        <string name="settings_mindful_plan_minutes_key" translatable="false">mindful.plan_minutes</string>
+        <string name="settings_mindful_plan_handled_key" translatable="false">mindful.plan_handled</string>
+        <string name="settings_leetcode_enabled_key" translatable="false">settings_leetcode_enabled_key</string>
 </resources>

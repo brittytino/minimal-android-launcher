@@ -1,6 +1,7 @@
 package de.brittytino.android.launcher.ui.widgets
 
 import android.app.Activity
+import de.brittytino.android.launcher.R
 import android.graphics.Color
 import android.view.Gravity
 import android.widget.ImageView
@@ -62,6 +63,7 @@ class FavoritesView(
         for (i in 0 until 4) {
             val data = widget.favorites[i]
             val view = iconViews[i]
+            view.clearColorFilter()
             
             if (data != null) {
                 try {
@@ -82,7 +84,7 @@ class FavoritesView(
                     view.setImageResource(android.R.drawable.sym_def_app_icon)
                 }
             } else {
-                view.setImageResource(android.R.drawable.ic_input_add) // Placeholder
+                view.setImageResource(R.drawable.baseline_add_24) // Placeholder
                 view.setColorFilter(Color.WHITE) // Ensure visible
             }
         }
@@ -108,7 +110,7 @@ class FavoritesView(
                 AppAction(appInfo).invoke(context)
                 
             } catch (e: Exception) {
-               Toast.makeText(context, "Cannot launch app", Toast.LENGTH_SHORT).show()
+               Toast.makeText(context, R.string.toast_cant_launch_app, Toast.LENGTH_SHORT).show()
             }
         } else {
             SelectActionActivity.selectForWidget(context, widget.id, index)

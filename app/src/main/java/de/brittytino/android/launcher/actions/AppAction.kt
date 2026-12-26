@@ -1,7 +1,9 @@
 package de.brittytino.android.launcher.actions
 
-import android.app.AlertDialog
 import android.app.Service
+import de.brittytino.android.launcher.ui.components.showFoxDialog
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import androidx.compose.ui.res.stringResource
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -103,18 +105,16 @@ class AppAction(val app: AppInfo) : Action {
     private fun showLaunchFailureDialog(context: Context): Boolean {
         /* check if app is installed */
         if (isAvailable(context)) {
-            AlertDialog.Builder(
-                context,
-                R.style.AlertDialogCustom
-            )
-                .setTitle(context.getString(R.string.alert_cant_open_title))
-                .setMessage(context.getString(R.string.alert_cant_open_message))
-                .setPositiveButton(android.R.string.ok) { _, _ ->
-                    app.openSettings(context)
-                }
-                .setNegativeButton(android.R.string.cancel, null)
-                .setIcon(android.R.drawable.ic_dialog_info)
-                .show()
+            showFoxDialog(context) { close ->
+                FoxDialog(
+                    stringResource(R.string.alert_cant_open_title), close, stringResource(R.string.alert_cant_open_message),
+                    pose = R.drawable.mascot_worried,
+                    onConfirm = {
+                        close()
+                        app.openSettings(context)
+                    }
+                )
+            }
             return true
         }
         return false

@@ -20,7 +20,6 @@ import de.brittytino.android.launcher.databinding.ListAppsBinding
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import de.brittytino.android.launcher.ui.UIObject
 import de.brittytino.android.launcher.ui.closeSoftKeyboard
-import de.brittytino.android.launcher.ui.list.AbstractListActivity
 import de.brittytino.android.launcher.ui.list.AppListActivity
 import de.brittytino.android.launcher.ui.openSoftKeyboard
 import kotlin.math.absoluteValue
@@ -37,8 +36,9 @@ class ListFragmentApps : Fragment(), UIObject {
 
 
     private var sharedPreferencesListener =
-        SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-            appsRecyclerAdapter.updateAppsList()
+        SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            // null: everything has changed
+            if (key == null || key.startsWith("apps.")) appsRecyclerAdapter.updateAppsList()
         }
 
     override fun onCreateView(
@@ -78,13 +78,11 @@ class ListFragmentApps : Fragment(), UIObject {
     override fun setOnClicks() {}
 
     override fun adjustLayout() {
-        val listActivity = (activity as? AbstractListActivity) ?: return
+        val listActivity = (activity as? AppListActivity) ?: return
 
         appsRecyclerAdapter =
             AppsRecyclerAdapter(
-                listActivity, binding.root, listActivity.intention, listActivity.forGesture,
-                forWidgetId = listActivity.forWidgetId,
-                forWidgetSlot = listActivity.forWidgetSlot,
+                listActivity, binding.root,
                 appFilter = AppFilter(
                     requireContext(),
                     "",
@@ -160,8 +158,6 @@ class ListFragmentApps : Fragment(), UIObject {
 
                 if (newText == " " &&
                     !appsRecyclerAdapter.disableAutoLaunch &&
-                    (activity as? AbstractListActivity)?.intention
-                        == AbstractListActivity.Companion.Intention.VIEW &&
                     LauncherPreferences.functionality().searchAutoLaunch()
                 ) {
                     appsRecyclerAdapter.disableAutoLaunch = true
@@ -177,8 +173,8 @@ class ListFragmentApps : Fragment(), UIObject {
             }
         })
 
-        listActivity.intent.getStringExtra(AbstractListActivity.KEY_QUERY)?.let {
-            listActivity.intent.removeExtra(AbstractListActivity.KEY_QUERY)
+        listActivity.intent.getStringExtra(AppListActivity.KEY_QUERY)?.let {
+            listActivity.intent.removeExtra(AppListActivity.KEY_QUERY)
             binding.listAppsSearchview.setQuery(it, false)
         }
 
@@ -193,9 +189,7 @@ class ListFragmentApps : Fragment(), UIObject {
             (activity as? AppListActivity)?.updateTitle()
         }
 
-        if (listActivity.intention == AbstractListActivity.Companion.Intention.VIEW
-            && LauncherPreferences.functionality().searchAutoOpenKeyboard()
-        ) {
+        if (LauncherPreferences.functionality().searchAutoOpenKeyboard()) {
             binding.listAppsSearchview.openSoftKeyboard(requireContext())
         }
     }

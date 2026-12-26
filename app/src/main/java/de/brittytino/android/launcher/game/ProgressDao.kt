@@ -9,6 +9,23 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ProgressDao {
+    @Query("SELECT * FROM focus_session ORDER BY epochDay, id")
+    suspend fun getSessions(): List<FocusSessionEntity>
+
+    @Query("SELECT * FROM app_activity ORDER BY epochDay, packageName")
+    suspend fun getActivities(): List<AppActivityEntity>
+
+    @Query("DELETE FROM focus_session")
+    suspend fun deleteSessions()
+
+    @Query("DELETE FROM app_activity")
+    suspend fun deleteActivities()
+
+    @Insert
+    suspend fun insertSessions(sessions: List<FocusSessionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertActivities(activities: List<AppActivityEntity>)
     @Insert
     suspend fun insertSession(session: FocusSessionEntity)
 

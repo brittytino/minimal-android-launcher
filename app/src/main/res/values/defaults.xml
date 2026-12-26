@@ -88,9 +88,6 @@
     </string-array>
 
         <!-- Swipe left - Developer Panel (default) -->
-        <string-array name="default_left">
-            <item>{"type": "action:launcher", "value": "developer_panel"}</item>
-        </string-array>
 
     <!-- Swipe double right -->
     <string-array name="default_double_right">

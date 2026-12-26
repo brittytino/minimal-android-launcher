@@ -23,8 +23,6 @@
       -
       -->
     <string name="settings_title">Configuración</string>
-    <string name="settings_tab_launcher">Launcher</string>
-    <string name="settings_tab_meta">Meta</string>
     <!--
       -
       - Settings : Apps
@@ -45,8 +43,6 @@
     <string name="settings_gesture_date">Fecha</string>
     <string name="settings_gesture_time">reloj</string>
     <string name="settings_apps_choose">Elegir Aplicación</string>
-    <string name="settings_apps_install">Instalar aplicaciones</string>
-    <string name="settings_apps_toast_store_not_found">No se encontró la Store</string>
     <!--
       -
       - Settings : Launcher
@@ -57,38 +53,30 @@
     <string name="settings_theme_color_theme_item_default">Normal</string>
     <string name="settings_theme_color_theme_item_dark">Oscuro</string>
     <string name="settings_theme_color_theme_item_light">Luminoso</string>
-    <string name="settings_theme_wallpaper">Seleccionar fondo de pantalla</string>
     <string name="settings_launcher_section_display">Pantalla</string>
     <string name="settings_display_screen_timeout_disabled">Mantener encendida</string>
-    <string name="settings_launcher_section_functionality">Funciones</string>
     <string name="settings_enabled_gestures_double_swipe">Deslizar con dos dedos</string>
     <string name="settings_functionality_auto_launch">Auto-lanzar búsquedas</string>
     <string name="settings_functionality_auto_keyboard">Abrir teclado en búsqueda</string>
-    <string name="settings_launcher_sensitivity">Sensibilidad</string>
     <!--
       -
       - Settings : Meta
       -
       -->
     <string name="settings_general_choose_home_screen">Seleccionar Launcher</string>
-    <string name="settings_meta_cant_select_launcher">Información de la aplicación</string>
     <string name="settings_meta_show_tutorial">Ver el tutorial de T Launcher</string>
     <string name="settings_meta_reset">Configuración por defecto</string>
     <string name="settings_meta_reset_confirm">Todas sus preferencias se eliminarán. Desea continuar?</string>
     <string name="settings_meta_report_bug">Reportar un error</string>
-    <string name="settings_meta_contact">Contactar al desarrollador</string>
     <string name="settings_meta_fork_contact">Contact the developer of the fork (desgraciadamente no habla español)</string>
     <string name="settings_meta_privacy">Política de privacidad</string>
-    <string name="settings_meta_discord">Unete a nuestro discord!</string>
     <!--
       -
       - List (Launchers app drawer)
       -
       -->
     <string name="list_title_view">Aplicaciones</string>
-    <string name="activity_select_action_title">Seleccionar App</string>
     <string name="list_tab_app">Apps</string>
-    <string name="list_tab_other">Otros</string>
     <string name="list_app_delete">Desinstalar</string>
     <string name="list_app_info">Información</string>
     <string name="list_apps_search_hint">Buscar</string>
@@ -110,16 +98,10 @@
     <string name="tutorial_concept_text">T Launcher está diseñado para ser mínimo, eficiente y libre de distracciones.\n\nNo contiene anuncios ni recopila datos.</string>
     <string name="tutorial_concept_text_2">¡Es software libre (licencia MIT)!\n¡No olvides visitar el repositorio!</string>
     <string name="tutorial_usage_title">Uso</string>
-    <string name="tutorial_usage_text">Tu pantalla de inicio contiene la fecha y hora local. Sin distracciones.</string>
-    <string name="tutorial_usage_text_2">Puede iniciar sus aplicaciones más importantes con gestos táctiles o presionando botones.</string>
-    <string name="tutorial_setup_title">Puesta a punto</string>
-    <string name="tutorial_setup_text">Elegimos algunas aplicaciones predeterminadas para ti. Puedes cambiarlos ahora si lo deseas:</string>
-    <string name="tutorial_setup_text_2">También puedes cambiar tu selección más tarde.</string>
     <string name="tutorial_finish_title">Vamos!</string>
     <string name="tutorial_finish_text">¡Estás listo para comenzar!\n\n¡Espero que esto sea de gran valor para ti!\n\n- Finn (quien creó Launcher) y Josia (quien hizo algunas mejoras y mantiene la bifurcación T Launcher)</string>
     <string name="tutorial_finish_button">Iniciar</string>
     <string name="settings">Configuración</string>
-    <string name="ic_menu_alt">Más opciones</string>
     <string name="settings_gesture_back">atrás</string>
     <string name="settings_gesture_description_tap_right">Toca + Derecha Toca y desliza hacia la derecha</string>
     <string name="settings_gesture_description_left_bottom_edge">Desliza el dedo hacia la izquierda en la parte inferior de la pantalla</string>
@@ -137,11 +119,9 @@
     <string name="settings_gesture_down_left_edge">Abajo (borde izquierdo)</string>
     <string name="settings_gesture_description_vol_up">Presione el botón para subir el volumen</string>
     <string name="settings_functionality_auto_launch_summary">Presione la barra espaciadora para desactivar esta función temporalmente.</string>
-    <string name="settings_launcher_section_apps">Aplicaciones</string>
     <string name="settings_gesture_description_swipe_v">Arriba a la izquierda -&gt; Abajo en el medio -&gt; Arriba a la derecha</string>
     <string name="settings_functionality_search_web_summary">Presione regresar mientras busca en la lista de aplicaciones para iniciar una búsqueda web.</string>
     <string name="alert_torch_access_exception">Error: No se puede acceder a la antorcha.</string>
-    <string name="settings_theme_background">Fondo (lista de aplicaciones y configuración)</string>
     <string name="settings_theme_color_theme">Tema de color</string>
     <string name="settings_theme_font">Fuente</string>
     <string name="settings_theme_monochrome_icons">Iconos de aplicaciones monocromáticos</string>
@@ -159,12 +139,10 @@
     <string name="settings_apps_hide_paused_apps">Ocultar aplicaciones pausadas</string>
     <string name="settings_apps_hidden">Aplicaciones ocultas</string>
     <string name="dialog_rename_title">Cambiar el nombre de %1$s</string>
-    <string name="dialog_cancel">Cancelar</string>
     <string name="settings_gesture_swipe_v">V</string>
     <string name="dialog_report_bug_title">Informar un error</string>
     <string name="list_app_hidden_remove">mostrar</string>
     <string name="toast_private_space_default_home_screen">T Launcher debe ser la pantalla de inicio predeterminada para acceder al espacio privado.</string>
-    <string name="dialog_report_bug_security_info">No informe vulnerabilidades de seguridad públicamente en GitHub, sino utilice lo siguiente:</string>
     <string name="dialog_report_bug_button_security">Informar sobre una vulnerabilidad de seguridad</string>
     <string name="dialog_report_bug_create_report">Crear informe</string>
     <string name="settings_meta_join_chat">Únete al chat de T Launcher</string>
@@ -193,32 +171,8 @@
     <string name="dialog_consent_accessibility_other_options">Soy consciente de que existen otras opciones (utilizando privilegios de administrador del dispositivo o el botón de encendido).</string>
     <string name="settings_meta_licenses">Licencias de código abierto</string>
     <string name="legal_info_title">Licencias de código abierto</string>
-    <string name="tutorial_concept_label_version">versión</string>
     <string name="tutorial_app_list_title">Todas las aplicaciones</string>
     <string name="screen_lock_method_dialog_title">Elija el método para bloquear</string>
-    <string name="screen_lock_method_dialog_text"><![CDATA[
- Elegir método de bloqueo
- Hay dos métodos para bloquear la pantalla.
- Desafortunadamente, ambos tienen desventajas:<br/><br/>
-
- Administrador del dispositivo
- No funciona con desbloqueo por huella dactilar ni reconocimiento facial.
-
- <br/>
- <br/>
-
- Servicio de Accesibilidad
- Requiere privilegios excesivos.
- T Launcher utilizará esos privilegios solo para bloquear la pantalla.
- <br/>
- (Realmente no deberías confiar en una aplicación aleatoria que acabas de descargar con tal afirmación, pero puedes consultar el <a href=\"https://github.com/brittytino/Launcher\">código fuente</a>).
- <br/>
- En algunos dispositivos, el PIN de inicio ya no se utilizará para cifrar datos después de activar un servicio de accesibilidad.
- Esto se puede <a href="https://issuetracker.google.com/issues/37010136#comment36">reactivar</a> posteriormente.
-
- <br/><br/><br/><br/>
- Puede cambiar su selección más tarde en la configuración.
- ]]></string>
     <string name="screen_lock_method_use_accessibility">Utilice el servicio de accesibilidad</string>
     <string name="screen_lock_method_use_device_admin">Usar el administrador del dispositivo</string>
     <string name="settings_actions_lock_method">Elija el método para bloquear la pantalla</string>
@@ -226,10 +180,8 @@
     <string name="dialog_select_color_alpha">alfa</string>
     <string name="dialog_select_color_blue">Azul</string>
     <string name="dialog_select_color_green">Verde</string>
-    <string name="settings_theme_font_item_sans_serif">Sans serif</string>
     <string name="settings_theme_font_item_serif">Serif</string>
     <string name="settings_theme_font_item_monospace">Monoespaciado</string>
-    <string name="settings_theme_font_item_serif_monospace">Serif monoespaciado</string>
     <string name="settings_clock_date_visible">Mostrar la fecha</string>
     <string name="settings_clock_localized">Utilice el formato de fecha localizado</string>
     <string name="settings_clock_show_seconds">Mostrar segundos</string>
@@ -245,11 +197,9 @@
     <string name="list_app_favorite_add">Añadir a favoritos</string>
     <string name="list_app_favorite_remove">Eliminar de favoritos</string>
     <string name="list_app_hidden_add">Esconder</string>
-    <string name="list_app_rename">Renombrar</string>
     <string name="list_other_list_favorites">Aplicaciones favoritas</string>
     <string name="list_other_list_private_space">Espacio privado</string>
     <string name="tutorial_app_list_text">Puede buscar rápidamente entre todas las aplicaciones en la lista de aplicaciones.\n\nDesliza hacia arriba para abrirlo o asigne un gesto diferente.</string>
-    <string name="tutorial_app_list_text_2">Una vez que sólo coincide una aplicación, se inicia automáticamente.\nEsto se puede desactivar anteponiendo un espacio a la consulta.</string>
     <string name="alert_cant_expand_status_bar_panel">Error: No se puede expandir la barra de estado. Esta acción utiliza una funcionalidad que no forma parte de la API de Android publicada. Lamentablemente, no parece funcionar en su dispositivo.</string>
     <string name="alert_requires_android_m">Esta funcionalidad requiere Android 6 o posterior.</string>
     <string name="alert_requires_android_v">Esta funcionalidad requiere Android 15 o posterior.</string>
@@ -261,11 +211,9 @@
     <string name="alert_lock_screen_failed">Error: Error al bloquear la pantalla. (Si acaba de actualizar la aplicación, intente deshabilitar y volver a habilitar el servicio de accesibilidad en la configuración del teléfono)</string>
     <string name="toast_accessibility_service_not_enabled">El servicio de accesibilidad de T Launcher no está habilitado. Por favor, habilítelo en la configuración</string>
     <string name="toast_private_space_locked">Espacio privado bloqueado</string>
-    <string name="toast_private_space_unlocked">Espacio privado desbloqueado</string>
     <string name="tooltip_lock_private_space">Bloquear el espacio privado</string>
     <string name="tooltip_unlock_private_space">Desbloquear espacio privado</string>
     <string name="toast_lock_screen_not_supported">Error: El bloqueo de la pantalla mediante accesibilidad no es compatible con este dispositivo. En su lugar, utilice el administrador del dispositivo.</string>
-    <string name="accessibility_service_name">T Launcher - pantalla de bloqueo</string>
     <string name="dialog_select_color_color_hex">Color</string>
     <string name="dialog_choose_color_title">Elige el color</string>
     <string name="dialog_consent_accessibility_data_collection">Doy mi consentimiento para que T Launcher no recopile ningún dato.</string>
@@ -273,7 +221,6 @@
     <string name="dialog_consent_accessibility_ok">Activar el servicio de accesibilidad</string>
     <string name="toast_activity_not_found_search_web">No se encontró ninguna aplicación para gestionar la búsqueda.</string>
     <string name="toast_activity_not_found_browser">No se puede abrir la URL: no se encontró ningún navegador.</string>
-    <string name="settings_tab_actions">Acciones</string>
     <string name="settings_gesture_tap_up">Toca + Arriba</string>
     <string name="settings_gesture_description_double_up">Desliza hacia arriba con dos dedos</string>
     <string name="settings_gesture_description_down">Desliza hacia abajo</string>
@@ -326,7 +273,6 @@
     <string name="settings_meta_view_docs">Documentación</string>
     <string name="select_widget_title">Elegir widget</string>
     <string name="widget_menu_remove">Quitar</string>
-    <string name="widget_menu_configure">Configurar</string>
     <string name="widget_menu_enable_interaction">Habilitar interacción</string>
     <string name="widget_clock_label">Reloj</string>
     <string name="widget_clock_description">El reloj predeterminado de T Launcher</string>
@@ -339,13 +285,8 @@
     <string name="alert_widget_panel_not_found">Este panel de widgets ya no existe.</string>
     <string name="settings_launcher_section_widgets">Widgets</string>
     <string name="report_crash_button_mail">Enviar reporte por correo</string>
-    <string name="dialog_ok">Ok</string>
     <string name="content_description_add_widget">Añadir widget</string>
     <string name="content_description_add_widget_panel">Añadir panel de widgets</string>
-    <string name="content_description_close">Cerrar</string>
-    <string name="content_description_navigate_back">Navegar atrás</string>
-    <string name="content_description_navigate_next">Navegar siguiente</string>
-    <string name="content_description_lock">Bloquear</string>
     <string name="content_description_settings_actions_row_button_remove">Quitar enlace</string>
     <string name="list_other_launch_other_launcher">Iniciar otra aplicación de inicio</string>
     <string name="alert_recent_apps_failed">Error: Error al mostrar las aplicaciones recientes. (Si acaba de actualizar la aplicación, intente deshabilitar y volver a habilitar el servicio de accesibilidad en la configuración del teléfono)</string>

@@ -1,8 +1,16 @@
 package de.brittytino.android.launcher.update
 
 import android.content.Context
+import de.brittytino.android.launcher.R
+import de.brittytino.android.launcher.ui.components.showFoxDialog
+import de.brittytino.android.launcher.ui.components.QuietButton
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
+import android.widget.Toast
+import android.util.Log
 import android.content.Intent
-import androidx.appcompat.app.AlertDialog
 import androidx.core.net.toUri
 import androidx.core.content.edit
 import de.brittytino.android.launcher.BuildConfig
@@ -21,6 +29,7 @@ import java.util.concurrent.TimeUnit
  * either way. The check runs at most once per day to avoid excessive network calls.
  */
 object UpdateChecker {
+    private const val MAX_NOTES_LENGTH = 300
 
     // ── Configuration ────────────────────────────────────────────────────────────
     private const val GITHUB_OWNER = "brittytino"
@@ -76,11 +85,14 @@ object UpdateChecker {
                 val latestVersion = release.tagName.trimStart('v', 'V').trim()
                 val currentVersion = BuildConfig.VERSION_NAME.trim()
 
-                if (!isNewerVersion(latestVersion, currentVersion)) return@launch
+                if (!isNewerVersion(latestVersion, currentVersion)) {
+                    if (forceCheck) toast(context, R.string.update_none)
+                    return@launch
+                }
 
                 // Check if the user already dismissed this specific version.
                 val skippedVersion = prefs.getString(KEY_SKIPPED_VERSION, null)
-                if (skippedVersion == latestVersion) return@launch
+                if (skippedVersion == latestVersion && !forceCheck) return@launch
 
                 // Switch to the main thread to show the dialog.
                 withContext(Dispatchers.Main) {
@@ -91,9 +103,14 @@ object UpdateChecker {
                 }
             } catch (e: Exception) {
                 // Silently ignore network errors — no crash, no intrusive UI.
-                e.printStackTrace()
+                Log.i("UpdateChecker", "Unable to check for updates", e)
+                if (forceCheck) toast(context, R.string.update_failed)
             }
         }
+    }
+
+    private suspend fun toast(context: Context, text: Int) = withContext(Dispatchers.Main) {
+        Toast.makeText(context, text, Toast.LENGTH_LONG).show()
     }
 
     // ── Dialog ───────────────────────────────────────────────────────────────────
@@ -105,37 +122,26 @@ object UpdateChecker {
         latestVersion: String,
         onSkipVersion: () -> Unit
     ) {
-        val releaseName = release.name?.takeIf { it.isNotBlank() } ?: "v$latestVersion"
-        val message = buildString {
-            append("A new version of T Launcher is available.\n\n")
-            append("Current version:  $currentVersion\n")
-            append("Latest version:   $latestVersion  ($releaseName)\n\n")
-            // Show first 300 chars of release notes if present
-            val notes = release.body?.trim()?.takeIf { it.isNotBlank() }
-            if (notes != null) {
-                append("What's new:\n")
-                append(if (notes.length > 300) notes.take(300) + "…" else notes)
-                append("\n\n")
+        val notes = release.body?.trim()?.takeIf { it.isNotBlank() }
+            ?.let { if (it.length > MAX_NOTES_LENGTH) it.take(MAX_NOTES_LENGTH) + "…" else it }
+        showFoxDialog(context) { close ->
+            FoxDialog(
+                stringResource(R.string.update_title), close,
+                stringResource(R.string.update_text, currentVersion, latestVersion),
+                pose = R.drawable.mascot_wave, confirm = stringResource(R.string.update_now),
+                onConfirm = {
+                    close()
+                    openReleasePage(context, release.htmlUrl)
+                },
+                dismiss = stringResource(R.string.tutorial_later)
+            ) {
+                if (notes != null) Text(notes, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                QuietButton(stringResource(R.string.update_skip)) {
+                    close()
+                    onSkipVersion()
+                }
             }
-            append("You can continue using the app without updating.")
         }
-
-        AlertDialog.Builder(context)
-            .setTitle("Update available")
-            .setMessage(message)
-            .setCancelable(true)
-            .setPositiveButton("Update now") { dialog, _ ->
-                dialog.dismiss()
-                openReleasePage(context, release.htmlUrl)
-            }
-            .setNegativeButton("Later") { dialog, _ ->
-                dialog.dismiss()
-            }
-            .setNeutralButton("Skip this version") { dialog, _ ->
-                onSkipVersion()
-                dialog.dismiss()
-            }
-            .show()
     }
 
     private fun openReleasePage(context: Context, url: String) {

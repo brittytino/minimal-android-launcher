@@ -15,6 +15,7 @@ import de.brittytino.android.launcher.preferences.serialization.SetWidgetSeriali
 import de.brittytino.android.launcher.preferences.theme.Background;
 import de.brittytino.android.launcher.preferences.theme.ColorTheme;
 import de.brittytino.android.launcher.preferences.theme.Font;
+import de.brittytino.android.launcher.preferences.theme.FoxWallpaper;
 import de.brittytino.android.launcher.preferences.theme.SceneMotion;
 import eu.jonahbauer.android.preference.annotations.Preference;
 import eu.jonahbauer.android.preference.annotations.PreferenceGroup;
@@ -52,7 +53,6 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                         @Preference(name = "choose_home_screen", type = void.class)
                 }),
                 @PreferenceGroup(name = "theme", prefix = "settings_theme_", suffix = "_key", value = {
-                        @Preference(name = "wallpaper", type = void.class),
                         @Preference(name = "color_theme", type = ColorTheme.class, defaultValue = "DEFAULT"),
                         @Preference(name = "background", type = Background.class, defaultValue = "SOLID"),
                         @Preference(name = "font", type = Font.class, defaultValue = "FOX"),
@@ -97,13 +97,19 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                 }),
                 @PreferenceGroup(name = "scene", prefix = "settings_scene_", suffix = "_key", value = {
                         @Preference(name = "enabled", type = boolean.class, defaultValue = "true"),
-                        @Preference(name = "backdrop", type = boolean.class, defaultValue = "true"),
+                        @Preference(name = "wallpaper", type = FoxWallpaper.class, defaultValue = "PHONE"),
                         @Preference(name = "motion", type = SceneMotion.class, defaultValue = "SETTLE"),
                 }),
                 @PreferenceGroup(name = "mindful", prefix = "settings_mindful_", suffix = "_key", value = {
                         @Preference(name = "escalating_delay", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "visit_timer", type = boolean.class, defaultValue = "true"),
                         @Preference(name = "evening_note", type = boolean.class, defaultValue = "true"),
+                        // see FocusPlan. The days are a bit mask, Monday is the lowest bit
+                        @Preference(name = "plan_enabled", type = boolean.class, defaultValue = "false"),
+                        @Preference(name = "plan_days", type = int.class, defaultValue = "31"),
+                        @Preference(name = "plan_start", type = int.class, defaultValue = "540"),
+                        @Preference(name = "plan_minutes", type = int.class, defaultValue = "45"),
+                        @Preference(name = "plan_handled", type = String.class),
                 }),
         })
 public final class LauncherPreferences$Config {}

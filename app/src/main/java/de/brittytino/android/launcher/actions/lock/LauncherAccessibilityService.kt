@@ -1,14 +1,23 @@
 package de.brittytino.android.launcher.actions.lock
 
 import android.accessibilityservice.AccessibilityService
-import android.app.AlertDialog
+import de.brittytino.android.launcher.ui.components.showFoxDialog
+import de.brittytino.android.launcher.ui.components.HtmlText
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import de.brittytino.android.launcher.ui.components.FoxCard
+import de.brittytino.android.launcher.ui.components.CheckRow
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
-import android.widget.CheckBox
 import android.widget.Toast
 import de.brittytino.android.launcher.Application
 import de.brittytino.android.launcher.R
@@ -147,27 +156,35 @@ class LauncherAccessibilityService : AccessibilityService() {
         }
 
         fun showEnableDialog(context: Context) {
-            AlertDialog.Builder(context, R.style.AlertDialogDanger).apply {
-                setView(R.layout.dialog_consent_accessibility)
-                setTitle(R.string.dialog_consent_accessibility_title)
-                setPositiveButton(R.string.dialog_consent_accessibility_ok) { _, _ ->
+            showFoxDialog(context) { close -> ConsentDialog(context, close) }
+        }
+
+        /** The permission is powerful, so nobody should grant it by accident. */
+        @Composable
+        private fun ConsentDialog(context: Context, close: () -> Unit) {
+            val consents = listOf(
+                R.string.dialog_consent_accessibility_privileges,
+                R.string.dialog_consent_accessibility_other_options,
+                R.string.dialog_consent_accessibility_consent,
+                R.string.dialog_consent_accessibility_data_collection
+            )
+            var checked by remember { mutableStateOf(emptySet<Int>()) }
+            FoxDialog(
+                stringResource(R.string.dialog_consent_accessibility_title), close, pose = R.drawable.mascot_worried,
+                confirm = stringResource(R.string.dialog_consent_accessibility_ok),
+                confirmEnabled = checked.size == consents.size,
+                onConfirm = {
+                    close()
                     invoke(context, ACTION_REQUEST_ENABLE, R.string.alert_enable_accessibility_failed)
                 }
-                setNegativeButton(R.string.dialog_cancel) { _, _ -> }
-            }.create().also { it.show() }.apply {
-                val buttonOk = getButton(AlertDialog.BUTTON_POSITIVE)
-                val checkboxes = listOf(
-                    findViewById<CheckBox>(R.id.dialog_consent_accessibility_checkbox_1),
-                    findViewById(R.id.dialog_consent_accessibility_checkbox_2),
-                    findViewById(R.id.dialog_consent_accessibility_checkbox_3),
-                    findViewById(R.id.dialog_consent_accessibility_checkbox_4),
-                )
-                val update = {
-                    buttonOk.isEnabled = checkboxes.map { b -> b?.isChecked == true }.all { it }
-                }
-                update()
-                checkboxes.forEach { c ->
-                    c?.setOnClickListener { _ -> update() }
+            ) {
+                HtmlText(stringResource(R.string.dialog_consent_accessibility_text))
+                FoxCard {
+                    consents.forEach { text ->
+                        CheckRow(stringResource(text), text in checked) {
+                            checked = if (it) checked + text else checked - text
+                        }
+                    }
                 }
             }
         }

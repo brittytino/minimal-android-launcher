@@ -30,4 +30,5 @@ fun migratePreferencesFromVersion101() {
     if (theme.background() == Background.DIM) theme.background(Background.SOLID)
     if (LauncherPreferences.clock().font() == Font.MONTSERRAT) LauncherPreferences.clock().font(Font.FOX)
     LauncherPreferences.internal().versionCode(102)
+    migratePreferencesFromVersion102()
 }

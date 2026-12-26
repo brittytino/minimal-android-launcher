@@ -11,6 +11,7 @@ import de.brittytino.android.launcher.apps.DetailedAppInfo
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion1
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion100
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion101
+import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion102
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion2
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion3
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion4
@@ -28,7 +29,7 @@ import de.brittytino.android.launcher.widgets.getAppWidgetHost
  * Increase when breaking changes are introduced and write an appropriate case in
  * `migratePreferencesToNewVersion`
  */
-const val PREFERENCE_VERSION = 102
+const val PREFERENCE_VERSION = 103
 const val UNKNOWN_PREFERENCE_VERSION = -1
 private const val TAG = "Launcher - Preferences"
 
@@ -74,6 +75,10 @@ fun migratePreferencesToNewVersion(context: Context) {
             101 -> {
                 migratePreferencesFromVersion101()
                 Log.i(TAG, "migration of preferences  complete (101 -> ${PREFERENCE_VERSION}).")
+            }
+            102 -> {
+                migratePreferencesFromVersion102()
+                Log.i(TAG, "migration of preferences  complete (102 -> ${PREFERENCE_VERSION}).")
             }
 
             else -> {

@@ -1,6 +1,7 @@
 package de.brittytino.android.launcher.ui.settings.delay
 
 import android.app.Service
+import de.brittytino.android.launcher.ui.components.FoxChip
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.LauncherApps
@@ -217,7 +218,7 @@ fun DelayOverlayScreen(
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
                 TIME_LIMITS.forEach { minutes ->
-                    TChip(
+                    FoxChip(
                         text = if (minutes == 0) {
                             stringResource(R.string.gate_no_limit)
                         } else {

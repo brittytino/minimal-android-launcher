@@ -42,3 +42,10 @@ class LauncherClockWidgetProvider(context: Context) : LauncherWidgetProvider(
     AppCompatResources.getDrawable(context, R.drawable.baseline_clock_24),
     null
 )
+
+class LauncherFavoritesWidgetProvider(context: Context) : LauncherWidgetProvider(
+    context.getString(R.string.widget_favorites_label),
+    context.getString(R.string.widget_favorites_description),
+    AppCompatResources.getDrawable(context, R.drawable.baseline_favorite_24),
+    null
+)

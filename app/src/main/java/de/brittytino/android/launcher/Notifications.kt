@@ -151,6 +151,20 @@ fun sendSessionDoneNotification(context: Context, minutes: Int) = notify(
         .build()
 )
 
+/** The focus time which was planned has started. */
+fun sendPlanStartedNotification(context: Context, minutes: Int) = notify(
+    context, NOTIFICATION_ID_SESSION,
+    foxNotification(
+        context, NOTIFICATION_CHANNEL_FOX,
+        context.getString(R.string.note_plan_title),
+        context.resources.getQuantityString(R.plurals.note_plan_text, minutes, minutes),
+        R.drawable.mascot_calm
+    ).setContentIntent(openCommandCenter(context, NOTIFICATION_ID_SESSION))
+        .setAutoCancel(true)
+        .setTimeoutAfter(minutes * 60_000L)
+        .build()
+)
+
 fun sendEveningNotification(context: Context, player: PlayerState) {
     val note = EveningNote.choose(player)
     notify(

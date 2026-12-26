@@ -1,28 +1,46 @@
 package de.brittytino.android.launcher.ui.focus
 
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.lazy.itemsIndexed
+import de.brittytino.android.launcher.ui.components.listCard
+import de.brittytino.android.launcher.ui.components.SwitchRow
+import de.brittytino.android.launcher.ui.components.SectionTitle
+import de.brittytino.android.launcher.ui.components.SearchField
+import de.brittytino.android.launcher.ui.components.RowDivider
+import de.brittytino.android.launcher.ui.components.RadioRow
+import de.brittytino.android.launcher.ui.components.LinkRow
+import de.brittytino.android.launcher.ui.components.FoxTextField
+import de.brittytino.android.launcher.ui.components.FoxScreen
+import de.brittytino.android.launcher.ui.components.FoxListScreen
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import de.brittytino.android.launcher.ui.components.FoxChip
+import de.brittytino.android.launcher.ui.components.FoxCard
+import de.brittytino.android.launcher.ui.components.FoxActivity
+import de.brittytino.android.launcher.ui.components.AppIcon
 import de.brittytino.android.launcher.data.FocusKind
 import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import de.brittytino.android.launcher.Application
 import de.brittytino.android.launcher.ui.mascot.Mascot
 import de.brittytino.android.launcher.ui.mascot.MascotMood
@@ -36,53 +54,23 @@ import de.brittytino.android.launcher.viewmodel.FocusModeViewModel
 import androidx.activity.compose.BackHandler
 import android.content.Intent
 import de.brittytino.android.launcher.ui.HomeActivity
-import de.brittytino.android.launcher.ui.settings.SettingsTheme
-import de.brittytino.android.launcher.ui.settings.SettingsScaffold
-import de.brittytino.android.launcher.ui.settings.SettingsSectionHeader
-import de.brittytino.android.launcher.ui.settings.SettingsCard
-import de.brittytino.android.launcher.ui.settings.SettingsItem
-import de.brittytino.android.launcher.ui.settings.SettingsToggle
-import de.brittytino.android.launcher.ui.settings.IconArrow
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.data.FocusSessionController
 import de.brittytino.android.launcher.game.PlayerState
 import de.brittytino.android.launcher.game.Rank
-import de.brittytino.android.launcher.ui.settings.delay.TChip
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
-class FocusModeActivity : ComponentActivity() {
+class FocusModeActivity : FoxActivity() {
     private val viewModel: FocusModeViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
-        // Full screen setup - allow drawing behind bars to ensure solid color covers everything
-        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = android.graphics.Color.TRANSPARENT
-        window.navigationBarColor = android.graphics.Color.TRANSPARENT
-
-        setContent {
-            SettingsTheme {
-                // Surface ensures background color fills the screen including behind bars
-                // Using Box with background explicitly to guarantee coverage
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.background)
-                ) {
-                    // Content is padded to avoid overlap with system bars, but background remains full
-                    Box(modifier = Modifier.systemBarsPadding()) {
-                        FocusModeScreen(viewModel, onBack = { finish() })
-                    }
-                }
-            }
-        }
+        setScreen { FocusModeScreen(viewModel, onBack = { finish() }) }
     }
 }
 
@@ -96,7 +84,7 @@ fun FocusModeScreen(viewModel: FocusModeViewModel, onBack: () -> Unit) {
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val allApps by viewModel.appList.observeAsState(emptyList())
     val unlockPhrase by viewModel.unlockPhrase.collectAsState()
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val context = LocalContext.current
 
     // Navigation Flow: Active/Paused state should route Back to Home (Launcher)
     // Not settings.
@@ -234,37 +222,27 @@ fun FocusModeScreen(viewModel: FocusModeViewModel, onBack: () -> Unit) {
 
 @Composable
 fun StartFocusConfirmationDialog(focusState: FocusModeViewModel.FocusStateModel, onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    Dialog(onDismissRequest = onDismiss) {
-        Card(
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-        ) {
-            Column(modifier = Modifier.padding(24.dp)) {
-                Text(stringResource(R.string.focus_confirm_title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f))
-                
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                     Text(
-                         if (focusState.plannedMinutes > 0) {
-                             stringResource(R.string.focus_confirm_ends, focusState.plannedMinutes)
-                         } else {
-                             stringResource(R.string.focus_confirm_open)
-                         },
-                         color = MaterialTheme.colorScheme.onSurfaceVariant
-                     )
-                     Text(pluralStringResource(R.plurals.focus_apps_count, focusState.focusApps.size, focusState.focusApps.size), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                     Text(stringResource(R.string.focus_confirm_blocked), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                     if (focusState.isQuietMode) Text(stringResource(R.string.focus_confirm_quiet), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                     Text(stringResource(R.string.focus_confirm_pause), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                     Text(stringResource(R.string.focus_confirm_stop), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-
-                Spacer(Modifier.height(24.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel), color = MaterialTheme.colorScheme.primary) }
-                    Button(onClick = onConfirm, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) {
-                        Text(stringResource(R.string.focus_confirm_start), color = MaterialTheme.colorScheme.onPrimary)
-                    }
+    FoxDialog(
+        stringResource(R.string.focus_confirm_title), onDismiss, pose = R.drawable.mascot_calm,
+        confirm = stringResource(R.string.focus_confirm_start), onConfirm = onConfirm
+    ) {
+        val facts = listOfNotNull(
+            if (focusState.plannedMinutes > 0) {
+                stringResource(R.string.focus_confirm_ends, focusState.plannedMinutes)
+            } else {
+                stringResource(R.string.focus_confirm_open)
+            },
+            pluralStringResource(R.plurals.focus_apps_count, focusState.focusApps.size, focusState.focusApps.size),
+            stringResource(R.string.focus_confirm_blocked),
+            if (focusState.isQuietMode) stringResource(R.string.focus_confirm_quiet) else null,
+            stringResource(R.string.focus_confirm_pause),
+            stringResource(R.string.focus_confirm_stop)
+        )
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            facts.forEach {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Rounded.Check, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.secondary)
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
                 }
             }
         }
@@ -279,164 +257,84 @@ fun UnlockDialog(
     onUnlock: () -> Unit,
     onCancel: () -> Unit
 ) {
+    val usesPassword = lockType == FocusModeRepository.LockType.CUSTOM_PASSWORD
     var text by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf(false) }
-    var passwordVisible by remember { mutableStateOf(false) }
-
-    Dialog(onDismissRequest = onCancel) {
-        Card(
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-        ) {
-            Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(R.string.focus_unlock_title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                
-                Spacer(Modifier.height(16.dp))
-                if (lockType == FocusModeRepository.LockType.RANDOM_STRING) {
-                    Text(stringResource(R.string.focus_unlock_phrase), color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f))
-                    Text(requiredPhrase, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, modifier = Modifier.padding(8.dp))
-                }
-
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = { text = it; error = false },
-                    placeholder = { 
-                        Text(if (lockType == FocusModeRepository.LockType.CUSTOM_PASSWORD) stringResource(R.string.focus_unlock_hint_password) else stringResource(R.string.focus_unlock_hint_phrase), color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)) 
-                    },
-                    singleLine = true,
-                    visualTransformation = if (lockType == FocusModeRepository.LockType.CUSTOM_PASSWORD && !passwordVisible) PasswordVisualTransformation() else VisualTransformation.None,
-                    trailingIcon = {
-                        if (lockType == FocusModeRepository.LockType.CUSTOM_PASSWORD) {
-                            TextButton(onClick = { passwordVisible = !passwordVisible }) {
-                                Text(if (passwordVisible) stringResource(R.string.focus_hide) else stringResource(R.string.focus_show), color = MaterialTheme.colorScheme.primary)
-                            }
-                        }
-                    },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedBorderColor = MaterialTheme.colorScheme.outline,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                if (error) {
-                    Text(stringResource(R.string.focus_unlock_wrong), color = MaterialTheme.colorScheme.error)
-                }
-                Spacer(Modifier.height(24.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onCancel) { Text(stringResource(android.R.string.cancel), color = MaterialTheme.colorScheme.primary) }
-                    TextButton(onClick = { 
-                         val isValid = when(lockType) {
-                             FocusModeRepository.LockType.CUSTOM_PASSWORD -> text == customPassword
-                             FocusModeRepository.LockType.RANDOM_STRING -> text.trim() == requiredPhrase.trim() // Case sensitive
-                             else -> true
-                         }
-                         if (isValid) onUnlock() else error = true
-                    }) { Text(stringResource(R.string.focus_unlock_confirm), color = MaterialTheme.colorScheme.primary) }
-                }
-            }
+    var wrong by remember { mutableStateOf(false) }
+    val confirm = {
+        val valid = if (usesPassword) text == customPassword else text.trim() == requiredPhrase.trim()
+        if (valid) onUnlock() else wrong = true
+    }
+    FoxDialog(
+        stringResource(R.string.focus_unlock_title), onCancel,
+        stringResource(if (usesPassword) R.string.focus_unlock_password else R.string.focus_unlock_phrase),
+        pose = R.drawable.mascot_worried, confirm = stringResource(R.string.focus_unlock_confirm), onConfirm = confirm
+    ) {
+        if (!usesPassword) {
+            Text(
+                requiredPhrase, style = MaterialTheme.typography.titleLarge, fontFamily = FontFamily.Monospace,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
+        SecretField(
+            text, { text = it; wrong = false },
+            stringResource(if (usesPassword) R.string.focus_unlock_hint_password else R.string.focus_unlock_hint_phrase),
+            secret = usesPassword, error = if (wrong) stringResource(R.string.focus_unlock_wrong) else null, onDone = confirm
+        )
     }
 }
 
-
-
+/** @param secret whether the text is hidden until the user wants to see it */
+@Composable
+private fun SecretField(
+    value: String, onChange: (String) -> Unit, label: String, secret: Boolean, error: String? = null, onDone: () -> Unit = {}
+) {
+    var visible by remember { mutableStateOf(false) }
+    FoxTextField(
+        value, onChange, label = label, error = error,
+        visualTransformation = if (secret && !visible) PasswordVisualTransformation() else VisualTransformation.None,
+        // the phrase has to be typed exactly, no help from the keyboard
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password, autoCorrectEnabled = false, imeAction = ImeAction.Done
+        ),
+        keyboardActions = KeyboardActions(onDone = { onDone() }),
+        trailing = if (!secret) null else {
+            {
+                IconButton({ visible = !visible }) {
+                    Icon(
+                        if (visible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                        stringResource(if (visible) R.string.focus_hide else R.string.focus_show)
+                    )
+                }
+            }
+        }
+    )
+}
 
 @Composable
 fun SetPasswordDialog(onConfirm: (String) -> Unit, onDismiss: () -> Unit) {
-    val context = androidx.compose.ui.platform.LocalContext.current
     var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
-    var confirmVisible by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
-
-    Dialog(onDismissRequest = onDismiss) {
-        Card(
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-        ) {
-            Column(modifier = Modifier.padding(24.dp)) {
-                Text(stringResource(R.string.focus_password_title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(16.dp))
-
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = { 
-                        password = it
-                        if (error != null) error = null 
-                    },
-                    label = { Text(stringResource(R.string.focus_password_label), color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha=0.7f)) },
-                    singleLine = true,
-                    visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        TextButton(onClick = { passwordVisible = !passwordVisible }) {
-                            Text(if (passwordVisible) stringResource(R.string.focus_hide) else stringResource(R.string.focus_show), color = MaterialTheme.colorScheme.primary)
-                        }
-                    },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedBorderColor = MaterialTheme.colorScheme.outline,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                
-                Spacer(Modifier.height(8.dp))
-
-                OutlinedTextField(
-                    value = confirmPassword,
-                    onValueChange = { 
-                        confirmPassword = it
-                        if (error != null) error = null 
-                    },
-                    label = { Text(stringResource(R.string.focus_password_repeat), color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)) },
-                    singleLine = true,
-                    visualTransformation = if (confirmVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        TextButton(onClick = { confirmVisible = !confirmVisible }) {
-                            Text(if (confirmVisible) stringResource(R.string.focus_hide) else stringResource(R.string.focus_show), color = MaterialTheme.colorScheme.primary)
-                        }
-                    },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedBorderColor = MaterialTheme.colorScheme.outline,
-                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                if (error != null) {
-                    Spacer(Modifier.height(8.dp))
-                    Text(error!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                }
-
-                Spacer(Modifier.height(24.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel), color = MaterialTheme.colorScheme.primary) }
-                    TextButton(onClick = { 
-                        if (password.length < 8) {
-                            error = context.getString(R.string.focus_password_too_short)
-                        } else if (password != confirmPassword) {
-                            error = context.getString(R.string.focus_password_mismatch)
-                        } else {
-                            onConfirm(password)
-                        }
-                    }) { Text(stringResource(R.string.focus_password_save), color = MaterialTheme.colorScheme.primary) }
-                }
-            }
+    var repeated by remember { mutableStateOf("") }
+    var submitted by remember { mutableStateOf(false) }
+    val tooShort = password.length < MIN_PASSWORD_LENGTH
+    FoxDialog(
+        stringResource(R.string.focus_password_title), onDismiss, confirm = stringResource(R.string.focus_password_save),
+        onConfirm = {
+            submitted = true
+            if (!tooShort && password == repeated) onConfirm(password)
         }
+    ) {
+        SecretField(
+            password, { password = it }, stringResource(R.string.focus_password_label), true,
+            if (submitted && tooShort) stringResource(R.string.focus_password_too_short) else null
+        )
+        SecretField(
+            repeated, { repeated = it }, stringResource(R.string.focus_password_repeat), true,
+            if (submitted && !tooShort && password != repeated) stringResource(R.string.focus_password_mismatch) else null
+        )
     }
 }
+
+private const val MIN_PASSWORD_LENGTH = 8
 
 private val DURATIONS = listOf(15, 25, 45, 60, 90, 0)
 
@@ -456,112 +354,101 @@ fun FocusModeDashboard(
     onBack: () -> Unit
 ) {
     val inactive = focusState.state == FocusModeRepository.FocusState.INACTIVE
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val twoPane = maxWidth >= 720.dp
-        val hero: @Composable ColumnScope.(Modifier) -> Unit = { modifier ->
-            FocusHero(focusState, rank, onStartFocus, onStopFocus, modifier)
-        }
-        val configuration: @Composable ColumnScope.() -> Unit = {
-            // Everything is settled before the session starts, otherwise there is always
-            // one more app that could be allowed.
-            if (inactive) {
-                SettingsSectionHeader(stringResource(R.string.focus_kind))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FocusKind.entries.forEach { kind ->
-                        TChip(
-                            text = stringResource(kind.label),
-                            selected = focusState.kind == kind,
-                            onClick = { onSetKind(kind) }
-                        )
-                    }
-                }
-
-                SettingsSectionHeader(stringResource(R.string.focus_duration))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    DURATIONS.forEach { minutes ->
-                        TChip(
-                            text = if (minutes == 0) {
-                                stringResource(R.string.focus_open_ended)
-                            } else {
-                                stringResource(R.string.focus_minutes, minutes)
-                            },
-                            selected = focusState.plannedMinutes == minutes,
-                            onClick = { onSetDuration(minutes) }
-                        )
-                    }
-                }
-
-                SettingsSectionHeader(stringResource(R.string.focus_setup))
-                SettingsCard {
-                    SettingsItem(
-                        title = stringResource(R.string.focus_apps),
-                        subtitle = pluralStringResource(R.plurals.focus_apps_count, appsCount, appsCount),
-                        onClick = onOpenAppSelector,
-                        action = { IconArrow() }
-                    )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    SettingsItem(
-                        title = stringResource(R.string.focus_quiet_mode),
-                        subtitle = stringResource(R.string.focus_quiet_mode_summary),
-                        action = {
-                            SettingsToggle(
-                                checked = focusState.isQuietMode,
-                                onCheckedChange = onToggleQuietMode
+    FoxScreen(stringResource(R.string.settings_mindful_focus_mode), onBack) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val twoPane = maxWidth >= 720.dp
+            val hero: @Composable ColumnScope.(Modifier) -> Unit = { modifier ->
+                FocusHero(focusState, rank, onStartFocus, onStopFocus, modifier)
+            }
+            val configuration: @Composable ColumnScope.() -> Unit = {
+                // Everything is settled before the session starts, otherwise there is always
+                // one more app that could be allowed.
+                if (inactive) {
+                    SectionTitle(stringResource(R.string.focus_kind))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FocusKind.entries.forEach { kind ->
+                            FoxChip(
+                                text = stringResource(kind.label),
+                                selected = focusState.kind == kind,
+                                onClick = { onSetKind(kind) }
                             )
                         }
-                    )
-                }
+                    }
 
-                SettingsSectionHeader(stringResource(R.string.focus_lock))
-                SettingsCard {
-                    SettingsItem(
-                        title = stringResource(R.string.focus_lock_phrase),
-                        onClick = { onSetLockType(FocusModeRepository.LockType.RANDOM_STRING) },
-                        action = { SettingsToggle(checked = focusState.lockType == FocusModeRepository.LockType.RANDOM_STRING, onCheckedChange = { onSetLockType(FocusModeRepository.LockType.RANDOM_STRING) }) }
-                    )
-                    SettingsItem(
-                        title = stringResource(R.string.focus_lock_password),
-                        subtitle = if (focusState.lockType == FocusModeRepository.LockType.CUSTOM_PASSWORD && !focusState.customPassword.isNullOrEmpty()) stringResource(R.string.focus_password_set) else stringResource(R.string.focus_password_missing),
-                        onClick = { onSetLockType(FocusModeRepository.LockType.CUSTOM_PASSWORD) },
-                        action = { SettingsToggle(checked = focusState.lockType == FocusModeRepository.LockType.CUSTOM_PASSWORD, onCheckedChange = { onSetLockType(FocusModeRepository.LockType.CUSTOM_PASSWORD) }) }
-                    )
+                    SectionTitle(stringResource(R.string.focus_duration))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        DURATIONS.forEach { minutes ->
+                            FoxChip(
+                                text = if (minutes == 0) {
+                                    stringResource(R.string.focus_open_ended)
+                                } else {
+                                    stringResource(R.string.focus_minutes, minutes)
+                                },
+                                selected = focusState.plannedMinutes == minutes,
+                                onClick = { onSetDuration(minutes) }
+                            )
+                        }
+                    }
+
+                    SectionTitle(stringResource(R.string.focus_setup))
+                    FoxCard {
+                        LinkRow(
+                            stringResource(R.string.focus_apps),
+                            pluralStringResource(R.plurals.focus_apps_count, appsCount, appsCount),
+                            onClick = onOpenAppSelector
+                        )
+                        RowDivider()
+                        SwitchRow(
+                            stringResource(R.string.focus_quiet_mode), focusState.isQuietMode,
+                            stringResource(R.string.focus_quiet_mode_summary), onChange = onToggleQuietMode
+                        )
+                    }
+
+                    SectionTitle(stringResource(R.string.focus_lock))
+                    FoxCard {
+                        RadioRow(
+                            stringResource(R.string.focus_lock_phrase),
+                            focusState.lockType == FocusModeRepository.LockType.RANDOM_STRING
+                        ) { onSetLockType(FocusModeRepository.LockType.RANDOM_STRING) }
+                        RowDivider()
+                        val usesPassword = focusState.lockType == FocusModeRepository.LockType.CUSTOM_PASSWORD
+                        RadioRow(
+                            stringResource(R.string.focus_lock_password), usesPassword,
+                            stringResource(
+                                if (usesPassword && !focusState.customPassword.isNullOrEmpty()) R.string.focus_password_set
+                                else R.string.focus_password_missing
+                            )
+                        ) { onSetLockType(FocusModeRepository.LockType.CUSTOM_PASSWORD) }
+                    }
                 }
             }
-        }
 
-        if (twoPane) {
-            Row(Modifier.fillMaxSize().padding(24.dp)) {
+            if (twoPane) {
+                Row(Modifier.fillMaxSize().padding(24.dp)) {
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) { hero(Modifier.weight(1f, fill = false)) }
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight()
+                            .verticalScroll(rememberScrollState())
+                            .padding(start = 24.dp, bottom = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        content = configuration
+                    )
+                }
+            } else {
                 Column(
-                    Modifier.weight(1f).fillMaxHeight(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) { hero(Modifier.weight(1f, fill = false)) }
-                Column(
-                    Modifier.weight(1f).fillMaxHeight()
-                        .verticalScroll(rememberScrollState())
-                        .padding(start = 24.dp, top = 48.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    content = configuration
-                )
-            }
-        } else {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    hero(Modifier.widthIn(max = 280.dp))
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        hero(Modifier.widthIn(max = 280.dp))
+                    }
+                    configuration()
                 }
-                configuration()
             }
-        }
-
-        IconButton(onClick = onBack, modifier = Modifier.align(Alignment.TopStart).padding(4.dp)) {
-            Icon(
-                Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.content_description_back),
-                tint = MaterialTheme.colorScheme.onBackground
-            )
         }
     }
 }
@@ -668,34 +555,11 @@ internal fun formatDuration(millis: Long): String {
 }
 
 @Composable
-fun PauseConfirmationDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    Dialog(onDismissRequest = onDismiss) {
-        Card(
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-        ) {
-            Column(modifier = Modifier.padding(24.dp)) {
-                Text(stringResource(R.string.focus_pause_title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    stringResource(R.string.focus_pause_text),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(8.dp))
-                
-                Spacer(Modifier.height(24.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel), color = MaterialTheme.colorScheme.primary) }
-                    Button(onClick = onConfirm, colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)) {
-                        Text(stringResource(R.string.focus_pause_start), color = MaterialTheme.colorScheme.onTertiary)
-                    }
-                }
-            }
-        }
-    }
-}
+fun PauseConfirmationDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) = FoxDialog(
+    stringResource(R.string.focus_pause_title), onDismiss, stringResource(R.string.focus_pause_text),
+    confirm = stringResource(R.string.focus_pause_start), onConfirm = onConfirm
+)
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FocusAppSelector(
     allApps: List<AbstractDetailedAppInfo>,
@@ -703,46 +567,23 @@ fun FocusAppSelector(
     onToggleApp: (String, Boolean) -> Unit,
     onBack: () -> Unit
 ) {
-    SettingsScaffold {
-        // Header
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(bottom = 8.dp)
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.content_description_back), tint = MaterialTheme.colorScheme.onBackground)
-            }
-            Text(
-                stringResource(R.string.focus_select_apps),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-        }
-
-        // Content
-        Card(
-             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-             modifier = Modifier.weight(1f).fillMaxWidth(),
-             shape = RoundedCornerShape(16.dp)
-        ) {
-            LazyColumn {
-                items(allApps) { app ->
-                    val packageName = getPackageName(app) ?: return@items
-                    val isSelected = selectedApps.contains(packageName)
-                    
-                    SettingsItem(
-                        title = app.getLabel(),
-                        subtitle = null,
-                        icon = null, 
-                        action = {
-                            SettingsToggle(
-                                checked = isSelected,
-                                onCheckedChange = { onToggleApp(packageName, it) }
-                            )
-                        },
-                        onClick = { onToggleApp(packageName, !isSelected) }
-                    )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f))
+    val context = LocalContext.current
+    var query by rememberSaveable { mutableStateOf("") }
+    // The chosen ones are on top, but the list doesn't change while it is used.
+    val initial = remember { selectedApps }
+    val apps = remember(allApps, query) {
+        allApps.mapNotNull { app -> getPackageName(app)?.let { it to app } }.distinctBy { it.first }
+            .filter { it.second.getCustomLabel(context).contains(query.trim(), ignoreCase = true) }
+            .sortedBy { it.first !in initial }
+    }
+    FoxListScreen(
+        stringResource(R.string.focus_select_apps), onBack, stringResource(R.string.fox_focus_apps),
+        header = { SearchField(query, { query = it }, stringResource(R.string.delay_search)) }
+    ) {
+        itemsIndexed(apps, key = { _, app -> app.first }) { index, (packageName, app) ->
+            Box(Modifier.listCard(index, apps.size)) {
+                SwitchRow(app.getCustomLabel(context), packageName in selectedApps, leading = { AppIcon(app) }) {
+                    onToggleApp(packageName, it)
                 }
             }
         }

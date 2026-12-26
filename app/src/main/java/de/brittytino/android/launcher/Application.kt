@@ -1,5 +1,6 @@
 package de.brittytino.android.launcher
 
+import de.brittytino.android.launcher.mindful.FocusPlan
 import de.brittytino.android.launcher.mindful.FoxNotes
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -25,6 +26,9 @@ import de.brittytino.android.launcher.preferences.migratePreferencesToNewVersion
 import de.brittytino.android.launcher.preferences.resetPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlin.system.exitProcess
 import kotlinx.coroutines.SupervisorJob
@@ -42,6 +46,8 @@ import okhttp3.logging.HttpLoggingInterceptor
 
 const val APP_WIDGET_HOST_ID = 42
 
+
+private const val RELOAD_DELAY_MS = 300L
 
 class Application : android.app.Application() {
     val apps = MutableLiveData<List<AbstractDetailedAppInfo>>()
@@ -125,6 +131,8 @@ class Application : android.app.Application() {
             FoxNotes.scheduleSessionEnd(this, focusController)
         } else if (pref == LauncherPreferences.mindful().keys().eveningNote()) {
             FoxNotes.scheduleEvening(this)
+        } else if (pref?.startsWith("mindful.plan_") == true) {
+            FocusPlan.schedule(this)
         }
     }
 
@@ -207,6 +215,7 @@ class Application : android.app.Application() {
         // alarms don't survive a restart of the device, but the launcher is always started then
         FoxNotes.scheduleSessionEnd(this, focusController)
         FoxNotes.scheduleEvening(this)
+        FocusPlan.schedule(this)
     }
 
     fun getCustomAppNames(): HashMap<AbstractAppInfo, String> {
@@ -214,10 +223,19 @@ class Application : android.app.Application() {
             .also { customAppNames = it }
     }
 
+    private var loadingApps: Job? = null
+
+    @Synchronized
     private fun loadApps() {
         privateSpaceLocked.postValue(isPrivateSpaceLocked(this))
-        CoroutineScope(Dispatchers.Default).launch {
-            apps.postValue(getApps(packageManager, applicationContext))
+        // Android reports many changes at once, for example while the apps are being updated
+        val delay = if (loadingApps == null) 0L else RELOAD_DELAY_MS
+        loadingApps?.cancel()
+        loadingApps = CoroutineScope(Dispatchers.Default).launch {
+            delay(delay)
+            val loaded = getApps(packageManager, applicationContext)
+            ensureActive()
+            apps.postValue(loaded)
         }
     }
 }

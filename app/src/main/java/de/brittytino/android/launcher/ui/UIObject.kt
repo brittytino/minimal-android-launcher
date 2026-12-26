@@ -23,8 +23,8 @@ import de.brittytino.android.launcher.preferences.theme.Background
 fun setWindowFlags(window: Window, homeScreen: Boolean) {
     window.setFlags(0, 0) // clear flags
 
-    // Display notification bar
-    if (LauncherPreferences.display().hideStatusBar())
+    // Only the home screen is a picture, all other screens show the time and the battery.
+    if (homeScreen && LauncherPreferences.display().hideStatusBar())
         window.setFlags(
             WindowManager.LayoutParams.FLAG_FULLSCREEN,
             WindowManager.LayoutParams.FLAG_FULLSCREEN

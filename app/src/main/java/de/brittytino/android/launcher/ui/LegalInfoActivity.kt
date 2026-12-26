@@ -1,34 +1,25 @@
 package de.brittytino.android.launcher.ui
 
 import android.os.Bundle
-import android.view.MenuItem
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import de.brittytino.android.launcher.R
-import de.brittytino.android.launcher.databinding.LegalInfoBinding
-import de.brittytino.android.launcher.ui.UIObjectActivity
+import de.brittytino.android.launcher.ui.components.FoxActivity
+import de.brittytino.android.launcher.ui.components.FoxCard
+import de.brittytino.android.launcher.ui.components.FoxScrollScreen
+import de.brittytino.android.launcher.ui.components.HtmlText
 
-class LegalInfoActivity : UIObjectActivity() {
-    private lateinit var binding: LegalInfoBinding
-
+class LegalInfoActivity : FoxActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Initialise layout
-        binding = LegalInfoBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        setTitle(R.string.legal_info_title)
-        setSupportActionBar(binding.legalInfoAppbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            android.R.id.home -> {
-                finish()
-                return true
-            }
-            else -> {
-                return super.onOptionsItemSelected(item)
+        setScreen {
+            FoxScrollScreen(
+                stringResource(R.string.legal_info_title), ::finish, stringResource(R.string.fox_legal), R.drawable.mascot_wave
+            ) {
+                FoxCard { HtmlText(getString(R.string.legal_info_text), Modifier.fillMaxWidth().padding(18.dp)) }
             }
         }
     }

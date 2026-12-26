@@ -1,21 +1,25 @@
 package de.brittytino.android.launcher.actions
 
 import android.app.Activity
+import de.brittytino.android.launcher.ui.widgets.manage.ManageWidgetPanelsActivity
+import de.brittytino.android.launcher.preferences.LauncherPreferences
+import de.brittytino.android.launcher.ui.components.showFoxDialog
+import de.brittytino.android.launcher.ui.components.LinkRow
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import de.brittytino.android.launcher.ui.components.FoxCard
+import androidx.compose.material.icons.rounded.Widgets
+import androidx.compose.material.icons.Icons
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.content.Intent
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
-import android.view.View
-import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.res.ResourcesCompat
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.ui.widgets.WidgetPanelActivity
 import de.brittytino.android.launcher.ui.widgets.manage.EXTRA_PANEL_ID
-import de.brittytino.android.launcher.ui.widgets.manage.WidgetPanelsRecyclerAdapter
 import de.brittytino.android.launcher.widgets.WidgetPanel
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -65,27 +69,31 @@ class WidgetPanelAction(val widgetPanelId: Int) : Action {
     }
 
     override fun showConfigurationDialog(context: Context, onSuccess: (Action) -> Unit) {
-        AlertDialog.Builder(context, R.style.AlertDialogCustom).apply {
-            setTitle(R.string.dialog_select_widget_panel_title)
-            setNegativeButton(R.string.dialog_cancel) { _, _ -> }
-            setView(R.layout.dialog_select_widget_panel)
-        }.create().also { it.show() }.also { alertDialog ->
-            val infoTextView =
-                alertDialog.findViewById<TextView>(R.id.dialog_select_widget_panel_info)
-            alertDialog.findViewById<RecyclerView>(R.id.dialog_select_widget_panel_recycler)
-                ?.apply {
-                    setHasFixedSize(true)
-                    layoutManager = LinearLayoutManager(alertDialog.context)
-                    adapter =
-                        WidgetPanelsRecyclerAdapter(alertDialog.context, false) { widgetPanel ->
-                            onSuccess(WidgetPanelAction(widgetPanel.id))
-                            alertDialog.dismiss()
+        showFoxDialog(context) { close ->
+            val panels = LauncherPreferences.widgets().customPanels().orEmpty().sortedBy { it.id }
+            FoxDialog(
+                stringResource(R.string.dialog_select_widget_panel_title), close,
+                if (panels.isEmpty()) stringResource(R.string.panels_none) else null,
+                confirm = if (panels.isEmpty()) stringResource(R.string.settings_widgets_custom_panels) else null,
+                onConfirm = {
+                    close()
+                    context.startActivity(Intent(context, ManageWidgetPanelsActivity::class.java))
+                }
+            ) {
+                if (panels.isNotEmpty()) FoxCard {
+                    panels.forEach { panel ->
+                        val count = panel.getWidgets().size
+                        LinkRow(
+                            panel.label,
+                            pluralStringResource(R.plurals.widget_panel_number_of_widgets, count, count),
+                            Icons.Rounded.Widgets
+                        ) {
+                            close()
+                            onSuccess(WidgetPanelAction(panel.id))
                         }
-                    if (adapter?.itemCount == 0) {
-                        infoTextView?.visibility = View.VISIBLE
                     }
                 }
+            }
         }
-        true
     }
 }

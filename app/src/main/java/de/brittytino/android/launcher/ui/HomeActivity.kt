@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import de.brittytino.android.launcher.preferences.theme.ColorTheme
+import de.brittytino.android.launcher.preferences.theme.FoxWallpaper
 import de.brittytino.android.launcher.ui.home.FoxTalk
 import android.content.Intent
 import android.content.SharedPreferences
@@ -39,6 +40,7 @@ import de.brittytino.android.launcher.apps.PinnedShortcutInfo
 import de.brittytino.android.launcher.data.FocusModeRepository
 import de.brittytino.android.launcher.databinding.ActivityHomeBinding
 import de.brittytino.android.launcher.game.PlayerState
+import de.brittytino.android.launcher.mindful.FocusPlan
 import de.brittytino.android.launcher.mindful.VisitTimer
 import de.brittytino.android.launcher.openTutorial
 import de.brittytino.android.launcher.preferences.LauncherPreferences
@@ -52,7 +54,6 @@ import de.brittytino.android.launcher.ui.settings.SceneTheme
 import de.brittytino.android.launcher.ui.tutorial.TutorialActivity
 import de.brittytino.android.launcher.ui.util.LauncherGestureActivity
 import de.brittytino.android.launcher.update.UpdateChecker
-import de.brittytino.android.launcher.wallpaper.WallpaperManagerHelper
 import de.brittytino.android.launcher.widgets.WidgetPanel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -77,7 +78,7 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
     private val focusController by lazy { (application as Application).focusController }
 
     private var sceneVisible by mutableStateOf(false)
-    private var backdropVisible by mutableStateOf(false)
+    private var wallpaper by mutableStateOf(FoxWallpaper.PHONE)
     private var freeRows by mutableStateOf<IntRange?>(null)
 
     /** What the list of focus apps currently shows, to keep its scroll position when nothing changed. */
@@ -112,7 +113,7 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
             if (state == FocusModeRepository.FocusState.PAUSED) View.VISIBLE else View.GONE
 
         sceneVisible = !focused && LauncherPreferences.scene().enabled()
-        backdropVisible = !focused && LauncherPreferences.scene().backdrop()
+        wallpaper = if (focused) FoxWallpaper.PHONE else LauncherPreferences.scene().wallpaper()
 
         if (focused) {
             showFocusHome()
@@ -330,8 +331,11 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         binding.homeScene.setContent {
             SceneTheme {
                 val state by player.collectAsStateWithLifecycle(PlayerState())
-                if (sceneVisible || backdropVisible) {
-                    HomeScene(state, freeRows.takeIf { sceneVisible }, backdropVisible, targets, speech = speech(state))
+                if (sceneVisible || wallpaper != FoxWallpaper.PHONE) {
+                    HomeScene(
+                        state, freeRows.takeIf { sceneVisible }, wallpaper, targets,
+                        speech = speech(state)
+                    )
                 }
             }
         }
@@ -350,11 +354,6 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         super<LauncherGestureActivity>.onStart()
         super<UIObject>.onStart()
         
-        // Automatic Wallpaper Rotation
-        Thread {
-            WallpaperManagerHelper.checkAndRotateWallpaper(this)
-        }.start()
-
         // If the tutorial was not finished, start it
         if (!LauncherPreferences.internal().started()) {
             openTutorial(this)
@@ -408,6 +407,7 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         VisitTimer.cancel(this)
 
         focusController.tick()
+        FocusPlan.startIfDue(application as Application)
         updateHome()
 
         (application as Application).appWidgetHost.startListening()

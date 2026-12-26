@@ -29,11 +29,11 @@ import de.brittytino.android.launcher.game.Progression
 import de.brittytino.android.launcher.mindful.TimeUpScreen
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import de.brittytino.android.launcher.preferences.theme.ColorTheme
+import de.brittytino.android.launcher.preferences.theme.FoxWallpaper
 import de.brittytino.android.launcher.ui.focus.FocusActiveScreen
 import de.brittytino.android.launcher.ui.focus.FocusModeDashboard
 import de.brittytino.android.launcher.ui.home.HomeScene
 import de.brittytino.android.launcher.ui.home.HomeTargets
-import de.brittytino.android.launcher.ui.home.skyAt
 import de.brittytino.android.launcher.ui.hub.CommandCenterScreen
 import de.brittytino.android.launcher.ui.settings.SceneTheme
 import de.brittytino.android.launcher.ui.settings.SettingsTheme
@@ -96,10 +96,10 @@ class ScreensTest {
     }
 
     @Composable
-    private fun Home(player: PlayerState, hour: Float = 11f) = SceneTheme {
+    private fun Home(player: PlayerState, wallpaper: FoxWallpaper = FoxWallpaper.MEADOW) = SceneTheme {
         HomeScene(
-            player, rows = 4..11, backdrop = true,
-            targets = HomeTargets(LocalView.current) {}, sky = skyAt(hour),
+            player, rows = 4..11, wallpaper = wallpaper,
+            targets = HomeTargets(LocalView.current) {},
             speech = LocalContext.current.resources.getStringArray(R.array.fox_evening)[2]
         )
     }
@@ -139,10 +139,13 @@ class ScreensTest {
         )
     }
 
-    @Test @Config(qualifiers = PHONE) fun home() = render("home") { Home(player, hour = 19f) }
+    @Test @Config(qualifiers = PHONE) fun homeSunset() = render("home_sunset") { Home(player, FoxWallpaper.SUNSET) }
+    @Test @Config(qualifiers = PHONE) fun homeMoonlight() = render("home_moonlight") { Home(player, FoxWallpaper.MOONLIGHT) }
+    @Test @Config(qualifiers = PHONE) fun homeAutumn() = render("home_autumn") { Home(player, FoxWallpaper.AUTUMN) }
+    @Test @Config(qualifiers = PHONE) fun homeSnow() = render("home_snow") { Home(player, FoxWallpaper.SNOW) }
     @Test @Config(qualifiers = PHONE) fun homeNew() = render("home_new") { Home(PlayerState()) }
     @Test @Config(qualifiers = LANDSCAPE) fun homeLandscape() = render("home_landscape") { Home(player) }
-    @Test @Config(qualifiers = TABLET) fun homeTablet() = render("home_tablet") { Home(player, hour = 23f) }
+    @Test @Config(qualifiers = TABLET) fun homeTablet() = render("home_tablet") { Home(player, FoxWallpaper.MOONLIGHT) }
 
     @Test @Config(qualifiers = SMALL, fontScale = 1.5f)
     fun homeLargeText() = render("home_large_text") { Home(player) }

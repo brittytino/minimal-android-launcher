@@ -69,7 +69,7 @@ class ManageWidgetsActivity : UIObject, Activity() {
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 leftMargin = insets.left
-                bottomMargin = insets.bottom
+                bottomMargin = insets.bottom + (20 * resources.displayMetrics.density).roundToInt()
                 rightMargin = insets.right
             }
             WindowInsetsCompat.CONSUMED
