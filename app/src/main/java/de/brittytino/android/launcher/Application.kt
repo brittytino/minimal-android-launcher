@@ -26,7 +26,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.system.exitProcess
+import kotlinx.coroutines.SupervisorJob
 import de.brittytino.android.launcher.data.AppDatabase
+import de.brittytino.android.launcher.data.FocusModeRepository
+import de.brittytino.android.launcher.data.FocusSessionController
+import de.brittytino.android.launcher.game.ProgressRepository
 import de.brittytino.android.launcher.leetcode.api.LeetCodeApi
 import de.brittytino.android.launcher.leetcode.data.LeetCodeRepository
 import retrofit2.Retrofit
@@ -44,6 +48,15 @@ class Application : android.app.Application() {
     lateinit var appWidgetHost: AppWidgetHost
     lateinit var appWidgetManager: AppWidgetManager
     lateinit var leetCodeRepository: LeetCodeRepository
+    val progressRepository: ProgressRepository by lazy {
+        ProgressRepository(
+            AppDatabase.getDatabase(this).progressDao(),
+            CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        )
+    }
+    val focusController: FocusSessionController by lazy {
+        FocusSessionController(FocusModeRepository(this), progressRepository::recordSession)
+    }
 
     private val profileAvailabilityBroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {

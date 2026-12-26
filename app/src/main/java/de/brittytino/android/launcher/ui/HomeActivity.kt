@@ -1,31 +1,57 @@
 package de.brittytino.android.launcher.ui
 
+import android.content.Intent
 import android.content.SharedPreferences
+import android.content.res.Configuration
 import android.content.res.Resources
+import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.text.format.DateUtils
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.constraintlayout.widget.ConstraintSet
+import androidx.core.graphics.drawable.toDrawable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
 import de.brittytino.android.launcher.Application
+import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.actions.Action
 import de.brittytino.android.launcher.actions.Gesture
 import de.brittytino.android.launcher.actions.LauncherAction
-import de.brittytino.android.launcher.databinding.ActivityHomeBinding
-import de.brittytino.android.launcher.openTutorial
-import de.brittytino.android.launcher.preferences.LauncherPreferences
-import de.brittytino.android.launcher.ui.tutorial.TutorialActivity
-import de.brittytino.android.launcher.ui.util.LauncherGestureActivity
-import de.brittytino.android.launcher.update.UpdateChecker
-
-import de.brittytino.android.launcher.wallpaper.WallpaperManagerHelper
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import de.brittytino.android.launcher.data.FocusModeRepository
+import de.brittytino.android.launcher.actions.openAppsList
 import de.brittytino.android.launcher.apps.AbstractDetailedAppInfo
 import de.brittytino.android.launcher.apps.AppInfo
 import de.brittytino.android.launcher.apps.PinnedShortcutInfo
-import android.view.LayoutInflater
-import android.view.ViewGroup
-import android.widget.TextView
+import de.brittytino.android.launcher.data.FocusModeRepository
+import de.brittytino.android.launcher.databinding.ActivityHomeBinding
+import de.brittytino.android.launcher.game.PlayerState
+import de.brittytino.android.launcher.mindful.VisitTimer
+import de.brittytino.android.launcher.openTutorial
+import de.brittytino.android.launcher.preferences.LauncherPreferences
+import de.brittytino.android.launcher.ui.focus.FocusModeActivity
+import de.brittytino.android.launcher.ui.home.FocusAppsAdapter
+import de.brittytino.android.launcher.ui.home.HomeScene
+import de.brittytino.android.launcher.ui.home.HomeTarget
+import de.brittytino.android.launcher.ui.home.HomeTargets
+import de.brittytino.android.launcher.ui.home.freeRows
+import de.brittytino.android.launcher.ui.settings.SceneTheme
+import de.brittytino.android.launcher.ui.tutorial.TutorialActivity
+import de.brittytino.android.launcher.ui.util.LauncherGestureActivity
+import de.brittytino.android.launcher.update.UpdateChecker
+import de.brittytino.android.launcher.wallpaper.WallpaperManagerHelper
+import de.brittytino.android.launcher.widgets.WidgetPanel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * [HomeActivity] is the actual application Launcher,
@@ -42,10 +68,16 @@ import android.widget.TextView
 class HomeActivity : UIObject, LauncherGestureActivity() {
 
     private lateinit var binding: ActivityHomeBinding
+    private lateinit var targets: HomeTargets
 
-    private val appListObserver = androidx.lifecycle.Observer<List<AbstractDetailedAppInfo>> {
-        updateHomeWithFocus()
-    }
+    private val focusController by lazy { (application as Application).focusController }
+
+    private var sceneVisible by mutableStateOf(false)
+    private var backdropVisible by mutableStateOf(false)
+    private var freeRows by mutableStateOf<IntRange?>(null)
+
+    /** What the list of focus apps currently shows, to keep its scroll position when nothing changed. */
+    private var displayedFocusApps: List<AbstractDetailedAppInfo>? = null
 
     private var sharedPreferencesListener =
         SharedPreferences.OnSharedPreferenceChangeListener { _, prefKey ->
@@ -55,175 +87,204 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
                 recreate()
             } else if (prefKey?.startsWith("action.") == true) {
                 updateSettingsFallbackButtonVisibility()
-            } else if (prefKey == LauncherPreferences.widgets().keys().widgets() || 
-                       prefKey == "focus_state" || 
-                       prefKey == "is_active") {
-                updateHomeWithFocus()
+            } else if (prefKey == LauncherPreferences.widgets().keys().widgets() ||
+                prefKey?.startsWith("scene.") == true ||
+                prefKey == "focus_state"
+            ) {
+                updateHome()
             }
         }
 
-    private fun updateHomeWithFocus() {
-        val repo = FocusModeRepository(this)
-        val state = repo.focusState
-        
+    private fun updateHome() {
         if (!this::binding.isInitialized) return
-        
-        val isDark = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
-        val bgColor = if (isDark) android.graphics.Color.BLACK else android.graphics.Color.WHITE
-        val textColor = if (isDark) android.graphics.Color.WHITE else android.graphics.Color.BLACK
-        
-        val window = this.window
+        val state = focusController.repository.focusState
+        val focused = state != FocusModeRepository.FocusState.INACTIVE
 
-        // Helper to set Immersive Window State
-        fun setImmersiveFocus(enable: Boolean) {
-            if (enable) {
-                // FORCE WALLPAPER OFF: This is critical for solid background
-                window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
-                window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
-                window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
-                
-                // Force full screen coverage
-                @Suppress("DEPRECATION")
-                binding.root.fitsSystemWindows = false
-                
-                // Set opaque background on window to block any leaks
-                window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(bgColor))
-                
-                window.statusBarColor = bgColor
-                window.navigationBarColor = bgColor
-                
-                if (!isDark) {
-                     @Suppress("DEPRECATION")
-                     // SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR requires API 26 (Oreo)
-                     val flags = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                         View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-                     } else {
-                         View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-                     }
-                     window.decorView.systemUiVisibility = flags
-                } else {
-                     @Suppress("DEPRECATION")
-                     window.decorView.systemUiVisibility = 0
-                }
-            } else {
-                 // Restore Standard Launcher State (Wallpaper visible)
-                 window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
-                 
-                 @Suppress("DEPRECATION")
-                 binding.root.fitsSystemWindows = true
-                 window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
-                 
-                 window.statusBarColor = android.graphics.Color.TRANSPARENT
-                 window.navigationBarColor = android.graphics.Color.TRANSPARENT
-                 
-                 @Suppress("DEPRECATION")
-                 window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-            }
-        }
-        
-        when (state) {
-            FocusModeRepository.FocusState.ACTIVE -> {
-                setImmersiveFocus(true)
-                // strict focus mode: pure background, no widgets, dedicated clock
-                binding.root.setBackgroundColor(bgColor)
-                binding.homeWidgetContainer.visibility = View.GONE
-                
-                binding.focusClockLayout.visibility = View.VISIBLE
-                binding.focusClockTime.setTextColor(textColor)
-                binding.focusClockDate.setTextColor(textColor)
-                
-                binding.focusAppsList.visibility = View.VISIBLE
-                binding.pausedOverlay.visibility = View.GONE
-                
-                val allApps = (application as Application).apps.value ?: emptyList()
-                val filtered = allApps.filter { 
-                   val raw = it.getRawInfo()
-                   val pkg = when(raw) {
-                       is AppInfo -> raw.packageName
-                       is PinnedShortcutInfo -> raw.packageName
-                       else -> null
-                   }
-                   pkg != null && repo.isAppAllowed(pkg)
-                }.sortedBy { it.getLabel().lowercase() }
-                
-                // Refresh adapter
-                binding.focusAppsList.layoutManager = LinearLayoutManager(this)
-                binding.focusAppsList.adapter = FocusAppsAdapter(filtered)
-            }
-            FocusModeRepository.FocusState.PAUSED -> {
-                setImmersiveFocus(true)
-                // Paused: Keep Focus UI but dimmed
-                binding.root.setBackgroundColor(bgColor)
-                binding.homeWidgetContainer.visibility = View.GONE
-                
-                binding.focusClockLayout.visibility = View.VISIBLE
-                binding.focusClockTime.setTextColor(textColor)
-                binding.focusClockDate.setTextColor(textColor)
-                
-                binding.focusAppsList.visibility = View.VISIBLE // Keep list visible
-                
-                // Show dimmed overlay
-                binding.pausedOverlay.visibility = View.VISIBLE
-                
-                // Note: To access other apps, user swipes up for Drawer.
-                // AppFilter allows all apps in PAUSED state.
-            }
-            else -> { // INACTIVE or UNLOCK_PENDING
-                 
-                 if (state == FocusModeRepository.FocusState.UNLOCK_PENDING) {
-                     // Keep Active look
-                     setImmersiveFocus(true)
-                     binding.root.setBackgroundColor(bgColor)
-                     binding.homeWidgetContainer.visibility = View.GONE
-                     binding.focusClockLayout.visibility = View.VISIBLE
-                     binding.focusAppsList.visibility = View.VISIBLE
-                     binding.pausedOverlay.visibility = View.GONE
-                 } else {
-                     // INACTIVE - Normal Launcher
-                     setImmersiveFocus(false)
-                     binding.root.background = null // Transparent/Wallpaper
-                     binding.homeWidgetContainer.visibility = View.VISIBLE
-                     binding.focusClockLayout.visibility = View.GONE
-                     binding.focusAppsList.visibility = View.GONE
-                     binding.pausedOverlay.visibility = View.GONE
-                     binding.homeWidgetContainer.updateWidgets(this, LauncherPreferences.widgets().widgets())
-                 }
-            }
+        binding.homeWidgetContainer.visibility = if (focused) View.GONE else View.VISIBLE
+        binding.focusClockLayout.visibility = if (focused) View.VISIBLE else View.GONE
+        binding.focusAppsList.visibility = if (focused) View.VISIBLE else View.GONE
+        // Other apps are available during a pause, but the focus session is still there.
+        binding.pausedOverlay.visibility =
+            if (state == FocusModeRepository.FocusState.PAUSED) View.VISIBLE else View.GONE
+
+        sceneVisible = !focused && LauncherPreferences.scene().enabled()
+        backdropVisible = !focused && LauncherPreferences.scene().backdrop()
+
+        if (focused) {
+            showFocusHome()
+        } else {
+            showWidgets()
         }
     }
 
-    inner class FocusAppsAdapter(private val apps: List<AbstractDetailedAppInfo>) : 
-        RecyclerView.Adapter<FocusAppsAdapter.ViewHolder>() {
-        
-        inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-            val name: TextView = view.findViewById(de.brittytino.android.launcher.R.id.list_apps_row_name)
+    private fun showWidgets() {
+        displayedFocusApps = null
+        applyWindowStyle(solidColor = null)
+        binding.root.background = if (backdropVisible) {
+            AppCompatResources.getDrawable(this, R.drawable.home_backdrop)
+        } else {
+            null
         }
+        val widgets = LauncherPreferences.widgets().widgets() ?: setOf()
+        freeRows = freeRows(widgets.filter { it.panelId == WidgetPanel.HOME.id }.map { it.position })
+        binding.homeWidgetContainer.updateWidgets(this, widgets)
+    }
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            val view = LayoutInflater.from(parent.context).inflate(de.brittytino.android.launcher.R.layout.list_apps_row_variant_text, parent, false)
-            return ViewHolder(view)
+    /** Strict focus mode: plain background, no widgets, only the apps which were chosen. */
+    private fun showFocusHome() {
+        val isDark = isDarkMode()
+        val textColor = getColor(if (isDark) R.color.focus_text_dark else R.color.focus_text_light)
+        val background = getColor(if (isDark) R.color.focus_background_dark else R.color.focus_background_light)
+
+        applyWindowStyle(solidColor = background)
+        binding.root.setBackgroundColor(background)
+        binding.focusClockTime.setTextColor(textColor)
+        binding.focusClockDate.setTextColor(textColor)
+        binding.focusSessionInfo.setTextColor(
+            getColor(if (isDark) R.color.focus_accent_dark else R.color.focus_accent_light)
+        )
+        updateFocusLayout()
+        updateSessionInfo()
+
+        val allowed = (application as Application).apps.value.orEmpty()
+            .filter { app ->
+                when (val raw = app.getRawInfo()) {
+                    is AppInfo -> raw.packageName
+                    is PinnedShortcutInfo -> raw.packageName
+                    else -> null
+                }?.let(focusController.repository::isAppAllowed) == true
+            }
+            .sortedBy { it.getLabel().lowercase() }
+        if (allowed != displayedFocusApps) {
+            displayedFocusApps = allowed
+            binding.focusAppsList.adapter = FocusAppsAdapter(allowed, textColor)
         }
+    }
 
-        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-            val app = apps[position]
-            holder.name.text = app.getLabel()
-            holder.itemView.setOnClickListener {
-                try {
-                   val raw = app.getRawInfo()
-                   val pkg = when(raw) {
-                       is AppInfo -> raw.packageName
-                       is PinnedShortcutInfo -> raw.packageName
-                       else -> null
-                   }
-                   if(pkg != null) {
-                        val intent = packageManager.getLaunchIntentForPackage(pkg)
-                        if (intent != null) startActivity(intent)
-                   }
-                } catch(e: Exception) { e.printStackTrace() }
+    private fun updateSessionInfo() {
+        val remaining = focusController.remainingMillis()
+        binding.focusSessionInfo.text = when {
+            focusController.repository.focusState == FocusModeRepository.FocusState.PAUSED ->
+                getString(
+                    R.string.home_focus_paused,
+                    DateUtils.formatElapsedTime(focusController.pauseRemainingMillis() / 1000)
+                )
+            // Minutes are precise enough, a running countdown would be a distraction itself.
+            remaining != null -> getMinutesText(R.plurals.home_focus_minutes_left, remaining + MINUTE_MS - 1)
+            else -> getMinutesText(R.plurals.home_focus_minutes_done, focusController.focusedMillis())
+        }
+    }
+
+    private fun getMinutesText(resource: Int, millis: Long): String {
+        val minutes = (millis / MINUTE_MS).toInt()
+        return resources.getQuantityString(resource, minutes, minutes)
+    }
+
+    /** Clock above the apps, or next to them if the screen is wide but not high. */
+    private fun updateFocusLayout() {
+        val configuration = resources.configuration
+        val sideBySide = configuration.screenWidthDp >= 560 && configuration.screenHeightDp < 480
+        ConstraintSet().apply {
+            clone(binding.root)
+            val parent = ConstraintSet.PARENT_ID
+            val clock = R.id.focus_clock_layout
+            val list = R.id.focus_apps_list
+            val gap = resources.getDimensionPixelSize(R.dimen.focus_home_gap)
+            if (sideBySide) {
+                connect(clock, ConstraintSet.BOTTOM, parent, ConstraintSet.BOTTOM, 0)
+                connect(clock, ConstraintSet.TOP, parent, ConstraintSet.TOP, 0)
+                connect(clock, ConstraintSet.END, R.id.focus_guideline, ConstraintSet.START, 0)
+                connect(list, ConstraintSet.TOP, parent, ConstraintSet.TOP, gap)
+                connect(list, ConstraintSet.START, R.id.focus_guideline, ConstraintSet.END, 0)
+                setVerticalBias(list, 0.5f)
+            } else {
+                clear(clock, ConstraintSet.BOTTOM)
+                connect(clock, ConstraintSet.TOP, parent, ConstraintSet.TOP, 2 * gap)
+                connect(clock, ConstraintSet.END, parent, ConstraintSet.END, 0)
+                connect(list, ConstraintSet.TOP, clock, ConstraintSet.BOTTOM, gap)
+                connect(list, ConstraintSet.START, parent, ConstraintSet.START, 0)
+                setVerticalBias(list, 0f)
+            }
+            applyTo(binding.root)
+        }
+    }
+
+    private fun isDarkMode() = (resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+
+    /** @param solidColor color of the whole window including system bars, null to show the wallpaper */
+    @Suppress("DEPRECATION") // required to support API level < 30
+    private fun applyWindowStyle(solidColor: Int?) {
+        binding.root.fitsSystemWindows = solidColor == null
+        window.setBackgroundDrawable((solidColor ?: Color.TRANSPARENT).toDrawable())
+        window.statusBarColor = solidColor ?: Color.TRANSPARENT
+        window.navigationBarColor = solidColor ?: Color.TRANSPARENT
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            // Otherwise there is a black bar next to the camera when the status bar is hidden.
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             }
         }
 
-        override fun getItemCount() = apps.size
+        if (solidColor == null) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+            window.decorView.systemUiVisibility =
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                        View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        } else {
+            // the wallpaper must not shine through
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+            window.decorView.systemUiVisibility = when {
+                isDarkMode() -> 0
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ->
+                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                else -> View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+            }
+        }
+        if (LauncherPreferences.display().hideNavigationBar()) hideNavigationBar()
+    }
+
+    /** Keeps the displayed session up to date and ends it when its time is over. */
+    private suspend fun runSessionClock() {
+        while (true) {
+            focusController.tick()
+            val state = focusController.repository.focusState
+            if (state != FocusModeRepository.FocusState.INACTIVE) updateSessionInfo()
+            delay(if (state == FocusModeRepository.FocusState.PAUSED) 1000L else 5000L)
+        }
+    }
+
+    private fun onTargetClicked(target: HomeTarget) {
+        when (target) {
+            HomeTarget.CORE -> LauncherAction.COMMAND_CENTER.invoke(this)
+            HomeTarget.FOCUS -> startActivity(Intent(this, FocusModeActivity::class.java))
+        }
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (sceneVisible) targets.onTouchEvent(event)
+        return super.onTouchEvent(event)
+    }
+
+    /** On devices with a keyboard, typing searches for an app. */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        val character = event?.unicodeChar?.toChar()
+        if (character != null && character.isLetterOrDigit() &&
+            !event.isCtrlPressed && !event.isAltPressed && !event.isMetaPressed
+        ) {
+            openAppsList(this, query = character.toString())
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        updateFocusLayout()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -239,7 +300,28 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
             LauncherAction.SETTINGS.invoke(this)
         }
         
-        (application as Application).apps.observeForever(appListObserver)
+        binding.focusSessionInfo.setOnClickListener { onTargetClicked(HomeTarget.FOCUS) }
+        binding.focusAppsList.layoutManager = LinearLayoutManager(this)
+
+        targets = HomeTargets(binding.homeScene, ::onTargetClicked)
+        val player = (application as Application).progressRepository.player
+        binding.homeScene.setContent {
+            SceneTheme {
+                val state by player.collectAsStateWithLifecycle(PlayerState())
+                if (sceneVisible || backdropVisible) {
+                    HomeScene(state, freeRows.takeIf { sceneVisible }, backdropVisible, targets)
+                }
+            }
+        }
+
+        (application as Application).apps.observe(this) {
+            if (focusController.repository.focusState != FocusModeRepository.FocusState.INACTIVE) {
+                updateHome()
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) { runSessionClock() }
+        }
     }
 
     override fun onStart() {
@@ -300,7 +382,11 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
         super.onResume()
         updateSettingsFallbackButtonVisibility()
 
-        updateHomeWithFocus()
+        // Whoever is back home doesn't need to be reminded anymore.
+        VisitTimer.cancel(this)
+
+        focusController.tick()
+        updateHome()
 
         (application as Application).appWidgetHost.startListening()
 
@@ -311,7 +397,6 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
 
 
     override fun onDestroy() {
-        (application as Application).apps.removeObserver(appListObserver)
         LauncherPreferences.getSharedPreferences()
             .unregisterOnSharedPreferenceChangeListener(sharedPreferencesListener)
         super.onDestroy()
@@ -327,5 +412,9 @@ class HomeActivity : UIObject, LauncherGestureActivity() {
 
     override fun isHomeScreen(): Boolean {
         return true
+    }
+
+    private companion object {
+        const val MINUTE_MS = 60_000L
     }
 }

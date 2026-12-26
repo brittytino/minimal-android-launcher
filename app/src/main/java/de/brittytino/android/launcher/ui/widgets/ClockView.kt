@@ -53,6 +53,14 @@ class ClockView(context: Context, attrs: AttributeSet? = null, val appWidgetId: 
         binding.clockUpperView.setTextColor(LauncherPreferences.clock().color())
         binding.clockLowerView.setTextColor(LauncherPreferences.clock().color())
 
+        val (timeView, dateView) = if (LauncherPreferences.clock().flipDateTime()) {
+            binding.clockUpperView to binding.clockLowerView
+        } else {
+            binding.clockLowerView to binding.clockUpperView
+        }
+        timeView.textSize = TIME_TEXT_SIZE
+        dateView.textSize = DATE_TEXT_SIZE
+
         binding.clockLowerView.format24Hour = lowerFormat
         binding.clockUpperView.format24Hour = upperFormat
         binding.clockLowerView.format12Hour = lowerFormat
@@ -75,5 +83,10 @@ class ClockView(context: Context, attrs: AttributeSet? = null, val appWidgetId: 
                 Gesture.TIME(context)
             }
         }
+    }
+
+    private companion object {
+        const val TIME_TEXT_SIZE = 52f
+        const val DATE_TEXT_SIZE = 18f
     }
 }

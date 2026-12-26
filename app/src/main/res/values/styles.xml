@@ -48,9 +48,12 @@
         <!--<item name="android:popupMenuStyle">@style/PopupMenuCustom</item>-->
 
         <item name="android:windowDisablePreview">true</item>
-        <item name="android:windowAnimationStyle">@style/WindowFadeTransition</item>
+        <item name="android:windowAnimationStyle">@style/WindowDepthTransition</item>
         <item name="android:alertDialogTheme">@style/LauncherAlertDialogTheme</item>
         <item name="alertDialogTheme">@style/LauncherAlertDialogTheme</item>
+        <item name="panelColor">#B3161D2A</item>
+        <item name="panelOutlineColor">#2EFFFFFF</item>
+        <item name="android:textColorPrimaryInverse">#00382E</item>
     </style>
 
     <style name="launcherHomeTheme" parent="launcherBaseTheme">
@@ -66,6 +69,9 @@
         <item name="android:colorBackground">@color/darkTheme_background_color</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/darkTheme_text_color</item>
+        <item name="panelColor">#CC101010</item>
+        <item name="panelOutlineColor">#2EFFFFFF</item>
+        <item name="android:textColorPrimaryInverse">#FFFFFF</item>
     </style>
 
     <style name="colorThemeDefault">
@@ -75,6 +81,9 @@
         <item name="android:colorBackground">@color/finnmglasTheme_background_color</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/finnmglasTheme_text_color</item>
+        <item name="panelColor">#B3161D2A</item>
+        <item name="panelOutlineColor">#2EFFFFFF</item>
+        <item name="android:textColorPrimaryInverse">#00382E</item>
     </style>
 
     <style name="colorThemeLight" tools:keep="@style/colorThemeLight">
@@ -86,6 +95,9 @@
         <item name="android:textColor">@color/lightTheme_text_color</item>
         <item name="android:alertDialogTheme">@style/Theme.AppCompat.Light.Dialog.Alert</item>
         <item name="alertDialogTheme">@style/Theme.AppCompat.Light.Dialog.Alert</item>
+        <item name="panelColor">#F0F3F6</item>
+        <item name="panelOutlineColor">#1F000000</item>
+        <item name="android:textColorPrimaryInverse">#000000</item>
     </style>
 
     <style name="colorThemeDynamic">
@@ -96,6 +108,9 @@
         <item name="android:colorBackground">@color/material_dynamic_neutral10</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/material_dynamic_neutral_variant90</item>
+        <item name="panelColor">#B3161D2A</item>
+        <item name="panelOutlineColor">#2EFFFFFF</item>
+        <item name="android:textColorPrimaryInverse">#FFFFFF</item>
     </style>
 
     <style name="textShadow">
@@ -188,7 +203,7 @@
     </style>
 
     <style name="PopupMenuCustom" parent="@android:style/Widget.PopupMenu" tools:keep="@style/PopupMenuCustom">
-        <item name="android:popupBackground">#252827</item>
+        <item name="android:popupBackground">#11161F</item>
     </style>
 
     <style name="AlertDialogCustom" parent="Theme.AppCompat.Light.Dialog.Alert">
@@ -203,9 +218,15 @@
         <item name="buttonTint">#ff0000</item>
     </style>
 
-    <!-- Set the fade in animation on all activities by default -->
-    <style name="WindowFadeTransition">
-        <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
-        <item name="android:windowExitAnimation">@android:anim/fade_out</item>
+    <!-- Screens are layered in depth -->
+    <style name="WindowDepthTransition" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/depth_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/depth_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/depth_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/depth_close_exit</item>
+        <item name="android:taskOpenEnterAnimation">@anim/depth_open_enter</item>
+        <item name="android:taskOpenExitAnimation">@anim/depth_open_exit</item>
+        <item name="android:taskCloseEnterAnimation">@anim/depth_close_enter</item>
+        <item name="android:taskCloseExitAnimation">@anim/depth_close_exit</item>
     </style>
 </resources>

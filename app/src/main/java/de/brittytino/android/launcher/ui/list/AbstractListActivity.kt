@@ -62,6 +62,7 @@ sealed class AbstractListActivity : UIObjectActivity() {
         const val KEY_FAVORITES_VISIBILITY = "favoritesVisibility"
         const val KEY_PRIVATE_SPACE_VISIBILITY = "privateSpaceVisibility"
         const val KEY_HIDDEN_VISIBILITY = "hiddenVisibility"
+        const val KEY_QUERY = "query"
         const val KEY_FOR_GESTURE = "forGesture"
         const val KEY_FOR_WIDGET_ID = "forWidgetId"
         const val KEY_FOR_WIDGET_SLOT = "forWidgetSlot"

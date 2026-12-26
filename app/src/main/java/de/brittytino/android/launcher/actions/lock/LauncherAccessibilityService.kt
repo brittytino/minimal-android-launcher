@@ -10,14 +10,34 @@ import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.widget.CheckBox
 import android.widget.Toast
+import de.brittytino.android.launcher.Application
 import de.brittytino.android.launcher.R
+import de.brittytino.android.launcher.mindful.TimeUpActivity
 
 class LauncherAccessibilityService : AccessibilityService() {
     private lateinit var repo: de.brittytino.android.launcher.data.FocusModeRepository
 
     override fun onCreate() {
         super.onCreate()
-        repo = de.brittytino.android.launcher.data.FocusModeRepository(this)
+        repo = controller.repository
+        instance = this
+    }
+
+    override fun onDestroy() {
+        instance = null
+        super.onDestroy()
+    }
+
+    private val controller get() = (application as Application).focusController
+
+    /**
+     * Keyboards and call screens open windows on top of other apps. They are never a distraction,
+     * and blocking them would make it impossible to type the unlock phrase or to take a call.
+     */
+    private fun isEssential(packageName: String): Boolean {
+        val keyboard = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+            ?.substringBefore('/')
+        return packageName == keyboard || packageName in CALL_PACKAGES
     }
 
     override fun onInterrupt() {}
@@ -28,9 +48,16 @@ class LauncherAccessibilityService : AccessibilityService() {
         if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             val packageName = event.packageName?.toString() ?: return
             
+            if (packageName != SYSTEM_UI && !isEssential(packageName)) {
+                foregroundPackage = packageName
+            }
+
+            // a timed session may have ended in the meantime
+            controller.tick()
+
             // Quiet Mode: Collapse shade/recents if handled by SystemUI
             // This is a rough active defense against distractions
-            if (repo.isQuietMode && "com.android.systemui" == packageName) {
+            if (repo.isQuietMode && SYSTEM_UI == packageName) {
                 performGlobalAction(GLOBAL_ACTION_BACK)
                 return
             }
@@ -42,7 +69,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             val shouldEnforce = repo.focusState == de.brittytino.android.launcher.data.FocusModeRepository.FocusState.ACTIVE ||
                                 repo.focusState == de.brittytino.android.launcher.data.FocusModeRepository.FocusState.UNLOCK_PENDING
 
-            if (shouldEnforce && !repo.isAppAllowed(packageName)) {
+            if (shouldEnforce && !repo.isAppAllowed(packageName) && !isEssential(packageName)) {
                 // Focus Mode Violation!
                 val intent = Intent(this, de.brittytino.android.launcher.ui.focus.FocusModeOverlayActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION
@@ -56,6 +83,23 @@ class LauncherAccessibilityService : AccessibilityService() {
         private const val ACTION_REQUEST_ENABLE = "ACTION_REQUEST_ENABLE"
         const val ACTION_LOCK_SCREEN = "ACTION_LOCK_SCREEN"
         const val ACTION_RECENT_APPS = "ACTION_RECENT_APPS"
+        private const val SYSTEM_UI = "com.android.systemui"
+        private val CALL_PACKAGES = setOf(
+            "com.android.phone",
+            "com.android.server.telecom",
+            "com.android.incallui",
+            "com.google.android.incallui",
+            "com.samsung.android.incallui"
+        )
+
+        private var instance: LauncherAccessibilityService? = null
+        private var foregroundPackage: String? = null
+
+        /** Interrupts the visit of [packageName], unless the user has already left the app. */
+        fun onVisitTimeUp(packageName: String, minutes: Int) {
+            if (foregroundPackage != packageName) return
+            instance?.let { it.startActivity(TimeUpActivity.createIntent(it, packageName, minutes)) }
+        }
 
         private fun invoke(context: Context, action: String, failureMessageRes: Int) {
             try {

@@ -15,6 +15,7 @@ import de.brittytino.android.launcher.preferences.serialization.SetWidgetSeriali
 import de.brittytino.android.launcher.preferences.theme.Background;
 import de.brittytino.android.launcher.preferences.theme.ColorTheme;
 import de.brittytino.android.launcher.preferences.theme.Font;
+import de.brittytino.android.launcher.preferences.theme.SceneMotion;
 import eu.jonahbauer.android.preference.annotations.Preference;
 import eu.jonahbauer.android.preference.annotations.PreferenceGroup;
 import eu.jonahbauer.android.preference.annotations.Preferences;
@@ -93,6 +94,15 @@ import eu.jonahbauer.android.preference.annotations.Preferences;
                 }),
                 @PreferenceGroup(name = "leetcode", prefix = "settings_leetcode_", suffix = "_key", value = {
                         @Preference(name = "enabled", type = boolean.class, defaultValue = "false"),
+                }),
+                @PreferenceGroup(name = "scene", prefix = "settings_scene_", suffix = "_key", value = {
+                        @Preference(name = "enabled", type = boolean.class, defaultValue = "true"),
+                        @Preference(name = "backdrop", type = boolean.class, defaultValue = "true"),
+                        @Preference(name = "motion", type = SceneMotion.class, defaultValue = "SETTLE"),
+                }),
+                @PreferenceGroup(name = "mindful", prefix = "settings_mindful_", suffix = "_key", value = {
+                        @Preference(name = "escalating_delay", type = boolean.class, defaultValue = "true"),
+                        @Preference(name = "visit_timer", type = boolean.class, defaultValue = "true"),
                 }),
         })
 public final class LauncherPreferences$Config {}

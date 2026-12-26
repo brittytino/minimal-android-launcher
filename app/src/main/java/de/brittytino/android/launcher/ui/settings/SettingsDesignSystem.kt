@@ -27,6 +27,62 @@ import androidx.compose.ui.platform.LocalView
 import android.app.Activity
 import androidx.core.view.WindowCompat
 
+/** Default theme. Keep in sync with colorThemeDefault in styles.xml. */
+private val InkColors = darkColorScheme(
+    primary = Color(0xFF7DF0D0),
+    onPrimary = Color(0xFF03231B),
+    primaryContainer = Color(0xFF16453A),
+    onPrimaryContainer = Color(0xFFB9FBE8),
+    secondary = Color(0xFF93A7C4),
+    onSecondary = Color(0xFF0C1420),
+    secondaryContainer = Color(0xFF1D2637),
+    onSecondaryContainer = Color(0xFFD5DFF0),
+    // everything that was earned glows in the tertiary color
+    tertiary = Color(0xFFFFB664),
+    onTertiary = Color(0xFF2E1800),
+    background = Color(0xFF080B12),
+    onBackground = Color(0xFFEEF2F8),
+    surface = Color(0xFF11161F),
+    onSurface = Color(0xFFEEF2F8),
+    surfaceVariant = Color(0xFF1A212E),
+    onSurfaceVariant = Color(0xFFA9B4C6),
+    surfaceContainerHigh = Color(0xFF1A212E),
+    outline = Color(0xFF465268),
+    outlineVariant = Color(0xFF29323F),
+    error = Color(0xFFFF7A85),
+    onError = Color(0xFF3A0309)
+)
+
+/** Pure black for OLED screens. */
+private val BlackColors = InkColors.copy(
+    background = Color.Black,
+    surface = Color(0xFF0C0F14)
+)
+
+private val LightColors = lightColorScheme(
+    primary = Color(0xFF00705A),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFBDF3E3),
+    onPrimaryContainer = Color(0xFF002019),
+    secondary = Color(0xFF4C5D78),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFDDE5F2),
+    onSecondaryContainer = Color(0xFF0C1420),
+    tertiary = Color(0xFFA85800),
+    onTertiary = Color.White,
+    background = Color(0xFFF2F5F9),
+    onBackground = Color(0xFF10151E),
+    surface = Color.White,
+    onSurface = Color(0xFF10151E),
+    surfaceVariant = Color(0xFFE4EAF2),
+    onSurfaceVariant = Color(0xFF4A5568),
+    surfaceContainerHigh = Color(0xFFE4EAF2),
+    outline = Color(0xFF8592A6),
+    outlineVariant = Color(0xFFCBD4E0),
+    error = Color(0xFFB3202E),
+    onError = Color.White
+)
+
 @Composable
 fun SettingsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -40,30 +96,10 @@ fun SettingsTheme(
         else -> darkTheme
     }
 
-    val colorScheme = if (effectiveDarkTheme) {
-        darkColorScheme(
-            primary = Color(0xFFBB86FC),
-            secondary = Color(0xFF03DAC6),
-            background = Color(0xFF121212),
-            surface = Color(0xFF1E1E1E),
-            onPrimary = Color.Black,
-            onSecondary = Color.Black,
-            onBackground = Color.White,
-            onSurface = Color.White,
-            error = Color(0xFFCF6679)
-        )
-    } else {
-        lightColorScheme(
-            primary = Color(0xFF6200EE),
-            secondary = Color(0xFF03DAC6),
-            background = Color(0xFFF0F0F0),
-            surface = Color(0xFFFFFFFF),
-            onPrimary = Color.White,
-            onSecondary = Color.Black,
-            onBackground = Color.Black,
-            onSurface = Color.Black,
-            error = Color(0xFFB00020)
-        )
+    val colorScheme = when {
+        !effectiveDarkTheme -> LightColors
+        themePreference == ColorTheme.DARK -> BlackColors
+        else -> InkColors
     }
 
     val view = LocalView.current
@@ -78,6 +114,21 @@ fun SettingsTheme(
         }
     }
 
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = launcherTypography(),
+        content = content
+    )
+}
+
+/** Always dark, for content which floats on top of the scene or the wallpaper. */
+@Composable
+fun SceneTheme(content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = InkColors, typography = launcherTypography(), content = content)
+}
+
+@Composable
+private fun launcherTypography(): Typography {
     // Map selected launcher font to a Compose FontFamily so Compose UI reflects the chosen font
     val selected = LauncherPreferences.theme().font()
     val fontFamily = when (selected) {
@@ -90,18 +141,22 @@ fun SettingsTheme(
 
     // Build a typography that uses the selected family for main text styles
     val baseTypo = Typography()
-    val typography = baseTypo.copy(
+    return baseTypo.copy(
+        displayLarge = baseTypo.displayLarge.copy(fontFamily = fontFamily),
+        displayMedium = baseTypo.displayMedium.copy(fontFamily = fontFamily),
+        displaySmall = baseTypo.displaySmall.copy(fontFamily = fontFamily),
+        headlineLarge = baseTypo.headlineLarge.copy(fontFamily = fontFamily),
+        headlineMedium = baseTypo.headlineMedium.copy(fontFamily = fontFamily),
+        headlineSmall = baseTypo.headlineSmall.copy(fontFamily = fontFamily),
         titleLarge = baseTypo.titleLarge.copy(fontFamily = fontFamily),
         titleMedium = baseTypo.titleMedium.copy(fontFamily = fontFamily),
+        titleSmall = baseTypo.titleSmall.copy(fontFamily = fontFamily),
         bodyLarge = baseTypo.bodyLarge.copy(fontFamily = fontFamily),
         bodyMedium = baseTypo.bodyMedium.copy(fontFamily = fontFamily),
-        labelLarge = baseTypo.labelLarge.copy(fontFamily = fontFamily)
-    )
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = typography,
-        content = content
+        bodySmall = baseTypo.bodySmall.copy(fontFamily = fontFamily),
+        labelLarge = baseTypo.labelLarge.copy(fontFamily = fontFamily),
+        labelMedium = baseTypo.labelMedium.copy(fontFamily = fontFamily),
+        labelSmall = baseTypo.labelSmall.copy(fontFamily = fontFamily)
     )
 }
 
@@ -162,19 +217,19 @@ fun SettingsItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, tint = Color.Gray)
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(16.dp))
         }
         Column(Modifier.weight(1f)) {
             Text(title, fontWeight = FontWeight.SemiBold, color = textColor)
             if (subtitle != null) {
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (action != null) {
             action()
         } else if (onClick != null) {
-            Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null, tint = Color.Gray)
+            Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -192,5 +247,5 @@ fun SettingsToggle(
 
 @Composable
 fun IconArrow() {
-    Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null, tint = Color.Gray)
+    Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
 }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- translucent surfaces which float on top of the wallpaper -->
+    <attr name="panelColor" format="color" />
+    <attr name="panelOutlineColor" format="color" />
+</resources>

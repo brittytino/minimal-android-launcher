@@ -108,6 +108,7 @@ class ListFragmentApps : Fragment(), UIObject {
                     }
                 }
             adapter = appsRecyclerAdapter
+            WheelEffect.attachTo(this)
             if (LauncherPreferences.functionality().searchAutoCloseKeyboard()) {
                 addOnScrollListener(object : RecyclerView.OnScrollListener() {
                     var totalDy: Int = 0
@@ -167,6 +168,11 @@ class ListFragmentApps : Fragment(), UIObject {
                 return false
             }
         })
+
+        listActivity.intent.getStringExtra(AbstractListActivity.KEY_QUERY)?.let {
+            listActivity.intent.removeExtra(AbstractListActivity.KEY_QUERY)
+            binding.listAppsSearchview.setQuery(it, false)
+        }
 
         binding.listAppsCheckBoxFavorites.setOnClickListener {
             listActivity.favoritesVisibility =

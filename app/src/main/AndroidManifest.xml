@@ -65,6 +65,23 @@
             android:excludeFromRecents="true"
             android:noHistory="true" />
         <activity
+            android:name=".mindful.TimeUpActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:theme="@style/launcherBaseTheme" />
+        <activity
+            android:name=".ui.hub.CommandCenterActivity"
+            android:exported="false"
+            android:label="@string/command_center"
+            android:theme="@style/launcherBaseTheme" />
+
+        <receiver
+            android:name=".mindful.VisitTimerReceiver"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.HomeActivity"
             android:clearTaskOnLaunch="true"
             android:configChanges="orientation|screenSize"

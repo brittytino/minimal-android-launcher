@@ -20,9 +20,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.brittytino.android.launcher.data.FocusModeRepository
+import de.brittytino.android.launcher.mindful.rememberBreath
+import de.brittytino.android.launcher.ui.scene3d.Core3D
+import de.brittytino.android.launcher.ui.scene3d.CoreModel
 import de.brittytino.android.launcher.viewmodel.FocusModeViewModel
 import de.brittytino.android.launcher.ui.settings.SettingsTheme
 
@@ -73,8 +75,8 @@ fun FocusOverlayScreen(
     onUnlockSuccess: () -> Unit,
     onCancel: () -> Unit // Used if user cancels UNLOCK_PENDING
 ) {
-    val focusState by viewModel.focusState.collectAsState()
-    val unlockPhrase by viewModel.unlockPhrase.collectAsState()
+    val focusState by viewModel.focusState.collectAsStateWithLifecycle()
+    val unlockPhrase by viewModel.unlockPhrase.collectAsStateWithLifecycle()
     
     // Auto-finish if inactive
     LaunchedEffect(focusState.state) {
@@ -92,7 +94,10 @@ fun FocusOverlayScreen(
     ) {
         when (focusState.state) {
             FocusModeRepository.FocusState.ACTIVE -> {
+                val planned = focusState.plannedMinutes * 60_000L
                 FocusActiveScreen(
+                    progress = if (planned > 0) focusState.focusedMillis / planned.toFloat() else 1f,
+                    onHome = onCancel,
                     onUnlockRequest = { viewModel.requestUnlock() }
                 )
             }
@@ -114,21 +119,20 @@ fun FocusOverlayScreen(
 }
 
 @Composable
-fun FocusActiveScreen(onUnlockRequest: () -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(
-            // Use a built-in icon or painter if available, or just Text for now to be safe
-            // Icons.Filled.Lock is material icons core usually.
-            // Let's safe-play with Text or a simple circle
-            imageVector = androidx.compose.material.icons.Icons.Default.Lock,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.size(64.dp)
+fun FocusActiveScreen(progress: Float, onUnlockRequest: () -> Unit, onHome: () -> Unit) {
+    Column(
+        modifier = Modifier.safeDrawingPadding().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Core3D(
+            CoreModel(progress = progress),
+            Modifier.weight(1f, fill = false).widthIn(max = 360.dp).aspectRatio(1f),
+            breath = rememberBreath().scale
         )
         Spacer(modifier = Modifier.height(24.dp))
         Text(
             "Focus Mode Active",
-            style = MaterialTheme.typography.displaySmall,
+            style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold
         )
@@ -138,12 +142,13 @@ fun FocusActiveScreen(onUnlockRequest: () -> Unit) {
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
         )
-        Spacer(modifier = Modifier.height(48.dp))
-        Button(
-            onClick = onUnlockRequest,
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-        ) {
-            Text("Unlock", color = MaterialTheme.colorScheme.onPrimary)
+        Spacer(modifier = Modifier.height(32.dp))
+        // Going back to work is the easy choice.
+        Button(onClick = onHome, modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth().height(56.dp)) {
+            Text("Back to home")
+        }
+        TextButton(onClick = onUnlockRequest, modifier = Modifier.height(48.dp)) {
+            Text("Unlock", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

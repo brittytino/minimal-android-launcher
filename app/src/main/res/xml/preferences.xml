@@ -10,6 +10,56 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:title="@string/settings_mindful_section"
+        app:allowDividerAbove="false">
+        <Preference
+            android:key="@string/settings_mindful_command_center_key"
+            android:title="@string/command_center"
+            android:summary="@string/settings_mindful_command_center_summary" />
+        <Preference
+            android:key="@string/settings_mindful_focus_mode_key"
+            android:title="@string/settings_mindful_focus_mode"
+            android:summary="@string/settings_mindful_focus_mode_summary" />
+        <Preference
+            android:key="@string/settings_wellbeing_delay_key"
+            android:title="@string/settings_wellbeing_delay_title"
+            android:summary="@string/settings_wellbeing_delay_summary" />
+        <SwitchPreference
+            android:key="@string/settings_mindful_escalating_delay_key"
+            android:title="@string/settings_mindful_escalating_delay"
+            android:summary="@string/settings_mindful_escalating_delay_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="@string/settings_mindful_visit_timer_key"
+            android:title="@string/settings_mindful_visit_timer"
+            android:summary="@string/settings_mindful_visit_timer_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/settings_scene_section"
+        app:allowDividerAbove="false">
+        <SwitchPreference
+            android:key="@string/settings_scene_enabled_key"
+            android:title="@string/settings_scene_enabled"
+            android:summary="@string/settings_scene_enabled_summary"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="@string/settings_scene_backdrop_key"
+            android:title="@string/settings_scene_backdrop"
+            android:summary="@string/settings_scene_backdrop_summary"
+            android:dependency="@string/settings_scene_enabled_key"
+            android:defaultValue="true" />
+        <DropDownPreference
+            android:key="@string/settings_scene_motion_key"
+            android:title="@string/settings_scene_motion"
+            android:entries="@array/settings_scene_motion_items"
+            android:entryValues="@array/settings_scene_motion_values"
+            android:defaultValue="SETTLE"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/action_developer_panel"
         app:allowDividerAbove="false">
         <SwitchPreference
@@ -26,11 +76,6 @@
             android:hint="e.g. tinobritty"
             android:dependency="@string/settings_leetcode_enabled_key"
             app:useSimpleSummaryProvider="true" />
-        
-        <Preference
-            android:key="pref_focus_mode"
-            android:title="Focus Mode"
-            android:summary="Strict distraction-free mode to block apps" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -168,11 +213,6 @@
     <PreferenceCategory
         android:title="@string/settings_launcher_section_apps"
         app:allowDividerAbove="false">
-
-        <Preference
-            android:key="@string/settings_wellbeing_delay_key"
-            android:title="@string/settings_wellbeing_delay_title"
-            android:summary="@string/settings_wellbeing_delay_summary"/>
 
         <Preference
             android:key="@string/settings_apps_hidden_key"

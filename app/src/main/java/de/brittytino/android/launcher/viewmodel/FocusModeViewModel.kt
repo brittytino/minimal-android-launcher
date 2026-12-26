@@ -3,19 +3,22 @@ package de.brittytino.android.launcher.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import de.brittytino.android.launcher.apps.AbstractDetailedAppInfo
 import de.brittytino.android.launcher.data.FocusModeRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.security.SecureRandom
-import android.os.CountDownTimer
 
 class FocusModeViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository = FocusModeRepository(application)
+    private val controller = (application as de.brittytino.android.launcher.Application).focusController
+    private val repository = controller.repository
     private val _appList = (application as de.brittytino.android.launcher.Application).apps 
     val appList: LiveData<List<AbstractDetailedAppInfo>> = _appList
 
@@ -27,63 +30,57 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
         isQuietMode = repository.isQuietMode,
         customPassword = repository.customPassword,
         pauseTimeRemaining = repository.pauseTimeRemaining,
-        lastPauseTimestamp = repository.lastPauseTimestamp
+        lastPauseTimestamp = repository.lastPauseTimestamp,
+        plannedMinutes = repository.preferredMinutes
     ))
     val focusState: StateFlow<FocusStateModel> = _focusState.asStateFlow()
 
     private val _unlockPhrase = MutableStateFlow(repository.currentSessionPhrase ?: generateRandomPhrase())
     val unlockPhrase: StateFlow<String> = _unlockPhrase.asStateFlow()
 
-    private var activePauseTimer: CountDownTimer? = null
-
     init {
-        // Reload state on init to ensure we are in sync with repository/UI
-        refreshState()
-        checkPauseExpiration()
-    }
-
-    private fun checkPauseExpiration() {
-        if (repository.focusState == FocusModeRepository.FocusState.PAUSED) {
-            val elapsed = System.currentTimeMillis() - repository.lastPauseTimestamp
-            // stored pauseTimeRemaining is the balance available at start of this pause session
-            if (elapsed >= repository.pauseTimeRemaining) {
-                 repository.pauseTimeRemaining = 0
-                 // Auto-resume if time expired
-                 resumeFocus() 
-            } else {
-                 val remaining = repository.pauseTimeRemaining - elapsed
-                 startPauseTimer(remaining)
-            }
+        viewModelScope.launch {
+            // The controller owns the timing, this only keeps the countdown on screen up to date.
+            // Nothing runs while nobody is looking.
+            _focusState.subscriptionCount.map { it > 0 }.distinctUntilChanged()
+                .collectLatest { observed ->
+                    while (observed) {
+                        controller.tick()
+                        refreshState()
+                        delay(TICK_INTERVAL_MS)
+                    }
+                }
         }
     }
 
-    private fun startPauseTimer(duration: Long) {
-        activePauseTimer?.cancel()
-        activePauseTimer = object : CountDownTimer(duration, 1000) {
-            override fun onTick(millisUntilFinished: Long) {
-                 // Update memory state only to avoid IO thrashing
-                 _focusState.value = _focusState.value.copy(pauseTimeRemaining = millisUntilFinished)
-            }
-            override fun onFinish() {
-                resumeFocus()
-            }
-        }.start()
-    }
-
     private fun refreshState() {
-         _focusState.value = FocusStateModel(
-            isActive = repository.focusState != FocusModeRepository.FocusState.INACTIVE,
-            state = repository.focusState,
+        val state = repository.focusState
+        _focusState.value = FocusStateModel(
+            isActive = state != FocusModeRepository.FocusState.INACTIVE,
+            state = state,
             focusApps = repository.focusApps,
             lockType = repository.lockType,
             isQuietMode = repository.isQuietMode,
             customPassword = repository.customPassword,
-            pauseTimeRemaining = repository.pauseTimeRemaining,
-            lastPauseTimestamp = repository.lastPauseTimestamp
+            pauseTimeRemaining = controller.pauseRemainingMillis(),
+            lastPauseTimestamp = repository.lastPauseTimestamp,
+            plannedMinutes = if (state == FocusModeRepository.FocusState.INACTIVE) {
+                repository.preferredMinutes
+            } else {
+                repository.sessionPlannedMinutes
+            },
+            focusedMillis = controller.focusedMillis(),
+            remainingMillis = controller.remainingMillis()
         )
-        if (repository.focusState != FocusModeRepository.FocusState.INACTIVE) {
+        if (state != FocusModeRepository.FocusState.INACTIVE) {
             _unlockPhrase.value = repository.currentSessionPhrase ?: ""
         }
+    }
+
+    /** @param minutes duration of the next session, 0 for an open-ended session */
+    fun setPlannedMinutes(minutes: Int) {
+        repository.preferredMinutes = minutes
+        refreshState()
     }
 
     fun updateFocusApps(packageName: String, isSelected: Boolean) {
@@ -117,85 +114,38 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
 
         val phrase = generateRandomPhrase()
         repository.currentSessionPhrase = phrase
-        _unlockPhrase.value = phrase
-        
-        repository.pauseTimeRemaining = 120000L // Reset to 2 minutes
-        
-        // Reset pause timestamp so new session isn't blocked by previous session's cooldown
-        repository.lastPauseTimestamp = 0
-        
-        repository.focusState = FocusModeRepository.FocusState.ACTIVE
+        controller.start(repository.preferredMinutes)
         refreshState()
         return null
     }
 
-    // Renamed because it's now internal logic after confirmation
-    fun attemptStartFocus(): Boolean {
-         return confirmStartFocus() == null
-    }
-    
     // Returns remaining cooldown in millis, or 0 if allowed
-    fun getPauseCooldownCallback(): Long {
-        val now = System.currentTimeMillis()
-        val elapsed = now - repository.lastPauseTimestamp
-        val cooldown = 15 * 60 * 1000L // 15 minutes
-        return if (elapsed < cooldown) (cooldown - elapsed) else 0L
-    }
+    fun getPauseCooldownCallback(): Long = controller.pauseCooldownMillis()
 
     fun pauseFocus() {
-        if (repository.focusState == FocusModeRepository.FocusState.ACTIVE) {
-            val cooldown = getPauseCooldownCallback()
-            if (cooldown <= 0) {
-                 repository.lastPauseTimestamp = System.currentTimeMillis()
-                 repository.focusState = FocusModeRepository.FocusState.PAUSED
-                 repository.pauseTimeRemaining = 120000L // Fresh 2m? 
-                 // Req: "start a non-extendable 2-minute timer".
-                 // "Do not allow the pause timer to be reset or extended."
-                 // This implies 2 minutes fixed.
-                 
-                 startPauseTimer(repository.pauseTimeRemaining)
-                 refreshState()
-            }
-        }
+        controller.pause()
+        refreshState()
     }
 
     fun resumeFocus() {
-        if (repository.focusState == FocusModeRepository.FocusState.PAUSED) {
-            activePauseTimer?.cancel()
-            val elapsed = System.currentTimeMillis() - repository.lastPauseTimestamp
-            val remaining = repository.pauseTimeRemaining - elapsed
-            repository.pauseTimeRemaining = if (remaining < 0) 0 else remaining
-
-            repository.focusState = FocusModeRepository.FocusState.ACTIVE
-            refreshState()
-        }
+        controller.resume()
+        refreshState()
     }
 
     fun stopFocus() {
-        activePauseTimer?.cancel()
-        repository.focusState = FocusModeRepository.FocusState.INACTIVE
+        controller.stop()
         repository.currentSessionPhrase = null
         refreshState()
     }
 
     fun requestUnlock() {
-        // Store previous state (ACTIVE or PAUSED) to restore if cancelled
-        repository.previousFocusState = repository.focusState
-        repository.focusState = FocusModeRepository.FocusState.UNLOCK_PENDING
+        controller.requestUnlock()
         refreshState()
     }
 
     fun cancelUnlock() {
-        if (repository.focusState == FocusModeRepository.FocusState.UNLOCK_PENDING) {
-             // Restore previous state. Default to ACTIVE if something is wrong.
-             val prev = repository.previousFocusState
-             repository.focusState = if (prev == FocusModeRepository.FocusState.INACTIVE) FocusModeRepository.FocusState.ACTIVE else prev
-             refreshState()
-        }
-    }
-
-    fun regeneratePhrase() {
-        _unlockPhrase.value = generateRandomPhrase()
+        controller.cancelUnlock()
+        refreshState()
     }
 
     private fun generateRandomPhrase(): String {
@@ -214,7 +164,16 @@ class FocusModeViewModel(application: Application) : AndroidViewModel(applicatio
         val isQuietMode: Boolean,
         val customPassword: String?,
         val pauseTimeRemaining: Long,
-        val lastPauseTimestamp: Long
+        val lastPauseTimestamp: Long,
+        /** 0 if the session is open-ended */
+        val plannedMinutes: Int = 0,
+        val focusedMillis: Long = 0,
+        /** null if there is no session or it is open-ended */
+        val remainingMillis: Long? = null
     )
+
+    private companion object {
+        const val TICK_INTERVAL_MS = 500L
+    }
 }
 

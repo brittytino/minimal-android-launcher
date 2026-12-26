@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="finnmglasTheme_background_color">#252827</color>
-    <color name="finnmglasTheme_accent_color">#5555ff</color>
-    <color name="finnmglasTheme_text_color">#fff</color>
+    <color name="finnmglasTheme_background_color">#080B12</color>
+    <color name="finnmglasTheme_accent_color">#7DF0D0</color>
+    <color name="finnmglasTheme_text_color">#E8EDF5</color>
 
     <color name="darkTheme_background_color">#000</color>
     <color name="darkTheme_accent_color">#444</color>
@@ -11,5 +11,13 @@
     <color name="lightTheme_background_color">#fff</color>
     <color name="lightTheme_accent_color">#9999ff</color>
     <color name="lightTheme_text_color">#000</color>
+
+    <!-- home screen during a focus session -->
+    <color name="focus_background_dark">#05070B</color>
+    <color name="focus_text_dark">#E8EDF5</color>
+    <color name="focus_accent_dark">#7DF0D0</color>
+    <color name="focus_background_light">#F6F8FA</color>
+    <color name="focus_text_light">#10151D</color>
+    <color name="focus_accent_light">#00695A</color>
 </resources>
 

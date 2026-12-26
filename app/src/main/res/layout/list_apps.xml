@@ -12,38 +12,34 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginRight="16dp"
         android:layout_weight="1"
         android:fadeScrollbars="false"
         app:fastScrollEnabled="true"
         app:fastScrollHorizontalThumbDrawable="@drawable/fast_scroll_thumb_drawable"
         app:fastScrollHorizontalTrackDrawable="@drawable/fast_scroll_track_drawable"
         app:fastScrollVerticalThumbDrawable="@drawable/fast_scroll_thumb_drawable"
-        app:fastScrollVerticalTrackDrawable="@drawable/fast_scroll_track_drawable" >
+        app:fastScrollVerticalTrackDrawable="@drawable/fast_scroll_track_drawable" />
 
-
-        <!--
-        android:scrollbars="vertical"
-        -->
-
-        <!--:fastScrollAlwaysVisible="true"-->
-
-    </androidx.recyclerview.widget.RecyclerView>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_margin="8dp"
-        >
+        android:layout_gravity="center_horizontal"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/search_pill"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal">
 
         <androidx.appcompat.widget.SearchView
             android:id="@+id/list_apps_searchview"
-            android:layout_width="fill_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            app:queryBackground="@null"
             android:iconifiedByDefault="false"
             app:iconifiedByDefault="false"
             app:queryHint="@string/list_apps_search_hint"
@@ -54,8 +50,8 @@
             android:id="@+id/list_apps_check_box_favorites"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_weight="0"
             android:layout_marginEnd="16dp"
+            android:minWidth="48dp"
             android:contentDescription="@string/content_description_toggle_favorites"
             android:button="@drawable/checkbox_favorite" />
 

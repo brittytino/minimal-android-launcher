@@ -12,6 +12,8 @@ import de.brittytino.android.launcher.actions.openAppsList
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import de.brittytino.android.launcher.preferences.theme.ColorTheme
 import de.brittytino.android.launcher.setDefaultHomeScreen
+import de.brittytino.android.launcher.ui.focus.FocusModeActivity
+import de.brittytino.android.launcher.ui.hub.CommandCenterActivity
 import de.brittytino.android.launcher.ui.settings.delay.AppLaunchDelayActivity
 import de.brittytino.android.launcher.ui.widgets.manage.ManageWidgetPanelsActivity
 import de.brittytino.android.launcher.ui.widgets.manage.ManageWidgetsActivity
@@ -73,9 +75,16 @@ class SettingsFragmentLauncher : PreferenceFragmentCompat() {
             }
         }
 
-        findPreference<androidx.preference.Preference>("pref_focus_mode")?.apply {
+        findPreference<androidx.preference.Preference>(getString(R.string.settings_mindful_focus_mode_key))?.apply {
             setOnPreferenceClickListener {
-                startActivity(Intent(activity, de.brittytino.android.launcher.ui.focus.FocusModeActivity::class.java))
+                startActivity(Intent(activity, FocusModeActivity::class.java))
+                true
+            }
+        }
+
+        findPreference<androidx.preference.Preference>(getString(R.string.settings_mindful_command_center_key))?.apply {
+            setOnPreferenceClickListener {
+                startActivity(Intent(activity, CommandCenterActivity::class.java))
                 true
             }
         }

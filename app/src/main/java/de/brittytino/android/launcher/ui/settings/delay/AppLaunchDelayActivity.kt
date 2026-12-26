@@ -68,11 +68,17 @@ fun AppLaunchDelayScreen(viewModel: AppLaunchDelayViewModel = viewModel(), onBac
     val delays by viewModel.delays.collectAsState(initial = emptyList())
     val searchQuery by viewModel.searchQuery.collectAsState()
 
-    val filteredApps = remember(installedApps, searchQuery) {
+    // Delays apply to packages. The same package may be listed several times (work profile),
+    // pinned shortcuts don't have one.
+    val apps = remember(installedApps) {
+        installedApps.filter { it.getRawInfo() is AppInfo }
+            .distinctBy { (it.getRawInfo() as AppInfo).packageName }
+    }
+    val filteredApps = remember(apps, searchQuery) {
         if (searchQuery.isEmpty()) {
-            installedApps
+            apps
         } else {
-            installedApps.filter { it.getLabel().contains(searchQuery, ignoreCase = true) }
+            apps.filter { it.getLabel().contains(searchQuery, ignoreCase = true) }
         }
     }
 
@@ -102,7 +108,7 @@ fun AppLaunchDelayScreen(viewModel: AppLaunchDelayViewModel = viewModel(), onBac
         )
 
         LazyColumn {
-            items(filteredApps, key = { (it.getRawInfo() as? AppInfo)?.packageName ?: "" }) { appInfo ->
+            items(filteredApps, key = { (it.getRawInfo() as AppInfo).packageName }) { appInfo ->
                 val delayEntity = delays.find { it.packageName == (appInfo.getRawInfo() as? AppInfo)?.packageName }
                 AppLaunchDelayRow(
                     appInfo = appInfo,

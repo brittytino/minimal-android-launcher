@@ -219,4 +219,28 @@
         Copyright © 2018 Source Foundry Authors<br/><br/>
         Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br/><br/>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.<br/><br/>THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     ]]></string>
+
+        <!--
+          -
+          - Settings : 3D scene, focus
+          -
+          -->
+        <string name="settings_scene_enabled_key" translatable="false">scene.enabled</string>
+        <string name="settings_scene_backdrop_key" translatable="false">scene.backdrop</string>
+        <string name="settings_scene_motion_key" translatable="false">scene.motion</string>
+        <!-- values of de.brittytino.android.launcher.preferences.theme.SceneMotion -->
+        <string-array name="settings_scene_motion_values" translatable="false">
+                <item>FULL</item>
+                <item>SETTLE</item>
+                <item>OFF</item>
+        </string-array>
+        <string-array name="settings_scene_motion_items" translatable="false">
+                <item>@string/settings_scene_motion_item_full</item>
+                <item>@string/settings_scene_motion_item_settle</item>
+                <item>@string/settings_scene_motion_item_off</item>
+        </string-array>
+        <string name="settings_mindful_command_center_key" translatable="false">mindful.command_center</string>
+        <string name="settings_mindful_focus_mode_key" translatable="false">mindful.focus_mode</string>
+        <string name="settings_mindful_escalating_delay_key" translatable="false">mindful.escalating_delay</string>
+        <string name="settings_mindful_visit_timer_key" translatable="false">mindful.visit_timer</string>
 </resources>
