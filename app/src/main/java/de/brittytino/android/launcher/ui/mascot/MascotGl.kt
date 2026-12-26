@@ -109,8 +109,16 @@ internal class MascotProgram(fragmentShader: String) {
             .order(ByteOrder.nativeOrder()).asFloatBuffer()
             .put(floatArrayOf(-1f, -1f, 3f, -1f, -1f, 3f))
         triangle.position(0)
+        // Has to be copied to the GPU. OpenGL doesn't keep the buffer from being garbage collected,
+        // and nothing is visible afterwards.
+        val vertices = IntArray(1)
+        GLES20.glGenBuffers(1, vertices, 0)
+        GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, vertices[0])
+        GLES20.glBufferData(
+            GLES20.GL_ARRAY_BUFFER, 6 * Float.SIZE_BYTES, triangle, GLES20.GL_STATIC_DRAW
+        )
         GLES20.glEnableVertexAttribArray(0)
-        GLES20.glVertexAttribPointer(0, 2, GLES20.GL_FLOAT, false, 0, triangle)
+        GLES20.glVertexAttribPointer(0, 2, GLES20.GL_FLOAT, false, 0, 0)
         GLES20.glClearColor(0f, 0f, 0f, 0f)
 
         GLES20.glGenTextures(1, image, 0)
