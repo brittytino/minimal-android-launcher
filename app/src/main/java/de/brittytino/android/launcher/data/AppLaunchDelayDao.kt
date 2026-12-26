@@ -15,6 +15,15 @@ interface AppLaunchDelayDao {
     suspend fun insertOrUpdate(entity: AppLaunchDelayEntity)
 
     @Query("SELECT * FROM app_launch_delay")
+    suspend fun getAll(): List<AppLaunchDelayEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(delays: List<AppLaunchDelayEntity>)
+
+    @Query("DELETE FROM app_launch_delay")
+    suspend fun deleteAll()
+
+    @Query("SELECT * FROM app_launch_delay")
     fun getAllDelays(): Flow<List<AppLaunchDelayEntity>>
     
     @Query("DELETE FROM app_launch_delay WHERE packageName = :packageName")

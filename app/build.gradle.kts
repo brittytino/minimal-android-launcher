@@ -42,8 +42,8 @@ android {
         applicationId = "de.brittytino.android.launcher"
         minSdk = 23
         targetSdk = 36
-        versionCode = 117
-        versionName = "1.0.17"
+        versionCode = 118
+        versionName = "1.0.18"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -123,6 +123,15 @@ android {
         abortOnError = false
     }
 
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // The preferences and the application are singletons, so tests need their own process.
+        unitTests.all {
+            it.setForkEvery(1)
+            it.maxParallelForks = 2
+        }
+    }
+
     sourceSets {
         val main = getByName("main")
         main.java.srcDirs("build/generated/source/kapt/main", "build/generated/source/kaptKotlin/main")
@@ -166,6 +175,10 @@ dependencies {
     kapt(libs.jonahbauer.android.preference.annotations)
     coreLibraryDesugaring(libs.android.desugar.jdk.libs)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.test.ext.junit)
 }

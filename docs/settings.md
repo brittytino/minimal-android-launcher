@@ -8,15 +8,35 @@
 
 Tweaks and customizations can be made from within the settings page.
 The settings can be opened by binding the Settings action to a gesture (this is especially useful when configuring T_Launcher for the first time) or from the settings icon in the app drawer.[^1]
+The overview has a page for each topic. There is no save button, every change is visible at once.
 
 [^1]: i.e., the 'All Apps', 'Favorite Apps', and 'Private Space' views.
 
+## Home screen
+
+* `Behind your fox`: `My wallpaper` (default) shows the wallpaper of your phone. `Meadow`, `Sunset`, `Moonlight`, `Autumn` and `Snow` are drawn by T Launcher, only on its home screen.
+* `Change my phone's wallpaper`: opens Android's own picker. T Launcher never changes the wallpaper itself.
+* `Fox on the home screen`: with level, streak and focus time.
+* `How lively is it?`: `Never sleeps`, `Naps after a few seconds` (default) or `Sits still like a photo`.
+
+## Calm
+
+* `Focus plan`: focus time which starts by itself on the chosen days. A plan which is changed while it is running applies from the next time. Whoever ends the session early isn't sent back into it.
+* `Slower every time`: delayed apps take 2 seconds longer with every visit, up to 30 seconds. Resets at midnight.
+* `Ask how long I want to stay`: decide how long you want to stay before a delayed app opens.
+* `A good night note`: one silent notification in the evening about your day, enabled by default.
+
+## Backup
+
+* `Save a backup`: writes settings, gestures, delays and the progress of the fox to a file of your choice. The file isn't encrypted. The password of the focus mode and a running session aren't included.
+* `Restore a backup`: replaces the current settings. Also possible on the first page of the setup. Widgets of other apps have to be added again on another phone.
+* `Reset Settings`: starts from the beginning.
+
+## Goodbye
+
+Everything which is useful before uninstalling: a backup, another home screen, and returning the permission to lock the screen, without which Android refuses to uninstall the launcher.
+
 ## Appearance
-
-### Choose a wallpaper
-
-This triggers Android's mechanism to change the wallpaper using a photo app, file explorer, or native wallpaper setting app.
-T Launcher uses the system-wide wallpaper, i.e., this change also affects other launchers.
 
 ### Color Theme
 
@@ -36,9 +56,11 @@ Set the font used within the app settings. This setting does not affect the date
 
 **type:**&nbsp;`dropdown`
 
-**options:**&nbsp;`Hack`,`System default`,`Sans serif`,`Serif`,`Monospace`,`Serif monospace`
+**options:**&nbsp;`Fox (Fredoka & Nunito)`,`System default`,`Inter`,`Montserrat`,`Lato`,`Noto Sans`
 
 ### Text Shadow
+
+Keeps the text on the home screen readable on bright wallpapers. Enabled by default.
 
 **type:**&nbsp;`toggle`
 
@@ -51,7 +73,7 @@ to increase legibility.
 * `Blur` tries to blur the wallpaper. This is not possible on all devices. Some older devices don't support the operation. Also blur can be temporarily unavailable when the device is in power saving mode. In these case, `Dim` is used as a fallback.
 * `Solid` sets the background to a solid color (depending on the color theme). For the light theme only this option is available.
 
-On the home screen and widget panels, the wallpaper is always shown unmodified.
+The default is `Solid`. On widget panels, and on the home screen with `My wallpaper`, the wallpaper is always shown unmodified.
 
 **type:**&nbsp;`dropdown`
 **options:**&nbsp;`Transparent`,`Dim`,`Blur`,`Solid`
@@ -73,7 +95,7 @@ Set the home screen font for date and time. This setting does not affect the fon
 
 **type:**&nbsp;`dropdown`
 
-**options:**&nbsp;`Hack`,`System default`,`Sans serif`,`Serif`,`Monospace`,`Serif monospace`
+**options:**&nbsp;`Fox (Fredoka & Nunito)`,`System default`,`Inter`,`Montserrat`,`Lato`,`Noto Sans`
 
 ### Color
 

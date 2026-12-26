@@ -42,7 +42,7 @@ class WidgetPanelActivity : LauncherGestureActivity(), UIObject {
     override fun getTheme(): Resources.Theme {
         val mTheme = modifyTheme(super.getTheme())
         mTheme.applyStyle(R.style.backgroundWallpaper, true)
-        LauncherPreferences.clock().font().applyToTheme(mTheme)
+        LauncherPreferences.clock().font().applyToClock(mTheme)
         LauncherPreferences.theme().colorTheme().applyToTheme(
             mTheme,
             LauncherPreferences.theme().textShadow()

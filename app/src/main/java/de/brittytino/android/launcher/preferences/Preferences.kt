@@ -10,6 +10,8 @@ import de.brittytino.android.launcher.apps.AppInfo
 import de.brittytino.android.launcher.apps.DetailedAppInfo
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion1
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion100
+import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion101
+import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion102
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion2
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion3
 import de.brittytino.android.launcher.preferences.legacy.migratePreferencesFromVersion4
@@ -27,7 +29,7 @@ import de.brittytino.android.launcher.widgets.getAppWidgetHost
  * Increase when breaking changes are introduced and write an appropriate case in
  * `migratePreferencesToNewVersion`
  */
-const val PREFERENCE_VERSION = 101
+const val PREFERENCE_VERSION = 103
 const val UNKNOWN_PREFERENCE_VERSION = -1
 private const val TAG = "Launcher - Preferences"
 
@@ -70,6 +72,14 @@ fun migratePreferencesToNewVersion(context: Context) {
                 migratePreferencesFromVersion100(context)
                 Log.i(TAG, "migration of preferences  complete (100 -> ${PREFERENCE_VERSION}).")
             }
+            101 -> {
+                migratePreferencesFromVersion101()
+                Log.i(TAG, "migration of preferences  complete (101 -> ${PREFERENCE_VERSION}).")
+            }
+            102 -> {
+                migratePreferencesFromVersion102()
+                Log.i(TAG, "migration of preferences  complete (102 -> ${PREFERENCE_VERSION}).")
+            }
 
             else -> {
                 Log.w(
@@ -97,11 +107,14 @@ fun resetPreferences(context: Context) {
         setOf(
             ClockWidget(
                 generateInternalId(),
-                WidgetPosition(1, 3, 10, 4),
+                WidgetPosition(1, 1, 10, 3),
                 WidgetPanel.HOME.id
             )
         )
     )
+
+    // a ticking clock is just another thing asking for attention
+    LauncherPreferences.clock().showSeconds(false)
 
     val hidden: MutableSet<AbstractAppInfo> = mutableSetOf()
 

@@ -3,14 +3,12 @@ package de.brittytino.android.launcher.preferences.legacy
 import android.content.Context
 import de.brittytino.android.launcher.Application
 import de.brittytino.android.launcher.preferences.LauncherPreferences
-import de.brittytino.android.launcher.preferences.PREFERENCE_VERSION
 import de.brittytino.android.launcher.widgets.ClockWidget
 import de.brittytino.android.launcher.widgets.DebugInfoWidget
 import de.brittytino.android.launcher.widgets.generateInternalId
 import de.brittytino.android.launcher.widgets.updateWidget
 
 fun migratePreferencesFromVersion100(context: Context) {
-    assert(PREFERENCE_VERSION == 101)
     assert(LauncherPreferences.internal().versionCode() == 100)
 
     val widgets = LauncherPreferences.widgets().widgets() ?: setOf()
@@ -36,4 +34,5 @@ fun migratePreferencesFromVersion100(context: Context) {
         }
     }
     LauncherPreferences.internal().versionCode(101)
+    migratePreferencesFromVersion101()
 }

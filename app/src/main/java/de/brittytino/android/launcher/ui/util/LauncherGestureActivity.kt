@@ -1,7 +1,6 @@
 package de.brittytino.android.launcher.ui.util
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
@@ -9,6 +8,7 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.window.OnBackInvokedDispatcher
+import androidx.activity.ComponentActivity
 import de.brittytino.android.launcher.actions.Action
 import de.brittytino.android.launcher.actions.Gesture
 import de.brittytino.android.launcher.actions.LauncherAction
@@ -18,7 +18,7 @@ import de.brittytino.android.launcher.ui.TouchGestureDetector
 /**
  * An activity with a  [TouchGestureDetector] as well as handling of volume and back keys set up.
  */
-abstract class LauncherGestureActivity: Activity() {
+abstract class LauncherGestureActivity: ComponentActivity() {
     protected var touchGestureDetector: TouchGestureDetector? = null
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -90,6 +90,9 @@ abstract class LauncherGestureActivity: Activity() {
                 }
                 Gesture.VOLUME_DOWN(this)
             }
+
+            // e.g. the arrow keys, which move the focus on devices with a keyboard
+            else -> return super.onKeyDown(keyCode, event)
         }
         return true
     }

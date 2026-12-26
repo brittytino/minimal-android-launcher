@@ -14,8 +14,6 @@
       -
       -->
     <string name="settings_title">Réglages</string>
-    <string name="settings_tab_launcher">Launcher</string>
-    <string name="settings_tab_meta">Meta</string>
     <!--
       -
       - Settings : Apps
@@ -36,8 +34,6 @@
     <string name="settings_gesture_date">Date</string>
     <string name="settings_gesture_time">Horloge</string>
     <string name="settings_apps_choose">Choisir une application</string>
-    <string name="settings_apps_install">Installer des applications</string>
-    <string name="settings_apps_toast_store_not_found">Magasin d\'applications introuvable</string>
     <!--
       -
       - Settings : Launcher
@@ -49,27 +45,21 @@
     <string name="settings_theme_color_theme_item_default">Défaut</string>
     <string name="settings_theme_color_theme_item_dark">Sombre</string>
     <string name="settings_theme_color_theme_item_light">Clair</string>
-    <string name="settings_theme_wallpaper">Choisir un fond d\'écran</string>
     <string name="settings_launcher_section_display">Écran</string>
     <string name="settings_display_screen_timeout_disabled">Garder l\'écran allumé</string>
-    <string name="settings_launcher_section_functionality">Fonctions</string>
     <string name="settings_enabled_gestures_double_swipe">Actions de double balayage</string>
     <string name="settings_functionality_auto_launch">Lancer apps par recherche</string>
     <string name="settings_functionality_auto_keyboard">Ouvrir le clavier automatiquement pour la recherche</string>
-    <string name="settings_launcher_sensitivity">Sensibilité</string>
     <!--
       -
       - Settings : Meta
       -
       -->
     <string name="settings_general_choose_home_screen">Choisir T Launcher comme application d\'écran d\'accueil par défaut</string>
-    <string name="settings_meta_cant_select_launcher">Informations sur l\'application</string>
     <string name="settings_meta_show_tutorial">Regarder le tutoriel</string>
     <string name="settings_meta_reset">Réinitialiser</string>
     <string name="settings_meta_reset_confirm">Vous allez réinitialiser tous vos paramètres. Souhaitez-vous poursuivre ?</string>
     <string name="settings_meta_report_bug">Signaler une erreur</string>
-    <string name="settings_meta_discord">Rejoins-nous sur Discord !</string>
-    <string name="settings_meta_contact">Contacter le développeur</string>
     <string name="settings_meta_fork_contact">Contact the developer of the fork (malheureusement, il ne parle pas français)</string>
     <string name="settings_meta_privacy">Déclaration de confidentialité</string>
     <!--
@@ -78,9 +68,7 @@
       -
       -->
     <string name="list_title_view">Toutes les Applications</string>
-    <string name="activity_select_action_title">Choisir App</string>
     <string name="list_tab_app">Applications</string>
-    <string name="list_tab_other">Autre</string>
     <string name="list_app_delete">Désinstaller</string>
     <string name="list_app_info">Informations</string>
     <string name="list_apps_search_hint">Chercher des applications</string>
@@ -102,16 +90,10 @@
     <string name="tutorial_concept_text">Launcher vous offre un environnement minimaliste, efficace et sans distraction.\n\nIl ne vous coûte rien, ne contient aucune publicité, ne recueille pas de données personnelles.</string>
     <string name="tutorial_concept_text_2">L\'application est open-source (sous licence MIT) et disponible sur GitHub !\n\nN\'hésitez pas à y faire un tour !</string>
     <string name="tutorial_usage_title">Utilisation</string>
-    <string name="tutorial_usage_text">Sur votre écran d\'accueil vous ne trouverez rien d\'autre que la date et l\'heure : rien qui pourrait vous distraire.</string>
-    <string name="tutorial_usage_text_2">Vous pouvez ouvrir des applications en effectuant des mouvelents latéraux sur l\'écran ou en appuyant sur les touches de volume. Vous pourrez en définir le comportement dans le panneau suivant.</string>
-    <string name="tutorial_setup_title">Configuration</string>
-    <string name="tutorial_setup_text">Voici quelques paramètres par défaut. Vous pouvez les changer dès à présent :</string>
-    <string name="tutorial_setup_text_2">Vous pourrez bien sûr tout reconfigurer plus tard.</string>
     <string name="tutorial_finish_title">C\'est parti !</string>
     <string name="tutorial_finish_text">Vous êtes prêt à démarrer ! \n \nJ\'espère que cette application vous sera précieuse ! \n \n- Finn M Glas \n(le développeur originel) et Josia (le développeur de la branche T Launcher)</string>
     <string name="tutorial_finish_button">Démarrer</string>
     <string name="settings">Réglages</string>
-    <string name="ic_menu_alt">Plus d\'options</string>
     <string name="settings_gesture_right_top_edge">Droite (en haut de l\'écran)</string>
     <string name="settings_enabled_gestures_edge_swipe">Actions associées aux mouvements sur les bords de l\'écran</string>
     <string name="settings_gesture_right_bottom_edge">Droite (en bas de l\'écran)</string>
@@ -125,8 +107,6 @@
     <string name="settings_clock_flip_date_time">Échanger la date et l\'heure</string>
     <string name="settings_clock_date_visible">Afficher la date</string>
     <string name="settings_clock_localized">Utiliser le format de date local</string>
-    <string name="settings_launcher_section_apps">Applis</string>
-    <string name="settings_theme_background">Fond d\'écran (liste d\'applications et réglages)</string>
     <string name="settings_theme_font">Police</string>
     <string name="settings_theme_monochrome_icons">Icônes d\'applications monochromes</string>
     <string name="settings_clock_show_seconds">Afficher les secondes</string>
@@ -149,7 +129,6 @@
     <string name="alert_requires_android_m">Cette fonctionnalité requiert Android 6.0 ou plus récent.</string>
     <string name="alert_lock_screen_failed">Erreur : le verrouillage de l\'écran a échoué. (Si vous venez de mettre l\'application à jour, essayez de désactiver/re-activer le service d\'accessibilité dans les paramètres du téléphone)</string>
     <string name="toast_accessibility_service_not_enabled">Le service d\'accessibilité d\'T Launcher n\'est pas activé. Activez le dans le paramètres, s\'il vous plaît</string>
-    <string name="accessibility_service_name">T Launcher - écran de verrouillage</string>
     <string name="accessibility_service_description">Configurer T Launcher comme un service d’accessibilité lui permet de verrouiller l’écran. Notez que cette permission excessive est requise. Vous ne devriez jamais donner de permissions à la légère à n\'importe quelle application. T Launcher n\'utilisera le service d’accessibilité que pour verrouiller l’écran. Vous pouvez vérifier le code source pour vous en assurer. Notez aussi que le verrouillage d’écran peut être effectué en donnant à T Launcher les droits d\'administrations de l\'appareil. Néanmoins cette méthode ne fonctionne pas avec le déverrouillage par empreinte ou reconnaissance faciale.</string>
     <string name="dialog_select_color_red">Rouge</string>
     <string name="dialog_select_color_alpha">Alpha</string>
@@ -199,15 +178,12 @@
     <string name="settings_meta_join_chat">Rejoindre le chat d\'T Launcher</string>
     <string name="list_other_lock_screen">Verrouiller l\'écran</string>
     <string name="settings_theme_font_item_system_default">Défaut du systeme</string>
-    <string name="settings_theme_font_item_sans_serif">Sans serif</string>
     <string name="settings_theme_font_item_serif">Serif</string>
     <string name="settings_theme_font_item_monospace">Monospace</string>
-    <string name="settings_theme_font_item_serif_monospace">Serif monospace</string>
     <string name="settings_list_layout">Format de la liste d\'applications</string>
     <string name="settings_list_layout_item_default">Défaut</string>
     <string name="settings_list_layout_item_text">Texte</string>
     <string name="settings_list_layout_item_grid">Grille</string>
-    <string name="list_app_rename">Renommer</string>
     <string name="settings_theme_background_item_transparent">Transparent</string>
     <string name="settings_theme_background_item_dim">Atténuer</string>
     <string name="settings_theme_background_item_blur">Flouter</string>
@@ -216,7 +192,6 @@
     <string name="screen_lock_method_use_accessibility">Utiliser le service d’accessibilité</string>
     <string name="settings_functionality_search_web">Chercher sur le web</string>
     <string name="settings_functionality_search_web_summary">Appuyer sur entrée en cherchant une application pour lancer une recherche web.</string>
-    <string name="dialog_cancel">Annuler</string>
     <string name="toast_lock_screen_not_supported">Erreur : Le verrouillage d\'écran en utilisant l\'accessibilité n\'est pas disponible sur cet appareil. Utiliser les droits d\'administration de l\'appareil à la place.</string>
     <string name="dialog_consent_accessibility_ok">Activer le service d’accessibilité</string>
     <string name="settings_gesture_description_down_left_edge">Balayer vers le bas au bord gauche de l\'écran</string>

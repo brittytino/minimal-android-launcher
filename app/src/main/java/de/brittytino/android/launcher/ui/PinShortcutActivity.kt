@@ -1,169 +1,119 @@
 package de.brittytino.android.launcher.ui
 
-import android.app.AlertDialog
-import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.LauncherApps.PinItemRequest
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
-import androidx.core.content.edit
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Swipe
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.actions.Action
 import de.brittytino.android.launcher.actions.Gesture
 import de.brittytino.android.launcher.actions.ShortcutAction
 import de.brittytino.android.launcher.apps.DetailedPinnedShortcutInfo
 import de.brittytino.android.launcher.apps.PinnedShortcutInfo
-import de.brittytino.android.launcher.databinding.ActivityPinShortcutBinding
 import de.brittytino.android.launcher.preferences.LauncherPreferences
+import de.brittytino.android.launcher.ui.components.AppIcon
+import de.brittytino.android.launcher.ui.components.FoxActivity
+import de.brittytino.android.launcher.ui.components.FoxCard
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import de.brittytino.android.launcher.ui.components.FoxRow
+import de.brittytino.android.launcher.ui.components.FoxScrollScreen
+import de.brittytino.android.launcher.ui.components.LinkRow
+import de.brittytino.android.launcher.ui.components.QuietButton
+import de.brittytino.android.launcher.ui.components.RowDivider
+import de.brittytino.android.launcher.ui.components.SwitchRow
+import de.brittytino.android.launcher.ui.settings.GESTURE_GROUPS
+import de.brittytino.android.launcher.ui.settings.TactileButton
 
-class PinShortcutActivity : UIObjectActivity() {
-    private lateinit var binding: ActivityPinShortcutBinding
-
-    private var isBound = false
-    private var request: PinItemRequest? = null
-
-    // an idempotent wrapper around PinItemRequest#accept()
-    private fun acceptRequest() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            return
-        }
-        synchronized(this@PinShortcutActivity) {
-            if (!isBound && request?.isValid == true) {
-                if(request?.accept() == true) {
-                    isBound = true
-                }
-            }
-        }
-    }
-
-
+/** An app wants to add a shortcut. Nothing is stored before the user agrees. */
+class PinShortcutActivity : FoxActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
             finish()
             return
         }
-
-        binding = ActivityPinShortcutBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        val launcherApps = getSystemService(LAUNCHER_APPS_SERVICE) as LauncherApps
-
-        val request = launcherApps.getPinItemRequest(intent)
-        this.request = request
-        if (request == null) {
-            finish()
-            return
-        }
-
-        if (request.requestType == PinItemRequest.REQUEST_TYPE_APPWIDGET) {
-            // TODO handle app widgets
-            Log.w("Launcher", "widgets currently unsupported")
-            request.getAppWidgetProviderInfo(this)
-            finish()
-            return
-        }
-
-        if (request.requestType != PinItemRequest.REQUEST_TYPE_SHORTCUT) {
+        val request = (getSystemService(LAUNCHER_APPS_SERVICE) as LauncherApps).getPinItemRequest(intent)
+        val shortcut = request?.takeIf { it.requestType == PinItemRequest.REQUEST_TYPE_SHORTCUT }?.shortcutInfo
+        if (shortcut == null) {
             Log.w("Launcher", "unsupported request")
             finish()
             return
         }
-
-        val detailedPinnedShortcutInfo = DetailedPinnedShortcutInfo(this, request.shortcutInfo!!)
-
-        binding.pinShortcutLabel.text = request.shortcutInfo!!.shortLabel ?: "?"
-        binding.pinShortcutLabel.setCompoundDrawables(
-            detailedPinnedShortcutInfo.getIcon(this).also {
-                val size = (40 * resources.displayMetrics.density).toInt()
-                it.setBounds(0,0, size, size)
-            }, null, null, null)
-
-        binding.pinShortcutButtonBind.setOnClickListener {
-            AlertDialog.Builder(this, R.style.AlertDialogCustom)
-                .setTitle(getString(R.string.pin_shortcut_button_bind))
-                .setView(R.layout.dialog_select_gesture)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create().also { it.show() }.let { dialog ->
-                    val viewManager = LinearLayoutManager(dialog.context)
-                    val viewAdapter = GestureRecyclerAdapter (dialog.context) { gesture ->
-                        acceptRequest()
-                        LauncherPreferences.getSharedPreferences().edit {
-                            ShortcutAction(PinnedShortcutInfo(request.shortcutInfo!!)).bindToGesture(
-                                this,
-                                gesture.id
-                            )
-                        }
-                        dialog.dismiss()
-                    }
-                    dialog.findViewById<RecyclerView>(R.id.dialog_select_gesture_recycler).apply {
-                        setHasFixedSize(true)
-                        layoutManager = viewManager
-                        adapter = viewAdapter
-                    }
-                }
-        }
-
-        binding.pinShortcutClose.setOnClickListener { finish() }
-        binding.pinShortcutButtonOk.setOnClickListener { finish() }
-    }
-
-    override fun onDestroy() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            if (binding.pinShortcutSwitchVisible.isChecked) {
-                acceptRequest()
-                request?.shortcutInfo?.let {
-                    Log.e("Launcher", "add to list")
-                    val set = LauncherPreferences.apps().pinnedShortcuts() ?: mutableSetOf()
-                    set.add(PinnedShortcutInfo(it))
-                    LauncherPreferences.apps().pinnedShortcuts(set)
-                }
+        val info = DetailedPinnedShortcutInfo(this, shortcut)
+        setScreen {
+            PinShortcutScreen(info, shortcut.shortLabel?.toString() ?: "?", ::finish) { gesture, visible ->
+                add(request, PinnedShortcutInfo(shortcut), gesture, visible)
+                finish()
             }
         }
-        super.onDestroy()
     }
 
-    inner class GestureRecyclerAdapter(val context: Context, val onClick: (Gesture) -> Unit): RecyclerView.Adapter<GestureRecyclerAdapter.ViewHolder>() {
-        private val gestures = Gesture.entries.filter { it.isEnabled() }.toList()
-        inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-            val label: TextView = itemView.findViewById(R.id.dialog_select_gesture_row_name)
-            val description: TextView = itemView.findViewById(R.id.dialog_select_gesture_row_description)
-            val icon: ImageView = itemView.findViewById(R.id.dialog_select_gesture_row_icon)
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun add(request: PinItemRequest, shortcut: PinnedShortcutInfo, gesture: Gesture?, visible: Boolean) {
+        if (gesture == null && !visible) return
+        if (!request.isValid || !request.accept()) return
+        gesture?.let { Action.setActionForGesture(it, ShortcutAction(shortcut)) }
+        if (visible) {
+            val shortcuts = LauncherPreferences.apps().pinnedShortcuts() ?: mutableSetOf()
+            shortcuts.add(shortcut)
+            LauncherPreferences.apps().pinnedShortcuts(shortcuts)
         }
+    }
+}
 
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            val inflater = LayoutInflater.from(parent.context)
-            val view: View = inflater.inflate(R.layout.dialog_select_gesture_row, parent, false)
-            return ViewHolder(view)
-        }
-
-        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-            val gesture = gestures[position]
-            val (icon, label) = Action.forGesture(gesture)
-                ?.getIconAndContentDescription(context)
-                ?: Pair(null, null)
-            holder.label.text = gesture.getLabel(context)
-            holder.description.text = gesture.getDescription(context)
-            holder.icon.setImageDrawable(icon)
-            holder.icon.contentDescription = label
-            holder.itemView.setOnClickListener {
-                onClick(gesture)
+@Composable
+private fun PinShortcutScreen(
+    info: DetailedPinnedShortcutInfo, label: String, onCancel: () -> Unit, onAdd: (Gesture?, visible: Boolean) -> Unit
+) {
+    val context = LocalContext.current
+    var visible by rememberSaveable { mutableStateOf(true) }
+    var gesture by rememberSaveable { mutableStateOf<Gesture?>(null) }
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    FoxScrollScreen(
+        stringResource(R.string.pin_shortcut_title), onCancel, stringResource(R.string.fox_pin_shortcut),
+        bottom = {
+            TactileButton({ onAdd(gesture, visible) }, Modifier.fillMaxWidth(), enabled = visible || gesture != null) {
+                Text(stringResource(R.string.pin_shortcut_add))
             }
+            QuietButton(stringResource(android.R.string.cancel), onClick = onCancel)
         }
-
-        override fun getItemCount(): Int {
-            return gestures.size
+    ) {
+        FoxCard {
+            FoxRow(label, leading = { AppIcon(info) })
+            RowDivider()
+            SwitchRow(stringResource(R.string.pin_shortcut_switch_visible), visible) { visible = it }
+            RowDivider()
+            LinkRow(
+                stringResource(R.string.pin_shortcut_button_bind),
+                gesture?.getDescription(context) ?: stringResource(R.string.gestures_nothing), Icons.Rounded.Swipe
+            ) { choosing = true }
+        }
+    }
+    if (choosing) FoxDialog(
+        stringResource(R.string.pin_shortcut_button_bind), { choosing = false }, fox = false, confirm = null
+    ) {
+        FoxCard {
+            GESTURE_GROUPS.flatMap { it.second }.filter { it.isEnabled() }.forEach {
+                val current = Action.forGesture(it)
+                LinkRow(it.getDescription(context), current?.getIconAndContentDescription(context)?.second) {
+                    gesture = it
+                    choosing = false
+                }
+            }
         }
     }
 }

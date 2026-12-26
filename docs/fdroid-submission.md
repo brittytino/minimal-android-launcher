@@ -26,7 +26,7 @@ This is the **recommended method** for beginners.
 T_Launcher
 
 ### App Description
-Minimal, focus-driven Android launcher with dynamic wallpapers and zero distractions. Built with Kotlin and Jetpack Compose.
+Minimal, focus-driven Android launcher with a fox companion and zero distractions. Built with Kotlin and Jetpack Compose.
 
 ### App Source Code
 https://github.com/brittytino/minimal-android-launcher
@@ -93,7 +93,7 @@ Description: |-
     Minimal, focus-driven Android launcher designed to eliminate distractions.
     
     Features:
-    * Dynamic wallpapers with geometric patterns
+    * A 3D fox companion which likes it quiet
     * Built-in developer tools (LeetCode integration)
     * Focus mode with app whitelisting
     * Privacy-focused (no ads, no trackers)

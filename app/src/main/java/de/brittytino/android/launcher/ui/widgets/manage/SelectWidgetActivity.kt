@@ -1,24 +1,44 @@
 package de.brittytino.android.launcher.ui.widgets.manage
 
 import android.appwidget.AppWidgetManager
+import de.brittytino.android.launcher.ui.components.TintedDrawable
+import de.brittytino.android.launcher.ui.components.SearchField
+import de.brittytino.android.launcher.ui.components.FoxRow
+import de.brittytino.android.launcher.ui.components.FoxListScreen
+import de.brittytino.android.launcher.ui.components.FoxCard
+import de.brittytino.android.launcher.ui.components.FoxActivity
+import de.brittytino.android.launcher.ui.components.DrawableIcon
+import de.brittytino.android.launcher.widgets.LauncherFavoritesWidgetProvider
+import de.brittytino.android.launcher.widgets.FavoritesWidget
+import de.brittytino.android.launcher.ui.list.NothingFound
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.Modifier
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.Composable
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.clickable
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Intent
 import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import de.brittytino.android.launcher.Application
 import de.brittytino.android.launcher.R
-import de.brittytino.android.launcher.databinding.ActivitySelectWidgetBinding
 import de.brittytino.android.launcher.ui.UIObject
-import de.brittytino.android.launcher.ui.UIObjectActivity
 import de.brittytino.android.launcher.widgets.ClockWidget
 import de.brittytino.android.launcher.widgets.LauncherAppWidgetProvider
 import de.brittytino.android.launcher.widgets.LauncherClockWidgetProvider
@@ -38,8 +58,7 @@ private const val REQUEST_WIDGET_PERMISSION = 29
  *  It provides an interface similar to [android.appwidget.AppWidgetManager.ACTION_APPWIDGET_PICK],
  *  but shows more information and also shows widgets from other user profiles.
  */
-class SelectWidgetActivity : UIObjectActivity() {
-    lateinit var binding: ActivitySelectWidgetBinding
+class SelectWidgetActivity : FoxActivity() {
     var widgetPanelId: Int = WidgetPanel.HOME.id
 
     private fun tryBindWidget(info: LauncherWidgetProvider) {
@@ -64,6 +83,11 @@ class SelectWidgetActivity : UIObjectActivity() {
                     finish()
                 }
             }
+            is LauncherFavoritesWidgetProvider -> {
+                updateWidget(FavoritesWidget(generateInternalId(), WidgetPosition(1, 9, 10, 2), widgetPanelId))
+                finish()
+            }
+
             is LauncherClockWidgetProvider -> {
                 updateWidget(ClockWidget(generateInternalId(), WidgetPosition(0, 4, 12, 3), widgetPanelId))
                 finish()
@@ -73,25 +97,14 @@ class SelectWidgetActivity : UIObjectActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        binding = ActivitySelectWidgetBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-
         widgetPanelId = intent.getIntExtra(EXTRA_PANEL_ID, WidgetPanel.HOME.id)
-
-        val viewManager = LinearLayoutManager(this)
-        val viewAdapter = SelectWidgetRecyclerAdapter()
-
-        binding.selectWidgetRecycler.apply {
-            setHasFixedSize(false)
-            layoutManager = viewManager
-            adapter = viewAdapter
-        }
-
-        binding.selectWidgetClose.setOnClickListener {
-            setResult(RESULT_CANCELED)
-            finish()
+        setResult(RESULT_CANCELED)
+        setScreen {
+            // The previews are large and there may be hundreds of them.
+            val widgets by produceState(emptyList<LauncherWidgetProvider>()) {
+                value = withContext(Dispatchers.Default) { getAppWidgetProviders(this@SelectWidgetActivity) }
+            }
+            SelectWidgetScreen(widgets, ::finish, ::tryBindWidget)
         }
     }
 
@@ -104,55 +117,38 @@ class SelectWidgetActivity : UIObjectActivity() {
             tryBindWidget(LauncherAppWidgetProvider(provider, this))
         }
     }
+}
 
-    inner class SelectWidgetRecyclerAdapter() :
-        RecyclerView.Adapter<SelectWidgetRecyclerAdapter.ViewHolder>() {
-
-        private val widgets = getAppWidgetProviders(this@SelectWidgetActivity).toTypedArray()
-
-        inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView),
-            View.OnClickListener {
-            var textView: TextView = itemView.findViewById(R.id.list_widgets_row_name)
-            var descriptionView: TextView = itemView.findViewById(R.id.list_widgets_row_description)
-            var iconView: ImageView = itemView.findViewById(R.id.list_widgets_row_icon)
-            var previewView: ImageView = itemView.findViewById(R.id.list_widgets_row_preview)
-
-
-            override fun onClick(v: View) {
-                tryBindWidget(widgets[bindingAdapterPosition])
+@Composable
+private fun SelectWidgetScreen(
+    widgets: List<LauncherWidgetProvider>, onBack: () -> Unit, onSelect: (LauncherWidgetProvider) -> Unit
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    val found = remember(widgets, query) {
+        widgets.filter { it.label?.contains(query.trim(), ignoreCase = true) == true }
+    }
+    FoxListScreen(
+        stringResource(R.string.select_widget_title), onBack, stringResource(R.string.fox_select_widget),
+        header = { SearchField(query, { query = it }, stringResource(R.string.select_widget_search)) }
+    ) {
+        items(found) { widget ->
+            FoxCard(Modifier.padding(bottom = 12.dp).clickable { onSelect(widget) }) {
+                FoxRow(
+                    widget.label.toString(), summary = widget.description?.toString(),
+                    leading = {
+                        if (widget is LauncherAppWidgetProvider) DrawableIcon(widget.icon)
+                        else TintedDrawable(widget.icon, 32.dp)
+                    }
+                )
+                widget.previewImage?.let { preview ->
+                    AndroidView(
+                        { ImageView(it).apply { adjustViewBounds = true } },
+                        Modifier.fillMaxWidth().heightIn(max = 180.dp).padding(start = 18.dp, end = 18.dp, bottom = 16.dp),
+                        update = { it.setImageDrawable(preview) }
+                    )
+                }
             }
-
-            init {
-                itemView.setOnClickListener(this)
-            }
         }
-
-        override fun onBindViewHolder(viewHolder: ViewHolder, i: Int) {
-            viewHolder.textView.text = widgets[i].label
-
-            val description = widgets[i].description
-            viewHolder.descriptionView.text = description
-            viewHolder.descriptionView.visibility =
-                if (description?.isEmpty() == false) { View.VISIBLE } else { View.GONE }
-
-            viewHolder.iconView.setImageDrawable(widgets[i].icon)
-
-            val preview = widgets[i].previewImage
-            viewHolder.previewView.setImageDrawable(preview)
-            viewHolder.previewView.visibility =
-                if (preview != null) { View.VISIBLE } else { View.GONE }
-
-            viewHolder.previewView.requestLayout()
-        }
-
-        override fun getItemCount(): Int {
-            return widgets.size
-        }
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            val inflater = LayoutInflater.from(parent.context)
-            val view: View = inflater.inflate(R.layout.list_widgets_row, parent, false)
-            return ViewHolder(view)
-        }
+        if (found.isEmpty() && widgets.isNotEmpty()) item { NothingFound() }
     }
 }

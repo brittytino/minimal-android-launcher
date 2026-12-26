@@ -1,9 +1,13 @@
 package de.brittytino.android.launcher.actions.lock
 
 import android.content.Context
+import de.brittytino.android.launcher.ui.components.showFoxDialog
+import de.brittytino.android.launcher.ui.components.RowDivider
+import de.brittytino.android.launcher.ui.components.LinkRow
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import de.brittytino.android.launcher.ui.components.FoxCard
+import androidx.compose.ui.res.stringResource
 import android.os.Build
-import android.widget.Button
-import androidx.appcompat.app.AlertDialog
 import de.brittytino.android.launcher.BuildConfig
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.preferences.LauncherPreferences
@@ -42,23 +46,30 @@ enum class LockMethod(
                 setMethod(context, DEVICE_ADMIN)
                 return
             }
-            AlertDialog.Builder(context, R.style.AlertDialogCustom).apply {
-                setNegativeButton(R.string.dialog_cancel) { _, _ -> }
-                setView(R.layout.dialog_select_lock_method)
-                // setTitle()
-            }.create().also { it.show() }.apply {
-                findViewById<Button>(R.id.dialog_select_lock_method_button_accessibility)
-                    ?.setOnClickListener {
-                        setMethod(context, ACCESSIBILITY_SERVICE)
-                        cancel()
+            showFoxDialog(context) { close ->
+                FoxDialog(
+                    stringResource(R.string.screen_lock_method_dialog_title), close,
+                    stringResource(R.string.lock_method_text), confirm = null
+                ) {
+                    FoxCard {
+                        LinkRow(
+                            stringResource(R.string.screen_lock_method_use_device_admin),
+                            stringResource(R.string.lock_method_admin_text)
+                        ) {
+                            close()
+                            setMethod(context, DEVICE_ADMIN)
+                        }
+                        RowDivider()
+                        LinkRow(
+                            stringResource(R.string.screen_lock_method_use_accessibility),
+                            stringResource(R.string.lock_method_accessibility_text)
+                        ) {
+                            close()
+                            setMethod(context, ACCESSIBILITY_SERVICE)
+                        }
                     }
-                findViewById<Button>(R.id.dialog_select_lock_method_button_device_admin)
-                    ?.setOnClickListener {
-                        setMethod(context, DEVICE_ADMIN)
-                        cancel()
                 }
             }
-            return
         }
 
         private fun setMethod(context: Context, m: LockMethod) {

@@ -13,20 +13,18 @@ const val EXTRA_CRASH_LOG = "crashLog"
 
 class ReportCrashActivity : AppCompatActivity() {
     // We don't know what caused the crash, so this Activity should use as little functionality as possible.
-    // In particular it is not a UIObject (and hence looks quite ugly)
+    // In particular it is not a UIObject and doesn't use Compose.
     private lateinit var binding: ActivityReportCrashBinding
     private var report: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // doesn't depend on the preferences, they might be the reason for the crash
+        theme.applyStyle(R.style.fontFox, true)
 
         // Initialise layout
         binding = ActivityReportCrashBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        setTitle(R.string.report_crash_title)
-        setSupportActionBar(binding.reportCrashAppbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(false)
 
         report = intent.getStringExtra(EXTRA_CRASH_LOG)
 

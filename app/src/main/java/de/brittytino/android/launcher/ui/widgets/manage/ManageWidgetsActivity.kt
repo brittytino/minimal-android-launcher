@@ -5,7 +5,10 @@ import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.Resources
+import android.graphics.Color
 import android.os.Bundle
+import android.view.WindowManager
+import androidx.core.graphics.drawable.toDrawable
 import android.util.Log
 import android.view.ViewGroup
 import androidx.core.view.ViewCompat
@@ -30,6 +33,8 @@ const val REQUEST_PICK_APPWIDGET = 2
 
 const val EXTRA_PANEL_ID = "widgetPanelId"
 
+private val SCRIM = Color.argb(170, 16, 26, 46)
+
 // We can't use AppCompatActivity, since some AppWidgets don't work there.
 class ManageWidgetsActivity : UIObject, Activity() {
 
@@ -51,6 +56,9 @@ class ManageWidgetsActivity : UIObject, Activity() {
         super<UIObject>.onCreate()
         binding = ActivityManageWidgetsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // The clock and the handles are white, they have to be visible on every wallpaper and theme.
+        window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+        window.setBackgroundDrawable(SCRIM.toDrawable())
 
         panelId = intent.extras?.getInt(EXTRA_PANEL_ID, WidgetPanel.HOME.id) ?: WidgetPanel.HOME.id
 
@@ -69,7 +77,7 @@ class ManageWidgetsActivity : UIObject, Activity() {
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                 leftMargin = insets.left
-                bottomMargin = insets.bottom
+                bottomMargin = insets.bottom + (20 * resources.displayMetrics.density).roundToInt()
                 rightMargin = insets.right
             }
             WindowInsetsCompat.CONSUMED

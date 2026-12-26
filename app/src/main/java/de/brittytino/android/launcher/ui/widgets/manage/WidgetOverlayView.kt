@@ -1,6 +1,16 @@
 package de.brittytino.android.launcher.ui.widgets.manage
 
 import android.content.Context
+import de.brittytino.android.launcher.ui.components.showFoxDialog
+import de.brittytino.android.launcher.ui.components.RowDivider
+import de.brittytino.android.launcher.ui.components.LinkRow
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import de.brittytino.android.launcher.ui.components.FoxCard
+import androidx.compose.material.icons.rounded.TouchApp
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.Icons
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.res.stringResource
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -9,7 +19,6 @@ import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
-import android.widget.PopupMenu
 import androidx.core.graphics.toRectF
 import de.brittytino.android.launcher.R
 import de.brittytino.android.launcher.widgets.Widget
@@ -94,27 +103,30 @@ class WidgetOverlayView : ViewGroup {
 
     fun showPopupMenu() {
         val widget = Widget.byId(widgetId)?: return
-        val menu = PopupMenu(context, popupAnchor)
-        menu.menu.let {
-            it.add(
-                context.getString(R.string.widget_menu_remove)
-            ).setOnMenuItemClickListener { _ ->
-                Widget.byId(widgetId)?.delete(context)
-                return@setOnMenuItemClickListener true
-            }
-            it.add(
-                if (widget.allowInteraction) {
-                    context.getString(R.string.widget_menu_disable_interaction)
-                } else {
-                    context.getString(R.string.widget_menu_enable_interaction)
+        showFoxDialog(context) { close ->
+            FoxDialog(stringResource(R.string.widget_menu_title), close, fox = false, confirm = null) {
+                FoxCard {
+                    LinkRow(
+                        stringResource(
+                            if (widget.allowInteraction) R.string.widget_menu_disable_interaction
+                            else R.string.widget_menu_enable_interaction
+                        ), stringResource(R.string.widget_menu_interaction_summary), Icons.Rounded.TouchApp
+                    ) {
+                        close()
+                        widget.allowInteraction = !widget.allowInteraction
+                        updateWidget(widget)
+                    }
+                    RowDivider()
+                    LinkRow(
+                        stringResource(R.string.widget_menu_remove), icon = Icons.Rounded.Delete,
+                        iconColor = MaterialTheme.colorScheme.error
+                    ) {
+                        close()
+                        Widget.byId(widgetId)?.delete(context)
+                    }
                 }
-            ).setOnMenuItemClickListener { _ ->
-                    widget.allowInteraction = !widget.allowInteraction
-                    updateWidget(widget)
-                    return@setOnMenuItemClickListener true
             }
         }
-        menu.show()
     }
 
     fun getHandles(): List<Handle> {

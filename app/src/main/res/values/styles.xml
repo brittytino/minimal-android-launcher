@@ -1,33 +1,36 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Custom Dark Dialog Theme -->
-    <style name="LauncherAlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
-        <!-- Dialog Window Background -->
-        <item name="android:windowBackground">@drawable/dialog_background_dark</item>
-        <item name="android:colorBackground">@color/finnmglasTheme_background_color</item>
-        
-        <!-- Text Colors -->
-        <item name="android:textColor">@android:color/white</item>
-        <item name="android:textColorPrimary">@android:color/white</item>
-        <item name="android:textColorSecondary">#cccccc</item>
-        <item name="android:textColorHint">#808080</item>
-        
-        <!-- Input Field Colors -->
-        <item name="android:editTextColor">@android:color/white</item>
-        <item name="colorControlNormal">#cccccc</item>
-        <item name="colorControlActivated">@color/finnmglasTheme_accent_color</item>
-        <item name="colorControlHighlight">@color/finnmglasTheme_accent_color</item>
-        
-        <!-- Button Colors -->
-        <item name="colorAccent">@color/finnmglasTheme_accent_color</item>
-        
-        <!-- App Compat Specific -->
-        <item name="alertDialogStyle">@style/AppCompatAlertDialogStyle</item>
+    <!-- Dialogs take the colors of the theme of their activity -->
+    <style name="AlertDialogCustom" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:textColorPrimary">?android:textColor</item>
+        <item name="android:windowTitleStyle">@style/DialogTitle</item>
+        <item name="android:textColorAlertDialogListItem">?android:textColor</item>
+        <item name="textColorAlertDialogListItem">?android:textColor</item>
+        <item name="android:colorControlNormal">?android:textColor</item>
+        <item name="colorControlNormal">?android:textColor</item>
+        <item name="buttonBarPositiveButtonStyle">@style/DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/DialogButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/DialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/DialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/DialogButton</item>
     </style>
 
-    <style name="AppCompatAlertDialogStyle" parent="AlertDialog.AppCompat">
-        <item name="android:background">@color/finnmglasTheme_background_color</item>
+    <style name="DialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">?colorAccent</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
     </style>
+
+
+    <style name="DialogTitle" parent="RtlOverlay.DialogWindowTitle.AppCompat">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?android:textColor</item>
+    </style>
+
+
+    <!-- The title at the top of a screen -->
 
     <!-- Base theme for Launcher -->
     <style name="launcherBaseTheme" parent="Theme.AppCompat.Light.NoActionBar">
@@ -41,16 +44,31 @@
         <item name="android:textColorPrimary">?android:textColor</item>
         <item name="android:textColorHint">?android:textColor</item>
 
-        <item name="android:buttonStyle">@style/Widget.AppCompat.Button.Colored</item>
+        <item name="android:buttonStyle">@style/LauncherButton</item>
+        <item name="buttonStyle">@style/LauncherButton</item>
         <item name="colorButtonNormal">?colorAccent</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
 
         <!--<item name="android:popupMenuStyle">@style/PopupMenuCustom</item>-->
 
         <item name="android:windowDisablePreview">true</item>
-        <item name="android:windowAnimationStyle">@style/WindowFadeTransition</item>
-        <item name="android:alertDialogTheme">@style/LauncherAlertDialogTheme</item>
-        <item name="alertDialogTheme">@style/LauncherAlertDialogTheme</item>
+        <item name="android:windowAnimationStyle">@style/WindowDepthTransition</item>
+        <item name="android:alertDialogTheme">@style/AlertDialogCustom</item>
+        <item name="alertDialogTheme">@style/AlertDialogCustom</item>
+        <item name="panelColor">#1A2946</item>
+        <item name="panelOutlineColor">#2F436B</item>
+        <item name="android:textColorPrimaryInverse">#351400</item>
+    </style>
+
+    <!-- Buttons have an edge at the bottom and are pressed into the screen -->
+    <style name="LauncherButton" parent="Widget.AppCompat.Button.Colored">
+        <item name="android:background">@drawable/button_tactile</item>
+        <item name="android:textColor">?android:textColorPrimaryInverse</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
     </style>
 
     <style name="launcherHomeTheme" parent="launcherBaseTheme">
@@ -66,6 +84,9 @@
         <item name="android:colorBackground">@color/darkTheme_background_color</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/darkTheme_text_color</item>
+        <item name="panelColor">#0F1828</item>
+        <item name="panelOutlineColor">#2F436B</item>
+        <item name="android:textColorPrimaryInverse">#351400</item>
     </style>
 
     <style name="colorThemeDefault">
@@ -75,6 +96,9 @@
         <item name="android:colorBackground">@color/finnmglasTheme_background_color</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/finnmglasTheme_text_color</item>
+        <item name="panelColor">#1A2946</item>
+        <item name="panelOutlineColor">#2F436B</item>
+        <item name="android:textColorPrimaryInverse">#351400</item>
     </style>
 
     <style name="colorThemeLight" tools:keep="@style/colorThemeLight">
@@ -84,8 +108,11 @@
         <item name="android:colorBackground">@color/lightTheme_background_color</item>
         <item name="cardBackgroundColor">@color/cardview_light_background</item>
         <item name="android:textColor">@color/lightTheme_text_color</item>
-        <item name="android:alertDialogTheme">@style/Theme.AppCompat.Light.Dialog.Alert</item>
-        <item name="alertDialogTheme">@style/Theme.AppCompat.Light.Dialog.Alert</item>
+        <item name="android:alertDialogTheme">@style/AlertDialogCustom</item>
+        <item name="alertDialogTheme">@style/AlertDialogCustom</item>
+        <item name="panelColor">#FFFFFF</item>
+        <item name="panelOutlineColor">#C3D5E8</item>
+        <item name="android:textColorPrimaryInverse">#FFFFFF</item>
     </style>
 
     <style name="colorThemeDynamic">
@@ -96,6 +123,9 @@
         <item name="android:colorBackground">@color/material_dynamic_neutral10</item>
         <item name="cardBackgroundColor">@color/cardview_dark_background</item>
         <item name="android:textColor">@color/material_dynamic_neutral_variant90</item>
+        <item name="panelColor">#1A2946</item>
+        <item name="panelOutlineColor">#2F436B</item>
+        <item name="android:textColorPrimaryInverse">#FFFFFF</item>
     </style>
 
     <style name="textShadow">
@@ -124,6 +154,16 @@
 
     <style name="fontSystemDefault">
         <!--<item name="android:textSize">18sp</item>-->
+    </style>
+
+    <!-- Default: round, like the companion -->
+    <style name="fontFox">
+        <item name="android:fontFamily">@font/nunito</item>
+    </style>
+
+    <!-- Default for the clock. There are only few letters in this font. -->
+    <style name="fontFoxClock">
+        <item name="android:fontFamily">@font/fredoka_semibold</item>
     </style>
 
     <style name="fontHack">
@@ -168,7 +208,7 @@
     </style>
 
     <style name="fontNunito">
-        <item name="android:fontFamily">sans-serif-rounded</item>
+        <item name="android:fontFamily">@font/nunito</item>
     </style>
 
     <style name="fontPoppins">
@@ -188,24 +228,18 @@
     </style>
 
     <style name="PopupMenuCustom" parent="@android:style/Widget.PopupMenu" tools:keep="@style/PopupMenuCustom">
-        <item name="android:popupBackground">#252827</item>
+        <item name="android:popupBackground">#1A2946</item>
     </style>
 
-    <style name="AlertDialogCustom" parent="Theme.AppCompat.Light.Dialog.Alert">
-        <item name="android:color">#000000</item>
-        <item name="android:textColor">@color/text_color_toggle</item>
-        <item name="android:shadowRadius">0</item>
-        <item name="android:shadowDx">0</item>
-        <item name="android:shadowDy">0</item>
-    </style>
-
-    <style name="AlertDialogDanger" parent="AlertDialogCustom">
-        <item name="buttonTint">#ff0000</item>
-    </style>
-
-    <!-- Set the fade in animation on all activities by default -->
-    <style name="WindowFadeTransition">
-        <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
-        <item name="android:windowExitAnimation">@android:anim/fade_out</item>
+    <!-- Screens are layered in depth -->
+    <style name="WindowDepthTransition" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/depth_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/depth_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/depth_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/depth_close_exit</item>
+        <item name="android:taskOpenEnterAnimation">@anim/depth_open_enter</item>
+        <item name="android:taskOpenExitAnimation">@anim/depth_open_exit</item>
+        <item name="android:taskCloseEnterAnimation">@anim/depth_close_enter</item>
+        <item name="android:taskCloseExitAnimation">@anim/depth_close_exit</item>
     </style>
 </resources>

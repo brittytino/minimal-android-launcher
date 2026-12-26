@@ -19,10 +19,10 @@ import de.brittytino.android.launcher.apps.hidePrivateSpaceWhenLocked
 import de.brittytino.android.launcher.apps.isPrivateSpaceSupported
 import de.brittytino.android.launcher.apps.togglePrivateSpaceLock
 import de.brittytino.android.launcher.preferences.LauncherPreferences
-import de.brittytino.android.launcher.ui.list.AbstractListActivity
 import de.brittytino.android.launcher.ui.list.AppListActivity
 import de.brittytino.android.launcher.ui.settings.SettingsActivity
 import de.brittytino.android.launcher.leetcode.ui.DeveloperPanelActivity
+import de.brittytino.android.launcher.ui.hub.CommandCenterActivity
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -66,6 +66,17 @@ enum class LauncherAction(
              }
         },
         available = { LauncherPreferences.leetcode().enabled() }
+    ),
+    COMMAND_CENTER(
+        "command_center",
+        R.string.command_center,
+        R.drawable.baseline_pets_24,
+        { context ->
+            context.startActivity(
+                Intent(context, CommandCenterActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
     ),
     CHOOSE(
         "choose",
@@ -298,11 +309,13 @@ fun openAppsList(
     context: Context,
     favorite: Boolean = false,
     hidden: Boolean = false,
-    private: Boolean = false
+    private: Boolean = false,
+    query: String? = null
 ) {
     val intent = Intent(context, AppListActivity::class.java)
+    intent.putExtra(AppListActivity.KEY_QUERY, query)
     intent.putExtra(
-        AbstractListActivity.KEY_FAVORITES_VISIBILITY,
+        AppListActivity.KEY_FAVORITES_VISIBILITY,
         if (favorite) {
             AppFilter.Companion.AppSetVisibility.EXCLUSIVE
         } else {
@@ -310,7 +323,7 @@ fun openAppsList(
         }
     )
     intent.putExtra(
-        AbstractListActivity.KEY_HIDDEN_VISIBILITY,
+        AppListActivity.KEY_HIDDEN_VISIBILITY,
         if (hidden) {
             AppFilter.Companion.AppSetVisibility.EXCLUSIVE
         } else {
@@ -318,7 +331,7 @@ fun openAppsList(
         }
     )
     intent.putExtra(
-        AbstractListActivity.KEY_PRIVATE_SPACE_VISIBILITY,
+        AppListActivity.KEY_PRIVATE_SPACE_VISIBILITY,
         if (private) {
             AppFilter.Companion.AppSetVisibility.EXCLUSIVE
         } else if (!hidden && LauncherPreferences.apps().hidePrivateSpaceApps()) {

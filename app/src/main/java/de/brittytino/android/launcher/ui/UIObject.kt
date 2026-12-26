@@ -23,8 +23,8 @@ import de.brittytino.android.launcher.preferences.theme.Background
 fun setWindowFlags(window: Window, homeScreen: Boolean) {
     window.setFlags(0, 0) // clear flags
 
-    // Display notification bar
-    if (LauncherPreferences.display().hideStatusBar())
+    // Only the home screen is a picture, all other screens show the time and the battery.
+    if (homeScreen && LauncherPreferences.display().hideStatusBar())
         window.setFlags(
             WindowManager.LayoutParams.FLAG_FULLSCREEN,
             WindowManager.LayoutParams.FLAG_FULLSCREEN
@@ -41,9 +41,12 @@ fun setWindowFlags(window: Window, homeScreen: Boolean) {
 
     if (!homeScreen) {
         LauncherPreferences.theme().background().applyToWindow(window)
-
+    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        // Otherwise there is a black bar next to the camera when the status bar is hidden.
+        window.attributes = window.attributes.apply {
+            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
     }
-
 }
 
 
@@ -72,7 +75,7 @@ interface UIObject {
 
         if (isHomeScreen()) {
             Background.TRANSPARENT.applyToTheme(theme)
-            LauncherPreferences.clock().font().applyToTheme(theme)
+            LauncherPreferences.clock().font().applyToClock(theme)
         } else {
             LauncherPreferences.theme().background().applyToTheme(theme)
             LauncherPreferences.theme().font().applyToTheme(theme)

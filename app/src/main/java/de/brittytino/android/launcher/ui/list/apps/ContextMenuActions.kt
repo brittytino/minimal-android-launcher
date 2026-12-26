@@ -90,24 +90,3 @@ fun AbstractAppInfo.toggleHidden(view: View) {
     }
     LauncherPreferences.apps().hidden(hidden)
 }
-
-fun AbstractDetailedAppInfo.showRenameDialog(context: Context) {
-    AlertDialog.Builder(context, R.style.AlertDialogCustom).apply {
-        setTitle(context.getString(R.string.dialog_rename_title, getLabel()))
-        setView(R.layout.dialog_rename_app)
-        setNegativeButton(android.R.string.cancel) { d, _ -> d.cancel() }
-        setPositiveButton(android.R.string.ok) { d, _ ->
-            setCustomLabel(
-                (d as? AlertDialog)
-                    ?.findViewById<EditText>(R.id.dialog_rename_app_edit_text)
-                    ?.text.toString()
-            )
-        }
-    }.create().also { it.show() }.apply {
-        val input = findViewById<EditText>(R.id.dialog_rename_app_edit_text)
-        input?.setText(getCustomLabel(context))
-        input?.hint = getLabel()
-    }
-}
-
-

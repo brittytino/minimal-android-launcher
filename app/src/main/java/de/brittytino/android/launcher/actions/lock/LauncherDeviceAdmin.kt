@@ -31,6 +31,12 @@ class LauncherDeviceAdmin : DeviceAdminReceiver() {
             return dpm.isAdminActive(getComponentName(context))
         }
 
+        /** Gives the permission back. */
+        fun remove(context: Context) {
+            val dpm = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+            dpm.removeActiveAdmin(getComponentName(context))
+        }
+
         private fun assertDeviceAdmin(context: Context): Boolean {
             val dpm = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
             if (!dpm.isAdminActive(getComponentName(context))) {

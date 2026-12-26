@@ -1,5 +1,6 @@
 package de.brittytino.android.launcher.ui.list.apps
 
+import androidx.core.view.isVisible
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.SharedPreferences
@@ -19,7 +20,6 @@ import de.brittytino.android.launcher.databinding.ListAppsBinding
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import de.brittytino.android.launcher.ui.UIObject
 import de.brittytino.android.launcher.ui.closeSoftKeyboard
-import de.brittytino.android.launcher.ui.list.AbstractListActivity
 import de.brittytino.android.launcher.ui.list.AppListActivity
 import de.brittytino.android.launcher.ui.openSoftKeyboard
 import kotlin.math.absoluteValue
@@ -36,8 +36,9 @@ class ListFragmentApps : Fragment(), UIObject {
 
 
     private var sharedPreferencesListener =
-        SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-            appsRecyclerAdapter.updateAppsList()
+        SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            // null: everything has changed
+            if (key == null || key.startsWith("apps.")) appsRecyclerAdapter.updateAppsList()
         }
 
     override fun onCreateView(
@@ -77,13 +78,11 @@ class ListFragmentApps : Fragment(), UIObject {
     override fun setOnClicks() {}
 
     override fun adjustLayout() {
-        val listActivity = (activity as? AbstractListActivity) ?: return
+        val listActivity = (activity as? AppListActivity) ?: return
 
         appsRecyclerAdapter =
             AppsRecyclerAdapter(
-                listActivity, binding.root, listActivity.intention, listActivity.forGesture,
-                forWidgetId = listActivity.forWidgetId,
-                forWidgetSlot = listActivity.forWidgetSlot,
+                listActivity, binding.root,
                 appFilter = AppFilter(
                     requireContext(),
                     "",
@@ -108,6 +107,14 @@ class ListFragmentApps : Fragment(), UIObject {
                     }
                 }
             adapter = appsRecyclerAdapter
+            appsRecyclerAdapter.registerAdapterDataObserver(object : RecyclerView.AdapterDataObserver() {
+                override fun onChanged() {
+                    // the list is also empty until the apps are loaded
+                    binding.listAppsEmpty.isVisible = appsRecyclerAdapter.itemCount == 0 &&
+                            !binding.listAppsSearchview.query.isNullOrBlank()
+                }
+            })
+            WheelEffect.attachTo(this)
             if (LauncherPreferences.functionality().searchAutoCloseKeyboard()) {
                 addOnScrollListener(object : RecyclerView.OnScrollListener() {
                     var totalDy: Int = 0
@@ -151,8 +158,6 @@ class ListFragmentApps : Fragment(), UIObject {
 
                 if (newText == " " &&
                     !appsRecyclerAdapter.disableAutoLaunch &&
-                    (activity as? AbstractListActivity)?.intention
-                        == AbstractListActivity.Companion.Intention.VIEW &&
                     LauncherPreferences.functionality().searchAutoLaunch()
                 ) {
                     appsRecyclerAdapter.disableAutoLaunch = true
@@ -168,6 +173,11 @@ class ListFragmentApps : Fragment(), UIObject {
             }
         })
 
+        listActivity.intent.getStringExtra(AppListActivity.KEY_QUERY)?.let {
+            listActivity.intent.removeExtra(AppListActivity.KEY_QUERY)
+            binding.listAppsSearchview.setQuery(it, false)
+        }
+
         binding.listAppsCheckBoxFavorites.setOnClickListener {
             listActivity.favoritesVisibility =
                 if (binding.listAppsCheckBoxFavorites.isChecked) {
@@ -179,9 +189,7 @@ class ListFragmentApps : Fragment(), UIObject {
             (activity as? AppListActivity)?.updateTitle()
         }
 
-        if (listActivity.intention == AbstractListActivity.Companion.Intention.VIEW
-            && LauncherPreferences.functionality().searchAutoOpenKeyboard()
-        ) {
+        if (LauncherPreferences.functionality().searchAutoOpenKeyboard()) {
             binding.listAppsSearchview.openSoftKeyboard(requireContext())
         }
     }

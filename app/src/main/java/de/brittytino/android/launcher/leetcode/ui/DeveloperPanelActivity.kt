@@ -1,13 +1,30 @@
 package de.brittytino.android.launcher.leetcode.ui
 
+import de.brittytino.android.launcher.R
+import androidx.compose.ui.res.pluralStringResource
+import de.brittytino.android.launcher.openInBrowser
+import de.brittytino.android.launcher.ui.components.TopBarButton
+import de.brittytino.android.launcher.ui.components.SCREEN_PADDING
+import de.brittytino.android.launcher.ui.components.QuietButton
+import de.brittytino.android.launcher.ui.components.FoxScreen
+import de.brittytino.android.launcher.ui.components.FoxCard
+import de.brittytino.android.launcher.ui.components.FoxActivity
+import de.brittytino.android.launcher.ui.components.CONTENT_WIDTH
+import de.brittytino.android.launcher.ui.components.FoxTextField
+import de.brittytino.android.launcher.ui.components.FoxDialog
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.res.stringResource
+import de.brittytino.android.launcher.ui.settings.TactileButton
+import de.brittytino.android.launcher.ui.home.SpeechBubble
+import de.brittytino.android.launcher.ui.mascot.MascotMood
+import de.brittytino.android.launcher.ui.mascot.Mascot
+import de.brittytino.android.launcher.ui.mascot.FoxHint
 import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,7 +40,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -33,65 +49,36 @@ import de.brittytino.android.launcher.preferences.LauncherPreferences
 import java.time.LocalDate
 import java.time.ZoneId
 import de.brittytino.android.launcher.leetcode.data.DailyProblemEntity
-import java.time.format.DateTimeFormatter
 import java.time.DayOfWeek
 import java.time.temporal.TemporalAdjusters
-import androidx.compose.ui.graphics.Brush
-import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.border
 import androidx.compose.ui.window.Popup
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.horizontalScroll
 import java.time.Instant
 import androidx.compose.foundation.Canvas
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.preference.PreferenceManager
 import androidx.compose.runtime.saveable.rememberSaveable
 import org.json.JSONObject
 
-import de.brittytino.android.launcher.ui.settings.SettingsTheme
 
-class DeveloperPanelActivity : ComponentActivity() {
+class DeveloperPanelActivity : FoxActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
-        val factory = DeveloperPanelViewModelFactory(application as Application)
-        // Use standard ViewModelProvider to ensure the same instance is used across configuration changes if needed,
-        // but primarily we just want consistency. Ideally we inject this or use a single source.
-        // However, we will instantiate it inside compose to keep it simple, BUT we will move the sync logic to a SideEffect or LaunchedEffect
-        // to avoid incorrect state in onCreate vs Compose.
-
-        // We only check if the feature is enabled.
         if (!LauncherPreferences.leetcode().enabled()) {
             finish()
             return
         }
-
-        setContent {
-            SettingsTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    val app = LocalContext.current.applicationContext as Application
-                    val viewModel: DeveloperPanelViewModel = viewModel(
-                        factory = DeveloperPanelViewModelFactory(app)
-                    )
-                    DeveloperPanelScreen(viewModel)
-                }
-            }
+        setScreen {
+            val viewModel: DeveloperPanelViewModel = viewModel(factory = DeveloperPanelViewModelFactory(application as Application))
+            DeveloperPanelScreen(viewModel, ::finish)
         }
     }
 }
 
 @Composable
-fun DeveloperPanelScreen(viewModel: DeveloperPanelViewModel) {
+fun DeveloperPanelScreen(viewModel: DeveloperPanelViewModel, onBack: () -> Unit) {
     val myProfile by viewModel.myProfile.collectAsState()
     val friends by viewModel.friends.collectAsState()
     val dailyProblem by viewModel.dailyProblem.collectAsState()
@@ -123,97 +110,87 @@ fun DeveloperPanelScreen(viewModel: DeveloperPanelViewModel) {
     
     var showFriendDialog by remember { mutableStateOf(false) }
 
-    Column(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        Spacer(modifier = Modifier.height(30.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text("Dev Panel", style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
-            if (myProfile != null) {
-               IconButton(onClick = { viewModel.sync(myProfile!!.username, true) }) {
-                   Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f))
-               }
+    FoxScreen(stringResource(R.string.action_developer_panel), onBack, actions = {
+        myProfile?.let { profile ->
+            TopBarButton(Icons.Default.Refresh, stringResource(R.string.developer_panel_refresh)) {
+                viewModel.sync(profile.username, true)
             }
         }
-        
-        if (loading) {
-            LinearProgressIndicator(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
-        
-        AnimatedVisibility(visible = error != null) {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
-            ) {
-                Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    val errorText = if (error?.contains("Unable to resolve host") == true || error?.contains("timeout") == true) 
-                        "Offline Mode: Showing cached data"
-                    else 
-                        error ?: ""
-                        
-                    Icon(
-                        imageVector = if(errorText.contains("Offline")) Icons.Default.Info else Icons.Default.Info, // Could utilize non-material icons safely?
-                        contentDescription = null, 
-                        tint = MaterialTheme.colorScheme.onErrorContainer
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = errorText, color = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.weight(1f))
-                    Button(onClick = { viewModel.clearError() }) { Text("Dismiss") }
-                }
+    }) {
+        Column(Modifier.weight(1f).widthIn(max = CONTENT_WIDTH).fillMaxWidth().padding(horizontal = SCREEN_PADDING)) {
+            if (loading) {
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
-        }
 
-        if (myProfile == null) {
-            SetupScreen(onSync = { username -> viewModel.sync(username, true) }, loading = loading)
-        } else {
-            LazyColumn(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                item {
-                    ProfileCard(user = myProfile!!, isMe = true)
-                }
-                
-                item {
-                    HeatmapCard(json = myProfile!!.submissionCalendarJson)
-                }
-                
-                if (dailyProblem != null) {
-                    item {
-                        DailyProblemCard(problem = dailyProblem!!)
+            AnimatedVisibility(visible = error != null) {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+                ) {
+                    Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            val offline = error?.contains("Unable to resolve host") == true || error?.contains("timeout") == true
+                        Text(
+                            if (offline) stringResource(R.string.developer_panel_offline) else error.orEmpty(),
+                            color = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.weight(1f)
+                        )
+                        QuietButton(
+                            stringResource(R.string.developer_panel_dismiss), color = MaterialTheme.colorScheme.onErrorContainer
+                        ) { viewModel.clearError() }
                     }
                 }
+            }
 
-                item {
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
-                        Text("Your Friends", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
-                        Spacer(modifier = Modifier.weight(1f))
-                        IconButton(onClick = { showFriendDialog = true }) {
-                            Icon(Icons.Default.Add, contentDescription = "Add Friend", tint = MaterialTheme.colorScheme.onBackground)
+            if (myProfile == null) {
+                SetupScreen(onSync = { username -> viewModel.sync(username, true) }, loading = loading)
+            } else {
+                LazyColumn(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    item { FoxHint(stringResource(R.string.fox_developer)) }
+                    item {
+                        ProfileCard(user = myProfile!!, isMe = true)
+                    }
+
+                    item {
+                        HeatmapCard(json = myProfile!!.submissionCalendarJson)
+                    }
+
+                    if (dailyProblem != null) {
+                        item {
+                            DailyProblemCard(problem = dailyProblem!!)
                         }
                     }
+
+                    item {
+                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
+                            Text(stringResource(R.string.developer_panel_friends), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
+                            Spacer(modifier = Modifier.weight(1f))
+                            IconButton(onClick = { showFriendDialog = true }) {
+                                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.developer_panel_add_friend), tint = MaterialTheme.colorScheme.onBackground)
+                            }
+                        }
+                    }
+
+                    items(
+                        items = friends,
+                        key = { friend -> friend.username }
+                    ) { friend ->
+                         ProfileCard(
+                             user = friend, 
+                             isMe = false, 
+                             onRefresh = { viewModel.sync(friend.username, false) }, 
+                             onDelete = { viewModel.removeFriend(friend.username) }
+                         )
+                    }
+
+                    item { Spacer(modifier = Modifier.height(50.dp)) }
                 }
-                
-                items(
-                    items = friends,
-                    key = { friend -> friend.username }
-                ) { friend ->
-                     ProfileCard(
-                         user = friend, 
-                         isMe = false, 
-                         onRefresh = { viewModel.sync(friend.username, false) }, 
-                         onDelete = { viewModel.removeFriend(friend.username) }
-                     )
-                }
-                
-                item { Spacer(modifier = Modifier.height(50.dp)) }
             }
         }
     }
-    
+
     if (showFriendDialog) {
         AddUserDialog(
             onDismiss = { showFriendDialog = false },
@@ -233,44 +210,22 @@ fun SetupScreen(onSync: (String) -> Unit, loading: Boolean) {
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(32.dp).fillMaxWidth()
         ) {
-            Icon(
-                imageVector = Icons.Default.Add, // Placeholder, maybe use code icon
-                contentDescription = null,
-                modifier = Modifier.size(64.dp),
-                tint = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(24.dp))
-            Text("Welcome to Developer Panel", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
-            Text("Track your LeetCode consistency", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))
+            SpeechBubble(stringResource(R.string.fox_developer_setup))
+            Mascot(MascotMood.IDLE, Modifier.weight(1f, fill = false).widthIn(max = 320.dp).aspectRatio(1f))
             
             Spacer(modifier = Modifier.height(32.dp))
             
-            OutlinedTextField(
-                value = username,
-                onValueChange = { username = it },
-                label = { Text("LeetCode Username") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
-                    cursorColor = MaterialTheme.colorScheme.primary
-                )
-            )
+            FoxTextField(username, { username = it }, label = stringResource(R.string.developer_panel_username))
             Spacer(modifier = Modifier.height(24.dp))
-            Button(
-                onClick = { onSync(username) }, 
+            TactileButton(
+                onClick = { onSync(username.trim()) },
                 enabled = !loading && username.isNotBlank(),
-                modifier = Modifier.fillMaxWidth().height(50.dp),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                modifier = Modifier.fillMaxWidth()
             ) {
                 if (loading) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp), color = MaterialTheme.colorScheme.onPrimary)
                 } else {
-                    Text("Connect Profile", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.developer_panel_connect))
                 }
             }
         }
@@ -280,27 +235,10 @@ fun SetupScreen(onSync: (String) -> Unit, loading: Boolean) {
 @Composable
 fun AddUserDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var username by remember { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Add Friend") },
-        text = {
-            OutlinedTextField(
-                value = username,
-                onValueChange = { username = it },
-                label = { Text("Username") }
-            )
-        },
-        confirmButton = {
-            Button(onClick = { onConfirm(username) }) {
-                Text("Add")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel")
-            }
-        }
-    )
+    FoxDialog(
+        stringResource(R.string.developer_panel_add_friend), onDismiss, confirm = stringResource(R.string.developer_panel_add),
+        confirmEnabled = username.isNotBlank(), onConfirm = { onConfirm(username.trim()) }
+    ) { FoxTextField(username, { username = it }, label = stringResource(R.string.developer_panel_username)) }
 }
 
 @Composable
@@ -319,7 +257,7 @@ fun ProfileCard(user: LeetCodeUserEntity, isMe: Boolean, onRefresh: (() -> Unit)
                         .data(user.avatarUrl)
                         .crossfade(true)
                         .build(),
-                    contentDescription = "Avatar",
+                    contentDescription = null,
                     modifier = Modifier.size(56.dp).background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp)).padding(2.dp)
                 )
                 
@@ -346,7 +284,7 @@ fun ProfileCard(user: LeetCodeUserEntity, isMe: Boolean, onRefresh: (() -> Unit)
                 
                 if (onDelete != null) {
                    IconButton(onClick = onDelete) {
-                       Icon(Icons.Default.Delete, contentDescription = "Remove", tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                       Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.developer_panel_remove), tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                    }
                 }
             }
@@ -373,14 +311,14 @@ fun ProfileCard(user: LeetCodeUserEntity, isMe: Boolean, onRefresh: (() -> Unit)
                             style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        Text("Solved", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                        Text(stringResource(R.string.developer_panel_solved), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
                     }
                 }
                 
                 Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                    StatItem("Easy", user.easySolved.toString(), Color(0xFF00B8A3))
-                    StatItem("Medium", user.mediumSolved.toString(), Color(0xFFFFC01E))
-                    StatItem("Hard", user.hardSolved.toString(), Color(0xFFFF375F))
+                    StatItem(stringResource(R.string.developer_panel_easy), user.easySolved.toString(), Color(0xFF00B8A3))
+                    StatItem(stringResource(R.string.developer_panel_medium), user.mediumSolved.toString(), Color(0xFFFFC01E))
+                    StatItem(stringResource(R.string.developer_panel_hard), user.hardSolved.toString(), Color(0xFFFF375F))
                 }
             }
         }
@@ -471,7 +409,7 @@ fun HeatmapCard(json: String) {
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text("Submission Heatmap", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onSurface)
+            Text(stringResource(R.string.developer_panel_heatmap), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onSurface)
             Spacer(modifier = Modifier.height(16.dp))
             Heatmap(json)
         }
@@ -550,7 +488,7 @@ fun Heatmap(json: String) {
                    modifier = Modifier.padding(bottom = 8.dp)
                 ) {
                     Column(modifier = Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("${selectedCount} submissions", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold))
+                        Text(pluralStringResource(R.plurals.developer_panel_submissions, selectedCount, selectedCount), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold))
                         Text(selectedDate.toString(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.inverseOnSurface.copy(alpha = 0.7f))
                     }
                 }
@@ -562,7 +500,7 @@ fun Heatmap(json: String) {
     
     // Legend
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
-        Text("Less", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.padding(end = 4.dp))
+        Text(stringResource(R.string.developer_panel_less), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.padding(end = 4.dp))
         listOf(0, 2, 5, 8, 12).forEach { 
              Box(
                 modifier = Modifier
@@ -571,7 +509,7 @@ fun Heatmap(json: String) {
                     .background(calculateHeatmapColor(it, MaterialTheme.colorScheme.surfaceVariant), RoundedCornerShape(2.dp))
             )
         }
-        Text("More", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.padding(start = 4.dp))
+        Text(stringResource(R.string.developer_panel_more), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f), modifier = Modifier.padding(start = 4.dp))
     }
 }
 
@@ -587,107 +525,19 @@ fun calculateHeatmapColor(count: Int, emptyColor: Color): Color {
 
 @Composable
 fun DailyProblemCard(problem: DailyProblemEntity) {
-    val surfaceColor = MaterialTheme.colorScheme.surface
-    val date = try {
-        LocalDate.parse(problem.date)
-    } catch (e: Exception) {
-        LocalDate.now()
-    }
-    Card(
-        colors = CardDefaults.cardColors(containerColor = surfaceColor),
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Box {
-             // Background glow effect
-             Canvas(modifier = Modifier.matchParentSize()) {
-                 drawRect(
-                     brush = Brush.horizontalGradient(
-                         colors = listOf(
-                             Color(0xFF2C2C2C), 
-                             surfaceColor
-                         )
-                     ),
-                     alpha = 0.5f
-                 )
-             }
-             
-             Column(modifier = Modifier.padding(20.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.DateRange, 
-                        contentDescription = null, 
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Problem of the Day", 
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), 
-                        color = Color.White
-                    )
-                    
-                    Spacer(modifier = Modifier.weight(1f))
-                    
-                    Text(
-                        text = LocalDate.now().toString(),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.Gray
-                    )
-                }
-                
-                Spacer(modifier = Modifier.height(16.dp))
-                
-                Text(
-                    text = "${problem.frontendId}. ${problem.title}",
-                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                
-                Spacer(modifier = Modifier.height(12.dp))
-                
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    SuggestionChip(
-                        onClick = {},
-                        label = { Text(problem.difficulty) },
-                        colors = SuggestionChipDefaults.suggestionChipColors(
-                            containerColor = when(problem.difficulty) {
-                                "Easy" -> Color(0xFF00B8A3).copy(alpha = 0.2f)
-                                "Medium" -> Color(0xFFFFC01E).copy(alpha = 0.2f)
-                                "Hard" -> Color(0xFFFF375F).copy(alpha = 0.2f)
-                                else -> Color.Gray.copy(alpha = 0.2f)
-                            },
-                            labelColor = when(problem.difficulty) {
-                                "Easy" -> Color(0xFF00B8A3)
-                                "Medium" -> Color(0xFFFFC01E)
-                                "Hard" -> Color(0xFFFF375F)
-                                else -> Color.Gray
-                            }
-                        ),
-                        border = null
-                    )
-                    
-                    Spacer(modifier = Modifier.weight(1f))
-                }
-                
-                Spacer(modifier = Modifier.height(16.dp))
-                
-                Button(
-                    onClick = { /* Could open DeepLink to LeetCode app or Browser */ },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.9f)
-                    ),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text("Solve Now", color = Color.Black, fontWeight = FontWeight.Bold)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
-                }
-            }
+    val context = LocalContext.current
+    val colors = MaterialTheme.colorScheme
+    FoxCard {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.developer_panel_daily), style = MaterialTheme.typography.titleMedium, color = colors.primary)
+            Text(
+                "${problem.frontendId}. ${problem.title}", style = MaterialTheme.typography.headlineSmall,
+                color = colors.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis
+            )
+            Text(problem.difficulty, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            TactileButton({
+                openInBrowser("https://leetcode.com/problems/${Uri.encode(problem.titleSlug)}/", context)
+            }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.developer_panel_solve)) }
         }
     }
 }

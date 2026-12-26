@@ -14,14 +14,16 @@ T_Launcher is a sophisticated Android home screen designed to eliminate distract
 > **T Launcher is a continuation and significant rework of the unmaintained project originally created by Finn Glas. While inspired by the original architecture, the current codebase introduces substantial changes in design, enforcement logic, and user experience.**
 
 <p align=center>
-  <img src=docs/screenshots/1.jpeg alt=Home Screen width=23%>
-  <img src=docs/screenshots/3.jpeg alt=App Drawer width=23%>
-  <img src=docs/screenshots/2.jpeg alt=Settings width=23%>
-  <img src=docs/screenshots/4.jpeg alt=Focus Mode width=23%>
+  <img src=docs/screenshots/1.jpeg alt="Home Screen" width=23%>
+  <img src=docs/screenshots/3.jpeg alt="App Menu" width=23%>
+  <img src=docs/screenshots/2.jpeg alt="Settings" width=23%>
+  <img src=docs/screenshots/4.jpeg alt="Focus Mode" width=23%>
 </p>
 <p align=center>
-  <img src=docs/screenshots/5.jpeg alt=Dev Panel width=23%>
-  <img src=docs/screenshots/6.jpeg alt=Launch Delay width=23%>
+  <img src=docs/screenshots/5.jpeg alt="Fox Den" width=23%>
+  <img src=docs/screenshots/6.jpeg alt="Launch Delay" width=23%>
+  <img src=docs/screenshots/7.jpeg alt="Focus Session" width=23%>
+  <img src=docs/screenshots/8.jpeg alt="Fox Wallpapers" width=23%>
 </p>
 
 ## Philosophy
@@ -47,16 +49,26 @@ We follow an Evolutionary Agile approach.
 
 *   **Focus Enforcement:**
     *   **Focus Mode:** Strict 15-minute cooldowns, blocked apps, and intentional friction.
-    *   **Launch Delays:** Customizable pauses (3-15s) before opening problematic apps.
-*   **Dynamic Aesthetics:**
-    *   **Motivational Engine:** Daily high-contrast wallpapers with productivity-focused quotes.
-    *   **Adaptive Theme:** Seamless Light/Dark mode integration across the entire UI.
+    *   **Focus Plan:** Focus time which starts by itself on the days you choose.
+    *   **Launch Delays:** Customizable pauses (5 seconds to 5 minutes) before opening problematic apps.
+    *   **Growing Delay:** Every visit to a delayed app costs more time than the last one.
+    *   **Time Limits:** Decide how long you want to stay before the app opens, and be reminded when the time is up.
+*   **A Companion Which Likes It Quiet:**
+    *   **The Fox:** A 3D fox lives on your home screen. It waves when you come back, meditates while you focus and falls asleep when you leave the phone alone.
+    *   **For Everyone:** Presets for work, study, reading, family time, exercise and rest. Large text is supported, and phones which can't keep up get a still image.
+    *   **Fox Den:** Levels, daily missions, badges and streaks. Points are only given for focus sessions and for turning back, never for opening or tapping anything.
+    *   **Your Wallpaper or Mine:** The launcher never changes your phone's wallpaper. Five fox wallpapers can be shown behind the home screen instead.
+    *   **One Design:** Every screen, sub-screen and dialog looks and works the same, in dark, black and light.
+*   **From Moving In to Goodbye:**
+    *   **Guided Setup:** Wallpaper, gestures, tempting apps and notifications in a few skippable steps.
+    *   **Backup:** Save and restore settings, gestures, delays and progress as a file.
+    *   **Goodbye Page:** Leave without losing anything.
 *   **Developer Tools:**
     *   **LeetCode Integration:** Built-in dashboard to track daily coding consistency.
     *   **Heatmap & Stats:** Visual progress tracking directly on your home screen.
 *   **Minimalist Interface:**
     *   **Timebomber Clock:** High-visibility time awareness.
-    *   **Text-Only Home:** No icons, no widgets, just the time and your agenda.
+    *   **Calm Home:** No icons, just the time, your companion and one button to focus. During a focus session only the allowed apps are listed.
     *   **Universal Search:** Instant app access via gestures.
 *   **Privacy:** 100% Open Source, Zero Trackers, Offline-first.
 

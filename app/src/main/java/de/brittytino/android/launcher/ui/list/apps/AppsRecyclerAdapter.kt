@@ -1,6 +1,9 @@
 package de.brittytino.android.launcher.ui.list.apps
 
 import android.annotation.SuppressLint
+import androidx.core.view.isVisible
+import android.view.HapticFeedbackConstants
+import android.content.pm.PackageManager
 import android.app.Activity
 import android.graphics.Rect
 import android.view.LayoutInflater
@@ -23,7 +26,7 @@ import de.brittytino.android.launcher.apps.DetailedAppInfo
 import de.brittytino.android.launcher.preferences.LauncherPreferences
 import de.brittytino.android.launcher.preferences.list.AppNameFormat
 import de.brittytino.android.launcher.preferences.list.ListLayout
-import de.brittytino.android.launcher.ui.list.AbstractListActivity
+import de.brittytino.android.launcher.ui.list.AppListActivity
 import de.brittytino.android.launcher.ui.transformGrayscale
 import de.brittytino.android.launcher.widgets.FavoritesWidget
 
@@ -32,17 +35,11 @@ import de.brittytino.android.launcher.widgets.FavoritesWidget
  * The apps details are represented by [AppInfo].
  *
  * @param activity - the activity this is in
- * @param intention - why the list is displayed ("view", "pick")
- * @param forGesture - the action which an app is chosen for (when the intention is "pick")
  */
 @SuppressLint("NotifyDataSetChanged")
 class AppsRecyclerAdapter(
     val activity: Activity,
     val root: View,
-    private val intention: AbstractListActivity.Companion.Intention = AbstractListActivity.Companion.Intention.VIEW,
-    private val forGesture: String? = "",
-    private val forWidgetId: Int? = null,
-    private val forWidgetSlot: Int? = null,
     private var appFilter: AppFilter = AppFilter(activity, ""),
     private val layout: ListLayout,
     private val nameFormat: AppNameFormat
@@ -54,6 +51,8 @@ class AppsRecyclerAdapter(
     private val apps = (activity.applicationContext as Application).apps
     private val appsListDisplayed: MutableList<AbstractDetailedAppInfo> = mutableListOf()
     private val grayscale = LauncherPreferences.theme().monochromeIcons()
+
+    private val newApps = HashMap<String, Boolean>()
 
     // temporarily disable auto launch
     var disableAutoLaunch: Boolean = false
@@ -70,6 +69,7 @@ class AppsRecyclerAdapter(
         View.OnClickListener {
         var textView: TextView = itemView.findViewById(R.id.list_apps_row_name)
         var img: ImageView = itemView.findViewById(R.id.list_apps_row_icon)
+        val badge: View? = itemView.findViewById(R.id.list_apps_row_new)
 
         override fun onClick(v: View) {
             val rect = Rect()
@@ -100,81 +100,29 @@ class AppsRecyclerAdapter(
         viewHolder.textView.text = nameFormat.format(appLabel)
 
 
-        // decide when to show the options popup menu about
-        if (intention == AbstractListActivity.Companion.Intention.VIEW) {
-            viewHolder.textView.setOnLongClickListener {
-                showOptionsPopup(
-                    viewHolder,
-                    appsListDisplayed[i]
-                )
-            }
-            viewHolder.img.setOnLongClickListener {
-                showOptionsPopup(
-                    viewHolder,
-                    appsListDisplayed[i]
-                )
-            }
-            // ensure onClicks are actually caught
-            viewHolder.textView.setOnClickListener { viewHolder.onClick(viewHolder.textView) }
-            viewHolder.img.setOnClickListener { viewHolder.onClick(viewHolder.img) }
+        val isNew = isNew(appsListDisplayed[i])
+        viewHolder.badge?.isVisible = isNew
+
+        val showMenu = View.OnLongClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            appsListDisplayed.getOrNull(viewHolder.bindingAdapterPosition)?.let { app -> showAppMenu(activity, root, app) }
+            true
         }
+        viewHolder.itemView.setOnLongClickListener(showMenu)
     }
 
-    @Suppress("SameReturnValue")
-    private fun showOptionsPopup(
-        viewHolder: ViewHolder,
-        appInfo: AbstractDetailedAppInfo
-    ): Boolean {
-        //create the popup menu
-
-        val popup = PopupMenu(activity, viewHolder.img)
-        popup.inflate(R.menu.menu_app)
-
-        if (!appInfo.isRemovable()) {
-            popup.menu.findItem(R.id.app_menu_delete).isVisible = false
-        }
-
-        if (appInfo !is DetailedAppInfo) {
-            popup.menu.findItem(R.id.app_menu_info).isVisible = false
-        }
-
-        if (LauncherPreferences.apps().hidden()?.contains(appInfo.getRawInfo()) == true) {
-            popup.menu.findItem(R.id.app_menu_hidden).setTitle(R.string.list_app_hidden_remove)
-        }
-
-        if (LauncherPreferences.apps().favorites()?.contains(appInfo.getRawInfo()) == true) {
-            popup.menu.findItem(R.id.app_menu_favorite).setTitle(R.string.list_app_favorite_remove)
-        }
-
-
-        popup.setOnMenuItemClickListener { menuItem ->
-            when (menuItem.itemId) {
-                R.id.app_menu_delete -> {
-                    appInfo.getRawInfo().uninstall(activity); true
-                }
-
-                R.id.app_menu_info -> {
-                    (appInfo.getRawInfo() as? AppInfo)?.openSettings(activity); true
-                }
-
-                R.id.app_menu_favorite -> {
-                    appInfo.getRawInfo().toggleFavorite(); true
-                }
-
-                R.id.app_menu_hidden -> {
-                    appInfo.getRawInfo().toggleHidden(root); true
-                }
-
-                R.id.app_menu_rename -> {
-                    appInfo.showRenameDialog(activity); true
-                }
-
-                else -> false
+    /** Freshly installed apps are easier to find. */
+    private fun isNew(app: AbstractDetailedAppInfo): Boolean {
+        val packageName = (app.getRawInfo() as? AppInfo)?.packageName ?: return false
+        return newApps.getOrPut(packageName) {
+            try {
+                val info = activity.packageManager.getPackageInfo(packageName, 0)
+                System.currentTimeMillis() - info.firstInstallTime < NEW_APP_MS
+            } catch (_: PackageManager.NameNotFoundException) {
+                // only installed in another profile
+                false
             }
         }
-
-        popup.show()
-        return true
     }
 
     override fun getItemCount(): Int {
@@ -190,37 +138,7 @@ class AppsRecyclerAdapter(
 
     fun selectItem(pos: Int, rect: Rect = Rect()) {
         val appInfo = appsListDisplayed.getOrNull(pos) ?: return
-        when (intention) {
-            AbstractListActivity.Companion.Intention.VIEW -> {
-                appInfo.getAction().invoke(activity, rect)
-            }
-
-            AbstractListActivity.Companion.Intention.PICK -> {
-                activity.finish()
-
-                if (forWidgetId != null && forWidgetSlot != null) {
-                    val widgets = LauncherPreferences.widgets().widgets()
-                    val widget = widgets?.find { it.id == forWidgetId }
-                    if (widget is FavoritesWidget) {
-                        val rawInfo = appInfo.getRawInfo()
-                        if (rawInfo is AppInfo) {
-                            // Store as "packageName|userHash" to support Work Profiles
-                            val data = "${rawInfo.packageName}|${rawInfo.user}"
-                            widget.favorites[forWidgetSlot] = data
-                            
-                            // Force update to trigger SharedPreferences listener
-                            val newWidgets = widgets.toMutableSet()
-                            LauncherPreferences.widgets().widgets(newWidgets) 
-                        }
-                    }
-                    return
-                }
-
-                forGesture ?: return
-                val gesture = Gesture.byId(forGesture) ?: return
-                Action.setActionForGesture(gesture, appInfo.getAction())
-            }
-        }
+        appInfo.getAction().invoke(activity, rect)
     }
 
     fun updateAppsList(triggerAutoLaunch: Boolean = false) {
@@ -229,7 +147,6 @@ class AppsRecyclerAdapter(
 
         if (triggerAutoLaunch &&
             appsListDisplayed.size == 1
-            && intention == AbstractListActivity.Companion.Intention.VIEW
             && !disableAutoLaunch
             && LauncherPreferences.functionality().searchAutoLaunch()
         ) {
@@ -256,5 +173,9 @@ class AppsRecyclerAdapter(
     fun setFavoritesVisibility(v: AppFilter.Companion.AppSetVisibility) {
         appFilter.favoritesVisibility = v
         updateAppsList()
+    }
+
+    private companion object {
+        const val NEW_APP_MS = 24 * 60 * 60_000L
     }
 }
