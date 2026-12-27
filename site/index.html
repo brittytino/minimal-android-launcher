@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T_Launcher: a calm Android home screen with a fox</title>
+<meta name="description" content="A free, open source Android launcher that makes distracting apps slower to open. Focus Mode, launch delays and a fox that likes it quiet. No ads, no trackers.">
+<link rel="canonical" href="https://t.tinobritty.in/">
+<meta name="theme-color" content="#2f6fc4">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://t.tinobritty.in/">
+<meta property="og:title" content="T_Launcher: a calm Android home screen with a fox">
+<meta property="og:description" content="Makes distracting apps slower to open. Free, open source, no trackers.">
+<meta property="og:image" content="https://t.tinobritty.in/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/fredoka_semibold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"T_Launcher","operatingSystem":"Android 6.0+","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://t.tinobritty.in/","downloadUrl":"https://github.com/brittytino/minimal-android-launcher/releases/latest","author":{"@type":"Person","name":"Tino Britty J","url":"https://tinobritty.in"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#main"><img src="img/icon.png" alt="" width="40" height="40">T_Launcher</a>
+  <nav aria-label="Main">
+    <a class="wide" href="#try">Try it</a>
+    <a class="wide" href="https://github.com/brittytino/minimal-android-launcher/tree/main/docs">Docs</a>
+    <a href="https://github.com/brittytino/minimal-android-launcher">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="hero-text">
+      <h1>Your phone can wait.</h1>
+      <p>T_Launcher is an Android home screen that makes distracting apps slower to open. A fox keeps you company while you do something better.</p>
+      <p class="actions"><a class="btn" href="https://github.com/brittytino/minimal-android-launcher/releases/latest">Download the APK</a><a class="btn quiet" href="#try">Try to get past the fox</a></p>
+      <p class="small">Free and open source. Android 6.0 or newer.</p>
+    </div>
+    <div class="hero-fox">
+      <p class="bubble" id="hello">Good morning! What matters today?</p>
+      <img src="img/fox-wave.webp" alt="A friendly 3D fox waving" width="640" height="640" fetchpriority="high">
+    </div>
+    <svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#5fae8b" d="M0 120C240 20 420 60 640 130s480 60 800-60v230H0z"/><path fill="#2f7d68" d="M0 200c260-90 520-50 760 0s460 40 680-40v140H0z"/></svg>
+  </section>
+
+  <section class="try" id="try">
+    <div class="try-text">
+      <h2>Go on, open the feed</h2>
+      <p>This is how the app treats an app you marked. You wait first. Then you decide if you still want it.</p>
+      <p>Every visit takes 2 seconds longer, up to 30. It starts fresh at midnight.</p>
+      <p class="count" id="count" role="status">You have not opened it today. Lovely.</p>
+    </div>
+    <div class="gate" id="gate">
+      <img id="gate-fox" src="img/fox-idle.webp" alt="" width="640" height="640">
+      <p class="gate-title" id="gate-title">Quiet in here. Nice.</p>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <div class="gate-actions">
+        <button class="btn" id="open" type="button">Open Feed</button>
+        <button class="btn quiet" id="leave" type="button" hidden>Not now, thanks</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour">
+    <h2>What lives on your phone</h2>
+    <div class="shot">
+      <img src="img/home.webp" alt="Home screen with the time, the fox and a Focus button" width="480" height="1040" loading="lazy">
+      <div><h3>A home screen with nothing to tap by accident</h3><p>The time, your fox and one button to focus. No icons. Your apps are a swipe or a search away.</p></div>
+    </div>
+    <div class="shot">
+      <img src="img/focus.webp" alt="Focus Mode with choices such as work, study and read" width="480" height="1040" loading="lazy">
+      <div><h3>Focus time that means it</h3><p>Pick what it is for and how long. Only the apps you allowed stay awake. It can also start by itself on the days you choose.</p></div>
+    </div>
+    <div class="shot">
+      <img src="img/den.webp" alt="Fox Den showing a level, a streak and daily missions" width="480" height="1040" loading="lazy">
+      <div><h3>Points for staying away</h3><p>The fox grows when you finish a focus session or turn back from an app. You never earn anything by tapping.</p></div>
+    </div>
+    <div class="shot">
+      <img src="img/wallpaper.webp" alt="Choosing between your own wallpaper and fox wallpapers" width="480" height="1040" loading="lazy">
+      <div><h3>Your wallpaper stays yours</h3><p>Keep your own, or move into the fox's world. The launcher never changes the wallpaper on your phone.</p></div>
+    </div>
+  </section>
+
+  <section class="facts">
+    <h2>Before you install</h2>
+    <dl>
+      <div><dt>Is it private?</dt><dd>There are no ads and no trackers. If you use the optional LeetCode panel, the app asks LeetCode for your public stats.</dd></div>
+      <div><dt>How do I install it?</dt><dd>Download the APK, open it and allow the install. Then press Home and choose T_Launcher. The <a href="https://github.com/brittytino/minimal-android-launcher/blob/main/INSTALL.md">installation guide</a> has every step.</dd></div>
+      <div><dt>What if I don't like it?</dt><dd>There is a goodbye page that helps you leave. You can save your settings and the fox's progress first.</dd></div>
+      <div><dt>Who makes it?</dt><dd><a href="https://tinobritty.in">Tino Britty J</a>. It continues a launcher first written by Finn Glas. <a href="https://tinobritty.in/blog/t-launcher">Read why it exists</a>.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="night">
+  <img src="img/fox-asleep.webp" alt="The fox asleep" width="640" height="640" loading="lazy">
+  <h2>That's all. Put the phone down.</h2>
+  <p class="actions"><a class="btn" href="https://github.com/brittytino/minimal-android-launcher/releases/latest">Download the APK</a></p>
+  <p class="links"><a href="https://github.com/brittytino/minimal-android-launcher">Source code</a><a href="https://github.com/brittytino/minimal-android-launcher/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/brittytino/minimal-android-launcher/blob/main/SECURITY.md">Security</a><a href="https://github.com/brittytino/minimal-android-launcher/blob/main/LICENSE">MIT license</a></p>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
